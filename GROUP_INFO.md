@@ -1,8 +1,8 @@
 # Team information
 
-- Team ID:
-- Topic:
-- Current interface version:
+- Team ID: 5C
+- Topic: Factor-Graph INS/GPS Fusion
+- Current interface version: 0.1
 - Contact person:
 
 ## Members
