@@ -4,7 +4,7 @@ Teams may use AI during development, but they must verify the results and take r
 
 | Date | Tool/model | Purpose | Affected part | How the team verified it |
 |---|---|---|---|---|
-|  |  |  |  |  |
+| test | test | test | test |  |
 
 ## Team declaration
 
