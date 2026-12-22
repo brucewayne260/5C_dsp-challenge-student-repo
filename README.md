@@ -71,15 +71,19 @@ The repository should contain the generator and documentation for the challenge 
 
 ## Minimum run commands
 
-Fill in the team’s actual commands here:
+Trong MATLAB, chuyển tới thư mục này rồi gõ:
 
-```text
-# Install the environment
+```matlab
+run_baseline_2d
+```
 
-# Generate baseline data
+Chương trình tạo dữ liệu trong `datasets/baseline_seed42/`, in bảng sai số, lưu `estimate.csv` và hình `trajectory.png`.
 
-# Generate advanced data
+Kiểm thử, gõ ở thư mục dự án:
 
+```matlab
+addpath('ins_gps_2d'); assertSuccess(runtests('ins_gps_2d/tests'))
+```
 # Run the algorithm
 
 # Run the evaluator
