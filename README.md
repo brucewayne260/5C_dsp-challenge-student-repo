@@ -16,7 +16,7 @@ Môi trường có tên `ins_gps`. `CHAY_WEB.bat` tự tìm môi trường này 
 
 ## Chạy
 
-Bấm đúp `CHAY_WEB.bat`, hoặc gõ trong cửa sổ lệnh:
+Vào thư mục [ins_gps_web](ins_gps_web) bấm đúp `CHAY_WEB.bat`, hoặc gõ trong cửa sổ lệnh:
 
 | Lệnh | Việc làm |
 |---|---|
@@ -44,6 +44,8 @@ Ngoài ra:
 - Tab "Dữ liệu thật" cần MATLAB và ba file KITTI nằm sẵn trong gói `gtsam` đã cài. Tab này không dùng bộ giải GTSAM. Dự án không chép các file KITTI vào đây. Nếu máy không có chúng, tab báo rõ là chưa dùng được.
 
 ## Thư mục
+
+Danh sách các thư mục trong [ins_gps_web](ins_gps_web)
 
 | Thư mục hoặc file | Nội dung |
 |---|---|
