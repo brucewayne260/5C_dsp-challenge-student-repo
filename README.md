@@ -71,7 +71,7 @@ The repository should contain the generator and documentation for the challenge 
 
 ## Minimum run commands
 
-Trong MATLAB, chuyển tới thư mục này rồi gõ:
+Trong MATLAB, chuyển tới thư mục [ins_gps_web/ins_gps_2d](ins_gps_web/ins_gps_2d) rồi gõ:
 
 ```matlab
 run_baseline_2d
