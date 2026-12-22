@@ -61,7 +61,7 @@ block-diagram
 
 ## Trong dự án này
 
-Toàn bộ chuỗi chạy bằng MATLAB trong các thư mục `src/data_generator/baseline/`, `src/algorithm/baseline/` và `src/evaluator/`. Web chỉ gọi MATLAB và vẽ kết quả. Khi không có MATLAB, web dùng một lần chạy đã lưu sẵn.
+Toàn bộ chuỗi chạy bằng MATLAB trong các thư mục `src/data_generator/baseline/`, `src/algorithm/baseline/` và `src/evaluator/`. Web chỉ gọi MATLAB và vẽ kết quả.
 
 Baseline chưa xử lý: chuyển động 3D, [độ lệch cố định](thuat-ngu:bias) của IMU, [mất GPS](thuat-ngu:mat-gps) và [GPS báo sai](thuat-ngu:outlier). Ba điều sau cùng bạn bật thử được trên trang [Mô phỏng](/mo-phong). Cách chúng làm hỏng đường đi và cách chữa: [Khi cảm biến có lỗi](/documentation/khi-cam-bien-co-loi).
 

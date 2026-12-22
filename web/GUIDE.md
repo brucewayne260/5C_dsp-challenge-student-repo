@@ -6,7 +6,7 @@
 2. Trình duyệt tự mở địa chỉ `http://127.0.0.1:8766`. Địa chỉ này chỉ dùng được trên máy của bạn.
 3. Muốn tắt: đóng cửa sổ màu đen.
 
-MATLAB khởi động ở phía sau, mất khoảng 20 giây. Trong lúc đó vẫn đọc được trang web và xem lần chạy đã lưu sẵn.
+MATLAB khởi động ở phía sau, mất khoảng 20 giây.
 
 ## Cài đặt lần đầu
 
@@ -18,17 +18,7 @@ conda activate ins_gps
 pip install "C:\Program Files\MATLAB\R2025a\extern\engines\python"
 ```
 
-Dòng cuối chỉ cần khi máy có MATLAB R2025a. Nó cài MATLAB Engine, thư viện cho phép Python gọi MATLAB.
-
-## Máy không có MATLAB
-
-Trang web vẫn mở được. Bạn xem được lần chạy đã lưu sẵn (thư mục `web/sample`) và tải các file của nó. Bạn không chạy được dữ liệu mới.
-
-Muốn mở mà không khởi động MATLAB:
-
-```
-python web\server.py --no-matlab --open
-```
+Dòng cuối cài MATLAB Engine, thư viện cho phép Python gọi MATLAB (cần MATLAB R2025a).
 
 ## Chạy với dữ liệu của bạn
 

@@ -6,7 +6,7 @@ Hướng dẫn này giúp bạn cho vài người bạn dùng thử web của nh
 
 - **Funnel đang ở dạng thử nghiệm (beta)** và mặc định tắt. Tailscale có thể đổi cách nó chạy.
 - Máy chủ của web chỉ nghe ở địa chỉ `127.0.0.1` (chỉ trên máy này). Chính chương trình Tailscale trên máy bạn nhận kết nối từ ngoài rồi chuyển vào cổng 8767. Web bình thường vẫn ở cổng 8766, không có mật khẩu, và không được mở ra ngoài.
-- Bạn bè chạy tính toán trên MATLAB của bạn (thanh trượt, chạy dữ liệu, 3D, dữ liệu thật). **Giấy phép MATLAB là việc bạn tự chịu trách nhiệm**; nhóm không xác nhận được giấy phép của bạn có cho phép điều này. Nếu không chắc, bắt đầu với chế độ không MATLAB (xem bước 3).
+- Bạn bè chạy tính toán trên MATLAB của bạn (thanh trượt, chạy dữ liệu, 3D, dữ liệu thật). **Giấy phép MATLAB là việc bạn tự chịu trách nhiệm**; nhóm không xác nhận được giấy phép của bạn có cho phép điều này.
 
 ## Bước 1. Kiểm tra phiên bản Tailscale
 
@@ -29,12 +29,6 @@ Nếu thiếu file, mật khẩu quá ngắn hoặc có cả file lẫn biến m
 ## Bước 3. Khởi động web công khai
 
 Chạy file `run_web.bat public` ở thư mục gốc của dự án. Bạn sẽ thấy: địa chỉ công khai (tên của máy), cổng 8767, dòng cho biết đã đọc mật khẩu (không nói là mật khẩu gì), và lệnh Funnel ở bước 5.
-
-Muốn chỉ cho xem các ví dụ lưu sẵn, không dùng MATLAB:
-
-```
-run_web.bat public no-matlab
-```
 
 Cửa sổ này phải mở suốt thời gian chia sẻ. Mỗi lần khóa đăng nhập (xem phần dưới) cũng được in ở đây, không kèm mật khẩu đã thử.
 

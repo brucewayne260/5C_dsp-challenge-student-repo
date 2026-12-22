@@ -34,36 +34,15 @@ conda env create -f environment.yml
 ```
 
 Môi trường có tên `ins_gps`. `run_web.bat` tự tìm nó trong thư mục cá nhân của bạn.
-3. Chỉ khi muốn tính toán thật: cài MATLAB R2025a, rồi trong môi trường `ins_gps` chạy `pip install matlabengine==25.1` (bộ MATLAB Engine cho Python). Kho không kèm MATLAB.
+3. Cài MATLAB R2025a, rồi trong môi trường `ins_gps` chạy `pip install matlabengine==25.1` (bộ MATLAB Engine cho Python). Kho không kèm MATLAB.
 
 ## Chạy web
 
-Ở thư mục gốc của kho, bấm đúp `run_web.bat`, hoặc gõ trong cửa sổ lệnh:
+Ở thư mục gốc của kho, bấm đúp `run_web.bat`, hoặc gõ `run_web.bat` trong cửa sổ lệnh. Trình duyệt mở trang trên máy bạn. Muốn tắt web, đóng cửa sổ lệnh.
 
-| Lệnh | Việc làm |
-|---|---|
-| `run_web.bat` | Web trên máy bạn, có dùng MATLAB nếu có |
-| `run_web.bat no-matlab` | Web trên máy bạn, không dùng MATLAB |
-| `run_web.bat public` | Web có mật khẩu cho bạn bè, có dùng MATLAB (xem [docs/public-mode-guide.md](docs/public-mode-guide.md)) |
-| `run_web.bat public no-matlab` | Như trên, không dùng MATLAB |
-
-Muốn tắt web, đóng cửa sổ lệnh.
-
-## Cái gì chạy được, cái gì cần thêm
-
-Không có MATLAB:
-- đọc phần Documentation, tra thuật ngữ;
-- xem lại các ví dụ đã lưu sẵn ở Quickstart và trang Mô phỏng;
-- xem các hình 3D của dữ liệu đã lưu.
-
-Có MATLAB:
-- mọi phép tính 2D (kéo thanh trượt, chạy lại thuật toán, quét nhiễu);
-- chạy Quickstart trên dữ liệu mới, kể cả file của bạn tải lên;
-- sinh dữ liệu 3D.
-
-Ngoài ra:
+Ghi chú:
 - Nghiệm 3D cần thư viện GTSAM (có trong môi trường `ins_gps`) và mã trong `src/algorithm/advanced/`, `src/data_generator/advanced/`.
-- Tab "Dữ liệu thật" cần MATLAB và ba file KITTI nằm sẵn trong gói `gtsam` đã cài. Tab này không dùng bộ giải GTSAM. Kho không chép các file KITTI vào đây. Nếu máy không có chúng, tab báo rõ là chưa dùng được.
+- Tab "Dữ liệu thật" cần ba file KITTI nằm sẵn trong gói `gtsam` đã cài. Tab này không dùng bộ giải GTSAM. Kho không chép các file KITTI vào đây. Nếu máy không có chúng, tab báo rõ là chưa dùng được.
 
 ## Cấu trúc kho và cách các phần nối với nhau
 

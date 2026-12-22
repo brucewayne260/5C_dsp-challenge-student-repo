@@ -10,15 +10,13 @@ Mọi lệnh gõ ở thư mục gốc của kho, trừ khi ghi khác. Chi tiết
 conda env create -f environment.yml
 ```
 
-2. Bản 2D (MATLAB) cần MATLAB R2025a, chỉ phần cơ bản, không cần toolbox. Muốn web gọi được MATLAB, cài thêm trong môi trường `ins_gps`:
+2. Bản 2D (MATLAB) cần MATLAB R2025a, chỉ phần cơ bản, không cần toolbox. Để web gọi được MATLAB, cài thêm trong môi trường `ins_gps`:
 
 ```text
 pip install matlabengine==25.1
 ```
 
 3. Kiểm thử giao diện trình duyệt cần Microsoft Edge và Node.js. Dựng file PDF của tài liệu cần `pandoc` và `tectonic` (chạy offline).
-
-Không có MATLAB thì web vẫn chạy ở chế độ chỉ xem kết quả đã lưu (`run_web.bat no-matlab`).
 
 ## Data generation
 

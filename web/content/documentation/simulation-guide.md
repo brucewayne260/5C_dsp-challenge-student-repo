@@ -26,8 +26,6 @@ Mở trang [Mô phỏng](/mo-phong). Tab đầu tiên là **Mặt phẳng (2D)**
 9. **Thử những điều này**: các nút đặt sẵn một thí nghiệm, ví dụ **IMU bị lệch**.
    - Làm: bấm một nút rồi xem ô kết quả đổi.
 
-> **Lưu ý:** nếu máy không chạy được MATLAB, các nút chỉnh bị khóa. Hãy chọn một **ví dụ lưu sẵn** ở đầu bảng điều chỉnh.
-
 ## Bước 2. Chỉnh thông số và phát lại
 
 ![Các thanh trượt, thanh phát lại và hàng nút](/content/img/guide/02-controls-and-playback.webp)
@@ -146,7 +144,7 @@ Bấm tab **Dữ liệu thật (KITTI)**. Chuyển động của xe và tín hi�
    - Nhìn: số nhỏ là kết hợp bám sát đường tham chiếu.
 7. **Tải ước lượng của nhóm (CSV)**: tải đường ước lượng của nhóm.
 
-> **Cảnh báo:** tab này cần MATLAB và ba file KITTI nằm sẵn trong gói gtsam đã cài. Dự án không chép các file đó và không cho tải số liệu KITTI, chỉ cho tải ước lượng của nhóm. Thiếu thì tab nói rõ thiếu gì.
+> **Cảnh báo:** tab này cần ba file KITTI nằm sẵn trong gói gtsam đã cài. Dự án không chép các file đó và không cho tải số liệu KITTI, chỉ cho tải ước lượng của nhóm. Thiếu thì tab nói rõ thiếu gì.
 
 > **Lưu ý:** **Đường tham chiếu** là GPS chính xác của bản ghi, không phải sự thật tuyệt đối.
 
@@ -171,16 +169,14 @@ Bấm tab **Dữ liệu thật (KITTI)**. Chuyển động của xe và tín hi�
 - **Đang tính**: máy chủ đang chạy lần của bạn. Chỉnh tiếp cũng được, trang giữ lần cuối.
 - **Bị thay bởi yêu cầu mới**: bạn chỉnh tiếp khi lần cũ chưa xong. Không cần làm gì, kết quả mới sẽ hiện.
 - **3D đang chờ**: việc 3D xếp sau việc đang chạy. Chờ.
-- **Thiếu MATLAB hoặc thiếu file**: các nút chỉnh bị khóa, hoặc tab KITTI nói rõ thiếu gì. Chọn ví dụ lưu sẵn ở tab 2D và 3D.
+- **Thiếu file KITTI**: tab KITTI nói rõ thiếu gì.
 - **Quá nhiều yêu cầu, hoặc máy chủ bận** (chế độ công khai): bạn gửi quá nhanh hoặc nhiều người cùng dùng. Chờ vài giây rồi thử lại.
 - **Đăng nhập tạm đóng** (chế độ công khai): quá nhiều lần nhập sai mật khẩu. Chờ hết thời gian trang báo.
 - **Phiên đã hết** (chế độ công khai): đã lâu không dùng. Đăng nhập lại, trang đưa bạn về chỗ cũ.
 
 ## Câu hỏi hay gặp
 
-**Vì sao các thanh trượt bị khóa?** Máy không chạy được MATLAB. Chọn một ví dụ lưu sẵn ở đầu bảng điều chỉnh.
-
-**Muốn gửi kết quả cho bạn?** Bấm **Chép đường dẫn**. Bạn bè cần MATLAB mới tính lại đúng đường của bạn.
+**Muốn gửi kết quả cho bạn?** Bấm **Chép đường dẫn**.
 
 **Vì sao số của tab 2D và 3D khác nhau?** Hai tab dùng dữ liệu khác nhau, nên đừng so với nhau.
 
