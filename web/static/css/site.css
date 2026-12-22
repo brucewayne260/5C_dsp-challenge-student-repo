@@ -58,6 +58,7 @@ a { color: var(--accent); }
 .article th { background: var(--panel); }
 .article blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
 .article blockquote.note { border-left-color: var(--accent); background: var(--panel); color: var(--ink); }
+.article blockquote.warn { border-left-color: #b45309; background: #fff4e0; color: var(--ink); }
 .math-block { display: block; text-align: center; margin: 16px 0; overflow-x: auto; font-family: var(--mono); }
 .math-inline { font-family: var(--mono); }
 .plot { width: 100%; height: 420px; }
@@ -118,3 +119,9 @@ a.term { text-decoration-style: dotted; text-underline-offset: 3px; }
 /* Nút đăng xuất: chỉ hiện ở chế độ công khai. */
 .logout-btn { margin-left: auto; font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: var(--radius); padding: 4px 10px; cursor: pointer; min-height: 32px; }
 .logout-btn[hidden] { display: none; }
+
+/* Khung khởi động: lời báo khi trang chưa tải xong, đọc được cả khi chưa có CSS. */
+#boot { padding: 24px 0; color: var(--muted, #5a6572); }
+#boot-error { margin: 24px 0; padding: 16px; border-left: 4px solid #a12622; background: #fdecea; color: var(--ink); }
+#boot-error p { margin: 0 0 12px; }
+#boot-error button { min-height: 44px; padding: 0 16px; font: inherit; }

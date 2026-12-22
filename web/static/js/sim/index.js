@@ -1,4 +1,5 @@
 // Trang Mô phỏng: nối bảng điều chỉnh, máy chủ và các hình vẽ.
+import { loadModule } from '../net.js';
 import { createRequester } from './requests.js';
 import { createControls, fromQuery, toQuery, defaults } from './controls.js';
 import { cards, pinTitle, addPin, verdict, differing, matchSample, valueText, createReference, sinceText, offsetRows, EXPERIMENTS } from './compare.js';
@@ -59,7 +60,7 @@ export async function mount(root, ctx) {
   }
   let alive = true;
   cleanup.push(() => { alive = false; });
-  const [schema, status, draw] = await Promise.all([ctx.api('/api/sim/parameters'), ctx.api('/api/status'), import('./draw/index.js')]);
+  const [schema, status, draw] = await Promise.all([ctx.api('/api/sim/parameters'), ctx.api('/api/status'), loadModule(new URL('./draw/index.js', import.meta.url).href)]);
   if (!alive) return;
   const online = status.matlab === 'ready' || status.matlab === 'starting';
   const narrow = matchMedia('(max-width: 900px)').matches;

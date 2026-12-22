@@ -131,6 +131,7 @@ export function renderMarkdown(source) {
 
   for (const quote of root.querySelectorAll('blockquote')) {
     if (quote.querySelector('strong')?.textContent.startsWith('Lưu ý')) quote.classList.add('note');
+    if (quote.querySelector('strong')?.textContent.startsWith('Cảnh báo')) quote.classList.add('warn');
   }
 
   for (const table of root.querySelectorAll('table')) {

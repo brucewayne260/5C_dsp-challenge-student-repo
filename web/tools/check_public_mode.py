@@ -63,7 +63,7 @@ def _request(
         conn.close()
 
 
-def _check_security_headers(hdrs: dict[str, str]) -> list[str]:
+def _check_security_headers(hdrs: dict[str, str], static: bool = False) -> list[str]:
     missing: list[str] = []
     if hdrs.get("x-frame-options", "").upper() != "DENY":
         missing.append("X-Frame-Options != DENY")
@@ -73,7 +73,10 @@ def _check_security_headers(hdrs: dict[str, str]) -> list[str]:
     if "frame-ancestors 'none'" not in csp:
         missing.append("Content-Security-Policy thieu frame-ancestors 'none'")
     cc = hdrs.get("cache-control", "").lower()
-    if "no-store" not in cc:
+    if static:      # file tinh (js, css): duoc nho rieng cua trinh duyet, khong bao gio public
+        if "private" not in cc or "public" in cc or "no-store" in cc:
+            missing.append("Cache-Control file tinh phai la private (khong public)")
+    elif "no-store" not in cc:
         missing.append("Cache-Control thieu no-store")
     if "access-control-allow-origin" in hdrs:
         missing.append("Co header CORS Access-Control-Allow-Origin")
@@ -113,7 +116,7 @@ def run_checks(port: int, public_host: str = "") -> list[tuple[bool, str, str]]:
     # 2. Login static assets allowed
     for asset in ("/static/login.css", "/static/login.js"):
         st, hdrs, _ = _request(port, "GET", asset, {"Host": local_host})
-        se = _check_security_headers(hdrs)
+        se = _check_security_headers(hdrs, static=True)
         ok = st == 200 and not se
         record(ok, f"Tai nguyen dang nhap {asset}", "200 + header bao mat" if ok else f"Ma={st}, loi header={se}")
 

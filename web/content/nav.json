@@ -19,7 +19,8 @@
         {"title": "Chấm điểm", "path": "/documentation/cham-diem"},
         {"title": "Dữ liệu và bảng tham số", "path": "/documentation/du-lieu-va-tham-so"},
         {"title": "Khi cảm biến có lỗi", "path": "/documentation/khi-cam-bien-co-loi"},
-        {"title": "Mở rộng 3D", "path": "/documentation/mo-rong-3d"}
+        {"title": "Mở rộng 3D", "path": "/documentation/mo-rong-3d"},
+        {"title": "Hướng dẫn dùng trang Mô phỏng", "path": "/documentation/huong-dan-mo-phong"}
       ]},
       {"title": "Mô phỏng", "path": "/mo-phong"}
     ]},

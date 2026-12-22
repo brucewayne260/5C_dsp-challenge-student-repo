@@ -1,4 +1,5 @@
 // Tab "Không gian (3D)" của trang Mô phỏng. Đặt cạnh index.js khi chuyển vào web.
+import { loadModule } from '../net.js';
 import { createControls, fromQuery, toQuery } from './controls.js';
 import { createReference, addPin, pinTitle } from './compare.js';
 import { createPlayback } from './playback.js';
@@ -12,12 +13,14 @@ function el(tag, props = {}, ...children) {
 }
 
 export function tabs(current) {
-  return el('nav', { className: 'sim-mode' }, ...[['2d', '/mo-phong', 'Mặt phẳng (2D)'], ['3d', '/mo-phong?view=3d', 'Không gian (3D)'], ['real', '/mo-phong?view=real', 'Dữ liệu thật (KITTI)']]
+  const row = el('nav', { className: 'sim-mode' }, ...[['2d', '/mo-phong', 'Mặt phẳng (2D)'], ['3d', '/mo-phong?view=3d', 'Không gian (3D)'], ['real', '/mo-phong?view=real', 'Dữ liệu thật (KITTI)']]
     .map(([key, href, title]) => {
       const a = el('a', { href }, title);
       if (key === current) a.setAttribute('aria-current', 'page');
       return a;
     }));
+  // Đường dẫn tới bài hướng dẫn nằm ngay dưới hàng tab, ở cả ba tab.
+  return el('div', { className: 'sim-top' }, row, el('p', { className: 'sim-guide' }, el('a', { href: '/documentation/huong-dan-mo-phong' }, 'Xem hướng dẫn dùng trang này')));
 }
 
 // ctx.api ném lỗi có .key và .status (409: lời giải bị thay, 410: dữ liệu đã bỏ, 503: thiếu GTSAM). Trả về hàm dọn.
@@ -25,7 +28,7 @@ export async function mount3d(root, ctx, signal) {
   const cleanup = [];
   const unmount = () => { for (const stop of cleanup.splice(0)) stop(); };
 
-  const [answer, status, draw] = await Promise.all([ctx.api('/api/sim3d/parameters'), ctx.api('/api/status'), import('./draw3d/index.js')]);
+  const [answer, status, draw] = await Promise.all([ctx.api('/api/sim3d/parameters'), ctx.api('/api/status'), loadModule(new URL('./draw3d/index.js', import.meta.url).href)]);
   // Đã rời tab trong lúc chờ thì không được đụng vào trang nữa.
   if (signal?.aborted) return unmount;
   const { schema, split, toControls, optionKeys, address } = mergeSchema(answer);

@@ -68,4 +68,7 @@ if (form) {
       button.disabled = false;
     }
   });
+  // Chỉ bật nút sau khi đã gắn xử lý gửi, nên mật khẩu không thể đi bằng cách nào khác ngoài POST tới /api/login.
+  button.disabled = false;
+  document.documentElement.setAttribute('data-ready', '1');
 }

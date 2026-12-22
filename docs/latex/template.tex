@@ -1,0 +1,110 @@
+% =====================================================================
+%  mau.tex -- Khung LaTeX chung cho cac tai lieu trong tai_lieu/
+%  Bien dich offline bang: tectonic -X compile --only-cached
+%  Khong sua file .tex duoc sinh ra; sua file Markdown nguon va chay build.py.
+% =====================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+% ---------- Bo cuc trang ---------------------------------------------
+\usepackage[a4paper,left=2.4cm,right=2.4cm,top=2.4cm,bottom=2.4cm,headheight=17pt]{geometry}
+\raggedbottom
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% ---------- Toan hoc (tai truoc fontspec) ----------------------------
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{etoolbox}
+\usepackage{newtxmath}
+
+% ---------- Font va tieng Viet ---------------------------------------
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Scale=0.92,Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{bm}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+
+% ---------- Bang, danh sach, mau sac ---------------------------------
+\usepackage{array,booktabs,longtable,calc}
+\usepackage{enumitem}
+\setlist{itemsep=0.2em,topsep=0.35em}
+\usepackage{xcolor}
+\definecolor{docaccent}{HTML}{0B6E6E}
+\definecolor{docmuted}{HTML}{5B6577}
+\definecolor{docrule}{HTML}{D0D7E2}
+
+% Ho tro dau ra than bai cua pandoc (-t latex khong co -s)
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.15em}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}}
+\AtBeginEnvironment{verbatim}{\small}
+
+% Cho phep ngat dong trong \texttt sau /, _, ., - (tranh tran le o bang va dong "Trong ma:")
+\newXeTeXintercharclass\ttbreakclass
+\XeTeXcharclass`\/=\ttbreakclass
+\XeTeXcharclass`\.=\ttbreakclass
+\XeTeXcharclass`\-=\ttbreakclass
+\XeTeXinterchartoks \ttbreakclass 0 = {\allowbreak}
+\XeTeXinterchartoks \ttbreakclass \ttbreakclass = {\allowbreak}
+\DeclareRobustCommand{\texttt}[1]{%
+  \texorpdfstring{%
+    \begingroup
+    \ttfamily
+    \XeTeXinterchartokenstate=1
+    \def\_{\textunderscore\allowbreak}%
+    #1%
+    \endgroup
+  }{#1}%
+}
+
+% Dinh dang de muc theo kieu tai lieu ky thuat (khong co "Chuong 0")
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+
+% ---------- Dau trang / chan trang -----------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{docmuted}%%SHORTTITLE%%}
+\fancyhead[R]{\small\color{docmuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{docrule}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{docmuted}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ---------- Lien ket (tai sau cung) ----------------------------------
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,bookmarksnumbered,unicode]{hyperref}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\/\do-\do_\do.\do?\do&\do=}
+\makeatother
+\hypersetup{
+  pdftitle={%%TITLE%%},
+  pdfauthor={},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\LARGE\bfseries %%TITLE%%\par}
+\vspace{0.35em}
+{\color{docaccent}\hrule height 1.2pt}
+\vspace{0.9em}
+
+%%BODY%%
+
+\end{document}

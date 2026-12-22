@@ -9,6 +9,8 @@ Máy chủ chỉ dùng thư viện chuẩn của Python. Phần tính toán do M
 gọi qua MATLAB Engine (thư viện cho phép Python gọi hàm MATLAB).
 """
 import atexit
+import gzip
+import hashlib
 import io
 import json
 import math
@@ -51,9 +53,98 @@ FILE_NAMES = ["imu.csv", "gps.csv", "ground_truth.csv", "metadata.json", "estima
 FILTER_TYPES = ["none", "moving_average", "fir", "butterworth"]
 TYPES = {".md": "text/markdown; charset=utf-8", ".svg": "image/svg+xml",
          ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-         ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png"}
+         ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp"}
 PAGES = re.compile(r"/(gioi-thieu|quickstart|documentation|mo-phong|glossary)?")
 DOC_PAGE = re.compile(r"/documentation/([a-z0-9-]+)")   # có khi file .md cùng tên tồn tại
+
+
+
+# ---------------------------------------------------------------------------- file tĩnh: nhớ tạm, ETag, gzip
+GZIP_MIN = 1024
+CACHE_VENDOR = "private, max-age=86400"
+CACHE_STATIC = "private, max-age=600"
+CACHE_IMG = "private, max-age=3600"
+
+
+STATIC_KINDS = (".js", ".css")
+VENDOR_KINDS = (".js", ".css", ".woff2", ".woff", ".ttf", ".png", ".svg", ".webp")
+IMAGE_KINDS = (".webp", ".png", ".svg", ".jpg", ".jpeg", ".gif")
+
+
+def static_policy(rel, area):
+    """(Cache-Control, có gzip không) cho file tĩnh được phép nhớ tạm; None = giữ no-store như cũ.
+    rel là đường dẫn THẬT của file so với thư mục gốc (đã chuẩn hoá, đã kiểm tra nằm trong thư mục)."""
+    if rel.startswith("..") or "/../" in rel:
+        return None
+    ext = os.path.splitext(rel)[1].lower()
+    if area == "static":
+        if rel.startswith("vendor/") and ext in VENDOR_KINDS:
+            return CACHE_VENDOR, ext in (".js", ".css")
+        if (rel.startswith(("js/", "css/")) or rel in ("login.js", "login.css")) and ext in STATIC_KINDS:
+            return CACHE_STATIC, True
+    elif area == "content" and rel.startswith("img/") and ext in IMAGE_KINDS:
+        return CACHE_IMG, ext == ".svg"
+    return None
+
+
+def accepts_gzip(header):
+    """Accept-Encoding có gzip (q khác 0) hay không."""
+    for part in (header or "").split(","):
+        name, _, params = part.strip().partition(";")
+        if name.strip().lower() in ("gzip", "x-gzip"):
+            quality = 1.0
+            params = params.replace(" ", "").lower()
+            if params.startswith("q="):
+                try:
+                    quality = float(params[2:])
+                except ValueError:
+                    quality = 0.0
+            return quality > 0
+    return False
+
+
+def etag_matches(header, etag):
+    """If-None-Match: danh sách, W/ chấp nhận, * khớp mọi thứ."""
+    if not header:
+        return False
+    header = header.strip()
+    if header == "*":
+        return True
+    for part in header.split(","):
+        part = part.strip()
+        if part.startswith("W/"):
+            part = part[2:]
+        if part == etag:
+            return True
+    return False
+
+
+class _StaticCache:
+    """Bộ nhớ nhỏ (đường dẫn thật, mtime_ns, kích thước) -> (băm, bản gzip hoặc None); có giới hạn tổng dung lượng."""
+    LIMIT = 64 * 1024 * 1024
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.items = {}
+        self.size = 0
+
+    def get(self, key):
+        with self.lock:
+            return self.items.get(key)
+
+    def put(self, key, value):
+        with self.lock:
+            if key not in self.items:
+                add = len(value[1] or b"")
+                if self.size + add > self.LIMIT:
+                    self.items.clear()
+                    self.size = 0
+                self.items[key] = value
+                self.size += add
+            return self.items[key]
+
+
+STATIC_CACHE = _StaticCache()
 
 
 PUBLIC = None                  # chế độ công khai: đối tượng Public (main() đặt khi có --public)
@@ -1047,11 +1138,13 @@ class Handler(BaseHTTPRequestHandler):
         except OSError:
             pass
 
-    def _send(self, status, data, ctype, extra=()):
+    def _send(self, status, data, ctype, extra=(), cache="no-store", entity=True):
         self.send_response(status)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
+        if entity:
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+        if cache:
+            self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         if PUBLIC is not None:
             for key, value in SECURITY_HEADERS:
@@ -1059,7 +1152,7 @@ class Handler(BaseHTTPRequestHandler):
         for key, value in extra:
             self.send_header(key, value)
         self.end_headers()
-        if self.command != "HEAD":
+        if self.command != "HEAD" and entity:
             self.wfile.write(data)
 
     def send_error(self, code, message=None, explain=None):
@@ -1085,8 +1178,49 @@ class Handler(BaseHTTPRequestHandler):
             ctype = TYPES.get(os.path.splitext(path)[1].lower())
         if not inside or ctype is None or not os.path.isfile(path):
             raise ApiError(404, "Không tìm thấy.")
+        policy = None
+        if status == 200 and not extra and inside and root in (STATIC, CONTENT):
+            policy = static_policy(os.path.relpath(path, base).replace(os.sep, "/"), "content" if root == CONTENT else "static")
         with open(path, "rb") as fh:
-            self._send(status, fh.read(), ctype, extra)
+            if policy is None:
+                self._send(status, fh.read(), ctype, extra)
+            else:
+                st = os.fstat(fh.fileno())
+                self._send_cached(path, st, fh, ctype, policy)
+
+    def _send_cached(self, path, st, fh, ctype, policy):
+        """File tĩnh cho phép nhớ tạm: ETag mạnh, 304 khi khớp, gzip (nhớ trong bộ nhớ) khi trình duyệt nhận."""
+        cache_control, gzip_ok = policy
+        key = (path, st.st_mtime_ns, st.st_size)
+        entry = STATIC_CACHE.get(key)
+        if entry is None:
+            raw = fh.read()
+            packed = None
+            if gzip_ok and len(raw) > GZIP_MIN:
+                packed = gzip.compress(raw, 6, mtime=0)
+                if len(packed) >= len(raw):
+                    packed = None
+            tag = hashlib.sha256(raw).hexdigest()[:20]
+            entry = STATIC_CACHE.put(key, (tag, packed))
+            body_raw = raw
+        else:
+            body_raw = None
+        tag, packed = entry
+        use_gzip = packed is not None and accepts_gzip(self.headers.get("Accept-Encoding"))
+        etag = '"%s%s"' % (tag, "-gz" if use_gzip else "")
+        headers = [("ETag", etag), ("Cache-Control", cache_control)]
+        if gzip_ok:
+            headers.append(("Vary", "Accept-Encoding"))
+        if etag_matches(self.headers.get("If-None-Match"), etag):
+            return self._send(304, b"", ctype, headers, cache=None, entity=False)
+        if use_gzip:
+            data = packed
+            headers.append(("Content-Encoding", "gzip"))
+        else:
+            if body_raw is None:
+                body_raw = fh.read()
+            data = body_raw
+        self._send(200, data, ctype, headers, cache=None)
 
     def _local_names(self):
         port = self.server.server_address[1]

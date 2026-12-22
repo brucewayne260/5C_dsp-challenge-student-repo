@@ -1,4 +1,5 @@
 // Tab "Dữ liệu thật (KITTI)" của trang Mô phỏng: chuyển động và tín hiệu IMU thật, GPS do nhóm tự cộng nhiễu.
+import { loadModule } from '../net.js';
 import { createRequester } from './requests.js';
 import { createControls, fromQuery, toQuery } from './controls.js';
 import { cards, pinTitle, addPin, differing, valueText, createReference, sinceText, offsetRows } from './compare.js';
@@ -69,7 +70,7 @@ export async function mountReal(root, ctx, signal) {
   const unmount = () => { for (const stop of cleanup.splice(0)) stop(); };
   const gone = () => signal?.aborted;
 
-  const [info, status, draw] = await Promise.all([ctx.api('/api/real/info'), ctx.api('/api/status'), import('./draw/index.js')]);
+  const [info, status, draw] = await Promise.all([ctx.api('/api/real/info'), ctx.api('/api/status'), loadModule(new URL('./draw/index.js', import.meta.url).href)]);
   if (gone()) return unmount;
   const heading = [el('h1', {}, 'Mô phỏng'), tabs('real')];
 

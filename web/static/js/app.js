@@ -1,7 +1,7 @@
 // Bộ định tuyến và khung trang.
 import { renderMarkdown, setContext, disposePage } from './markdown.js';
 import { parseGlossary, renderGlossary } from './pages/glossary.js';
-import { request, gateFetch, loginUrl } from './net.js';
+import { request, gateFetch, loginUrl, loadModule } from './net.js';
 
 const SITE = 'Kết hợp IMU và GPS';
 const $ = (id) => document.getElementById(id);
@@ -155,7 +155,7 @@ async function renderPage(path, root, mine) {
     if (mine === token) root.append(renderMarkdown(text));
   } else if (path === '/quickstart') {
     try {
-      const mod = await import('/static/js/quickstart/index.js');
+      const mod = await loadModule(new URL('./quickstart/index.js', import.meta.url).href);
       if (mine !== token) return;
       const box = document.createElement('div');
       root.append(box);
@@ -170,7 +170,7 @@ async function renderPage(path, root, mine) {
     if (mine === token) root.append(renderMarkdown(text));
   } else if (path === '/mo-phong') {
     try {
-      const mod = await import('/static/js/sim/index.js');
+      const mod = await loadModule(new URL('./sim/index.js', import.meta.url).href);
       if (mine !== token) return;
       const box = document.createElement('div');
       root.append(box);
@@ -249,7 +249,9 @@ function loadKatex() {
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = '/static/vendor/katex/katex.min.css';
+  if (globalThis.__boot?.css) css.onerror = () => globalThis.__boot.css(css);
   document.head.append(css);
+  if (globalThis.__boot?.loadScript) return globalThis.__boot.loadScript('/static/vendor/katex/katex.min.js').then(() => window.katex, () => null);
   return new Promise((resolve) => {
     const s = document.createElement('script');
     s.src = '/static/vendor/katex/katex.min.js';
@@ -297,4 +299,5 @@ async function start() {
   await show();
 }
 
-start();
+// Báo cho khung khởi động (index.html) khi trang đã chạy hoặc đã hỏng.
+start().then(() => globalThis.__boot?.started?.(), (err) => (globalThis.__boot?.fail ? globalThis.__boot.fail(err) : console.error(err)));

@@ -87,3 +87,59 @@ test('fetch bọc lại đưa về đăng nhập khi 401, trừ chính việc đ
   await ok('/content/x');
   assert.equal(logins, 2);
 });
+
+// Thử lại yêu cầu GET khi mạng chập chờn (giai đoạn 8).
+const noWait = { sleep: async (ms) => { noWait.waited.push(ms); }, waited: [] };
+const fresh = () => { noWait.waited = []; return { delays: [500, 1500], sleep: noWait.sleep }; };
+
+test('GET lỗi mạng hai lần rồi được: thử lại sau 500 ms và 1500 ms', async () => {
+  let calls = 0;
+  const wrapped = gateFetch(async () => { calls += 1; if (calls < 3) throw new TypeError('Failed to fetch'); return reply(200, {}); }, () => {}, fresh());
+  const res = await wrapped('/api/status');
+  assert.equal(res.status, 200);
+  assert.equal(calls, 3);
+  assert.deepEqual(noWait.waited, [500, 1500]);
+});
+
+test('GET lỗi mạng mãi: sau hai lần thử lại thì ném lỗi gốc', async () => {
+  let calls = 0;
+  const wrapped = gateFetch(async () => { calls += 1; throw new TypeError('Failed to fetch'); }, () => {}, fresh());
+  await assert.rejects(wrapped('/api/status', { method: 'GET' }), TypeError);
+  assert.equal(calls, 3);
+});
+
+test('GET gặp 502 hoặc 504 được thử lại; 500, 503, 404 thì không', async () => {
+  for (const [code, expected] of [[502, 3], [504, 3], [500, 1], [503, 1], [404, 1]]) {
+    let calls = 0;
+    const wrapped = gateFetch(async () => { calls += 1; return reply(code, {}); }, () => {}, fresh());
+    const res = await wrapped('/content/nav.json');
+    assert.equal(res.status, code);
+    assert.equal(calls, expected, String(code));
+  }
+});
+
+test('POST không bao giờ được thử lại, kể cả lỗi mạng hay 502', async () => {
+  let calls = 0;
+  const boom = gateFetch(async () => { calls += 1; throw new TypeError('Failed to fetch'); }, () => {}, fresh());
+  await assert.rejects(boom('/api/sim/run', { method: 'POST', body: '{}' }), TypeError);
+  assert.equal(calls, 1);
+  calls = 0;
+  const bad = gateFetch(async () => { calls += 1; return reply(502, {}); }, () => {}, fresh());
+  assert.equal((await bad('/api/sim/run', { method: 'post', body: '{}' })).status, 502);
+  assert.equal(calls, 1);
+  assert.deepEqual(noWait.waited, []);
+});
+
+test('việc bị hủy (AbortError) không được thử lại', async () => {
+  let calls = 0;
+  const wrapped = gateFetch(async () => { calls += 1; throw new DOMException('aborted', 'AbortError'); }, () => {}, fresh());
+  await assert.rejects(wrapped('/api/status'), { name: 'AbortError' });
+  assert.equal(calls, 1);
+});
+
+test('GET thử lại rồi gặp 401 vẫn đưa về trang đăng nhập một lần', async () => {
+  let calls = 0, logins = 0;
+  const wrapped = gateFetch(async () => { calls += 1; if (calls === 1) throw new TypeError('x'); return reply(401, {}); }, () => { logins += 1; }, fresh());
+  assert.equal((await wrapped('/api/status')).status, 401);
+  assert.equal(logins, 1);
+});

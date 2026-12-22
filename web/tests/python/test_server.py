@@ -319,3 +319,198 @@ def test_matlab_run_on_uploaded_files(matlab_server):
     status, body = post(matlab_server, "/api/baseline/run-files",
                         {"imu": text("imu.csv"), "gps": "t,x\n0,0\n"})
     assert status == 400 and "MATLAB báo lỗi" in body["error"] and "cột" in body["error"]
+
+
+# ---- giai đoạn 8: nhớ tạm, ETag, 304, gzip
+import gzip  # noqa: E402
+import re  # noqa: E402
+
+
+def _first(folder, names, ext, minimum=0):
+    for root, _, files in os.walk(folder):
+        for name in sorted(files):
+            full = os.path.join(root, name)
+            if name.endswith(ext) and os.path.getsize(full) > minimum and (not names or name in names):
+                return "/" + os.path.relpath(full, os.path.dirname(folder)).replace(os.sep, "/")
+    return None
+
+
+def _web_path(sub, ext, minimum=0):
+    base = os.path.join(server.STATIC, sub)
+    for root, _, files in os.walk(base):
+        for name in sorted(files):
+            full = os.path.join(root, name)
+            if name.endswith(ext) and os.path.getsize(full) > minimum:
+                return "/static/" + os.path.relpath(full, server.STATIC).replace(os.sep, "/")
+    pytest.skip("không có file mẫu " + sub + ext)
+
+
+def test_cache_policy_per_path_class(port):
+    cases = [(_web_path("vendor", ".js", 2000), "private, max-age=86400"),
+             (_web_path("js", ".js", 2000), "private, max-age=600"),
+             (_web_path("css", ".css"), "private, max-age=600"),
+             ("/static/login.js", "private, max-age=600"), ("/static/login.css", "private, max-age=600")]
+    img = None
+    for root, _, files in os.walk(os.path.join(server.CONTENT, "img")):
+        for name in sorted(files):
+            img = "/content/img/" + os.path.relpath(os.path.join(root, name), os.path.join(server.CONTENT, "img")).replace(os.sep, "/")
+            break
+        if img:
+            break
+    if img:
+        cases.append((img, "private, max-age=3600"))
+    for path, want in cases:
+        status, _, headers = ask(port, "GET", path)
+        assert status == 200 and headers["Cache-Control"] == want, path
+        assert "public" not in headers["Cache-Control"] and re.fullmatch(r'"[0-9a-f]{20}"', headers["ETag"]), path
+    for path in ("/", "/mo-phong", "/content/nav.json", "/api/status", "/api/baseline/sample", "/nope", "/static/index.html"):
+        status, _, headers = ask(port, "GET", path)
+        assert headers["Cache-Control"] == "no-store" and "ETag" not in headers, path
+    status, _, headers = ask(port, "GET", "/static/login.html")
+    assert headers["Cache-Control"] == "no-store" and "ETag" not in headers
+
+
+def test_content_markdown_is_never_cached(port):
+    found = None
+    for root, _, files in os.walk(server.CONTENT):
+        for name in files:
+            if name.endswith(".md"):
+                found = "/content/" + os.path.relpath(os.path.join(root, name), server.CONTENT).replace(os.sep, "/")
+                break
+        if found:
+            break
+    assert found
+    status, _, headers = ask(port, "GET", found)
+    assert status == 200 and headers["Cache-Control"] == "no-store" and "ETag" not in headers
+
+
+def test_etag_is_stable_and_304_has_no_body(port):
+    path = _web_path("js", ".js", 2000)
+    _, data, first = ask(port, "GET", path)
+    _, _, second = ask(port, "GET", path)
+    assert first["ETag"] == second["ETag"] and "Vary" in first and first["Vary"] == "Accept-Encoding"
+    for header in (first["ETag"], "W/" + first["ETag"], '"x", ' + first["ETag"], "*"):
+        status, body, headers = ask(port, "GET", path, headers={"If-None-Match": header})
+        assert status == 304 and body == b"", header
+        assert headers["ETag"] == first["ETag"] and headers["Cache-Control"] == "private, max-age=600"
+        assert headers["Vary"] == "Accept-Encoding" and headers["X-Content-Type-Options"] == "nosniff"
+        assert "Content-Length" not in headers or headers["Content-Length"] == "0"
+    status, body, _ = ask(port, "GET", path, headers={"If-None-Match": '"0000"'})
+    assert status == 200 and body == data
+    status, body, _ = ask(port, "GET", "/api/status", headers={"If-None-Match": "*"})
+    assert status == 200 and body                           # API không có ETag/304
+
+
+def test_gzip_inflates_to_the_file_and_has_its_own_etag(port):
+    path = _web_path("js", ".js", 2000)
+    with open(os.path.join(server.STATIC, path[len("/static/"):]), "rb") as fh:
+        raw = fh.read()
+    _, plain, ph = ask(port, "GET", path)
+    status, packed, gh = ask(port, "GET", path, headers={"Accept-Encoding": "gzip, deflate"})
+    assert plain == raw and status == 200 and gh["Content-Encoding"] == "gzip" and gh["Vary"] == "Accept-Encoding"
+    assert gzip.decompress(packed) == raw and len(packed) < len(raw)
+    assert gh["ETag"] == ph["ETag"][:-1] + '-gz"' and "Content-Encoding" not in ph
+    status, body, headers = ask(port, "GET", path, headers={"Accept-Encoding": "gzip", "If-None-Match": gh["ETag"]})
+    assert status == 304 and body == b"" and headers["ETag"] == gh["ETag"]
+    status, body, _ = ask(port, "GET", path, headers={"Accept-Encoding": "gzip", "If-None-Match": ph["ETag"]})
+    assert status == 200 and gzip.decompress(body) == raw   # etag của bản không nén không khớp bản nén
+    status, body, h = ask(port, "GET", path, headers={"Accept-Encoding": "gzip;q=0"})
+    assert body == raw and "Content-Encoding" not in h
+
+
+def test_gzip_skips_small_files_and_binary_types(port):
+    tiny = os.path.join(server.STATIC, "vendor", "tiny_test.js")
+    with open(tiny, "wb") as fh:
+        fh.write(b"var a=1;")
+    try:
+        status, body, headers = ask(port, "GET", "/static/vendor/tiny_test.js", headers={"Accept-Encoding": "gzip"})
+        assert status == 200 and body == b"var a=1;" and "Content-Encoding" not in headers
+    finally:
+        os.remove(tiny)
+    for root, _, files in os.walk(os.path.join(server.CONTENT, "img")):
+        for name in files:
+            if name.endswith(".webp"):
+                rel = os.path.relpath(os.path.join(root, name), server.CONTENT).replace(os.sep, "/")
+                _, _, headers = ask(port, "GET", "/content/" + rel, headers={"Accept-Encoding": "gzip"})
+                assert "Content-Encoding" not in headers and "Vary" not in headers
+                return
+
+
+def test_query_is_ignored_and_changed_file_gets_new_etag(port, tmp_path, monkeypatch):
+    (tmp_path / "js").mkdir()
+    target = tmp_path / "js" / "x.js"
+    target.write_bytes(b"a" * 3000)
+    monkeypatch.setattr(server, "STATIC", str(tmp_path))
+    _, one, h1 = ask(port, "GET", "/static/js/x.js")
+    _, two, h2 = ask(port, "GET", "/static/js/x.js?r=1")
+    assert one == two and h1["ETag"] == h2["ETag"]
+    target.write_bytes(b"b" * 3001)
+    _, three, h3 = ask(port, "GET", "/static/js/x.js?r=2")
+    assert three == b"b" * 3001 and h3["ETag"] != h1["ETag"]
+    status, body, _ = ask(port, "GET", "/static/js/x.js", headers={"If-None-Match": h1["ETag"]})
+    assert status == 200 and body == three
+
+
+def test_helpers():
+    assert server.accepts_gzip("gzip") and server.accepts_gzip("br, GZIP;q=0.5") and not server.accepts_gzip("gzip;q=0")
+    assert not server.accepts_gzip("") and not server.accepts_gzip(None) and not server.accepts_gzip("br")
+    assert server.etag_matches('"a"', '"a"') and server.etag_matches('W/"a"', '"a"') and not server.etag_matches('"b"', '"a"')
+    assert not server.etag_matches(None, '"a"') and server.etag_matches("*", '"a"')
+
+
+@pytest.mark.parametrize("path", [
+    "/content/img/../nav.json", "/content/img/%2e%2e/nav.json", "/static/js/../index.html", "/static/js/%2e%2e/index.html",
+    "/static/vendor/../login.html", "/static/css/../../server.py", "/static/js/nope.js", "/content/img/nope.webp",
+    "/api/baseline/sample", "/api/noise-sweep", "/api/fault-study", "/api/real-study", "/api/sim3d/samples/S1",
+    "/api/status", "/api/baseline/files/abc123/run.json", "/static/index.html", "/content/gioi-thieu.md"])
+def test_alias_error_and_api_answers_never_get_etag_or_304(port, path):
+    for extra in ({}, {"If-None-Match": "*"}, {"If-None-Match": '"0123456789abcdef0123"', "Accept-Encoding": "gzip"}):
+        status, _, headers = ask(port, "GET", path, headers=extra)
+        assert status != 304 and "ETag" not in headers and "Vary" not in headers, (path, status)
+        assert headers["Cache-Control"] == "no-store", (path, status)
+
+
+def test_non_asset_files_in_asset_folders_are_not_cached(port, tmp_path, monkeypatch):
+    (tmp_path / "js").mkdir()
+    (tmp_path / "js" / "a.json").write_bytes(b"{}" * 2000)
+    (tmp_path / "js" / "a.md").write_bytes(b"x" * 3000)
+    monkeypatch.setattr(server, "STATIC", str(tmp_path))
+    for path in ("/static/js/a.json", "/static/js/a.md"):
+        status, _, headers = ask(port, "GET", path, headers={"Accept-Encoding": "gzip"})
+        assert status == 200 and headers["Cache-Control"] == "no-store" and "ETag" not in headers
+    assert server.static_policy("js/../nav.json", "static") is None and server.static_policy("img/a.json", "content") is None
+
+
+def test_gzip_is_deterministic_and_lengths_match(port):
+    path = _web_path("js", ".js", 2000)
+    _, a, ha = ask(port, "GET", path, headers={"Accept-Encoding": "gzip"})
+    server.STATIC_CACHE.items.clear()
+    _, b, hb = ask(port, "GET", path, headers={"Accept-Encoding": "gzip"})
+    assert a == b and ha["ETag"] == hb["ETag"] and a[4:8] == b"\0\0\0\0"        # mtime 0 trong tiêu đề gzip
+    assert int(ha["Content-Length"]) == len(a) and ha["Vary"] == "Accept-Encoding"
+    _, raw, hr = ask(port, "GET", path)
+    assert int(hr["Content-Length"]) == len(raw) and hr["Vary"] == "Accept-Encoding"
+    status, body, h304 = ask(port, "GET", path, headers={"If-None-Match": hr["ETag"]})
+    assert status == 304 and body == b"" and h304["Vary"] == "Accept-Encoding"
+
+
+def test_exactly_one_cache_control_on_200_and_304(port):
+    import http.client as hc
+    for path, want in ((_web_path("js", ".js", 2000), "private, max-age=600"), ("/static/login.css", "private, max-age=600"),
+                       (_web_path("vendor", ".js", 2000), "private, max-age=86400")):
+        for extra in ({}, {"Accept-Encoding": "gzip"}):
+            conn = hc.HTTPConnection("127.0.0.1", port, timeout=30)
+            conn.request("GET", path, headers=extra)
+            first = conn.getresponse()
+            first.read()
+            conn.close()
+            tag = first.getheader("ETag")
+            for headers, status in ((extra, 200), (dict(extra, **{"If-None-Match": tag}), 304)):
+                conn = hc.HTTPConnection("127.0.0.1", port, timeout=30)
+                conn.request("GET", path, headers=headers)
+                answer = conn.getresponse()
+                answer.read()
+                conn.close()
+                assert answer.status == status
+                assert answer.msg.get_all("Cache-Control") == [want], (path, status)
+                assert len(answer.msg.get_all("ETag")) == 1 and len(answer.msg.get_all("X-Content-Type-Options")) == 1

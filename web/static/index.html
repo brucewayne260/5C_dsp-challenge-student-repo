@@ -5,11 +5,211 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kết hợp IMU và GPS</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/static/css/site.css">
-<link rel="stylesheet" href="/static/css/quickstart.css">
-<link rel="stylesheet" href="/static/css/docs.css">
-<link rel="stylesheet" href="/static/css/sim.css">
-<link rel="stylesheet" href="/static/css/sim-draw.css">
+<script>
+(function () {
+  'use strict';
+  var DELAYS = [400, 1200, 2500];
+  var IMG_DELAYS = [1000, 2500, 5000];
+  var ENTRY = new URL('/static/js/app.js', location.href).href;
+  var RETRY_KEY = 'insgps-boot-retry';
+  var realFetch = window.fetch ? window.fetch.bind(window) : null;
+  var boot = window.__boot = { state: 'loading', retries: 0 };
+  var dynImport = null;
+  try { dynImport = new Function('u', 'return import(u)'); } catch (e) { dynImport = null; }
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function $(id) { return document.getElementById(id); }
+  function withQuery(url, n) {
+    var u = new URL(url, location.href);
+    u.searchParams.set('r', String(n));
+    return u.origin === location.origin ? u.pathname + u.search : u.href;
+  }
+  function plainUrl(url) {
+    var u = new URL(url, location.href);
+    u.searchParams.delete('r');
+    return u.origin === location.origin ? u.pathname + u.search : u.href;
+  }
+
+  // Một lần tải có thử lại: lỗi mạng, 502, 503, 504. Mã 401 thì tải lại trang để máy chủ đưa về trang đăng nhập.
+  function localPath(url) { return typeof url === 'string' && url.charAt(0) === '/' && url.charAt(1) !== '/'; }
+  function fetchRetry(url, mode) {
+    var n = 0;
+    if (!(url.indexOf(location.origin + '/') === 0 || localPath(url))) return Promise.reject(new Error('khác nguồn'));
+    function again() { var d = DELAYS[n]; n++; boot.retries++; return sleep(d).then(go); }
+    function go() {
+      return realFetch(url, { cache: mode || 'default', credentials: 'same-origin' }).then(function (res) {
+        if (res.status === 401) { location.reload(); return res; }
+        if ((res.status === 502 || res.status === 503 || res.status === 504) && n < DELAYS.length) return again();
+        return res;
+      }, function (err) {
+        if (n < DELAYS.length) return again();
+        throw err;
+      });
+    }
+    return go();
+  }
+
+  // Làm nóng: tải trước mô-đun vào và cả các mô-đun nó nhập, để lần nạp thật lấy từ bộ nhớ đệm của trình duyệt.
+  var warmed = {};
+  function warm(entry, mode) {
+    if (!mode && warmed[entry]) return warmed[entry];
+    var seen = {}, queue = [entry], active = 0;
+    seen[entry] = true;
+    var done = new Promise(function (resolve) {
+      function scan(text, base) {
+        var re = [/\bfrom\s*["']([^"']+)["']/g, /\bimport\s*["']([^"']+)["']/g];
+        re.forEach(function (rx) {
+          var m;
+          while ((m = rx.exec(text))) {
+            var spec = m[1];
+            if (spec.charAt(0) !== '.' && spec.charAt(0) !== '/') continue;
+            var abs;
+            try { abs = new URL(spec, base); } catch (e) { continue; }
+            if (abs.origin !== location.origin) continue;
+            var key = abs.origin + abs.pathname + abs.search;
+            if (!seen[key]) { seen[key] = true; queue.push(key); }
+          }
+        });
+      }
+      function pump() {
+        while (active < 6 && queue.length) {
+          (function (u) {
+            active++;
+            fetchRetry(u, mode).then(function (res) {
+              if (res && res.ok) return res.text().then(function (t) { scan(t, u); });
+            }).catch(function () { /* không nặng: lần nạp thật sẽ báo */ }).then(function () { active--; pump(); });
+          })(queue.shift());
+        }
+        if (!active && !queue.length) resolve();
+      }
+      pump();
+    });
+    if (!mode) warmed[entry] = done;
+    return done;
+  }
+
+  var scripts = {};
+  function loadScript(src) {
+    if (!localPath(src)) return Promise.reject(new Error('khác nguồn'));
+    if (scripts[src]) return scripts[src];
+    var p = new Promise(function (resolve, reject) {
+      var n = 0;
+      function attempt() {
+        var s = document.createElement('script');
+        s.src = n ? withQuery(src, n) : src;
+        s.onload = function () { resolve(); };
+        s.onerror = function () {
+          s.remove();
+          if (n < DELAYS.length) { var d = DELAYS[n]; n++; boot.retries++; setTimeout(attempt, d); } else reject(new Error('script ' + src));
+        };
+        document.head.appendChild(s);
+      }
+      attempt();
+    });
+    scripts[src] = p;
+    p.catch(function () { delete scripts[src]; });
+    return p;
+  }
+
+  function loadModule(absUrl) {
+    return warm(absUrl).then(function () {
+      if (!dynImport) throw new Error('import');
+      return dynImport(absUrl);
+    });
+  }
+
+  function cssRetry(link) {
+    var n = Number(link.getAttribute('data-r') || 0);
+    if (n >= DELAYS.length) return;
+    var base = link.getAttribute('data-base') || plainUrl(link.getAttribute('href'));
+    var d = DELAYS[n];
+    boot.retries++;
+    setTimeout(function () {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.setAttribute('data-r', String(n + 1));
+      l.setAttribute('data-base', base);
+      l.onerror = function () { cssRetry(l); };
+      l.href = withQuery(base, n + 1);
+      if (link.parentNode) { link.parentNode.insertBefore(l, link.nextSibling); link.remove(); } else document.head.appendChild(l);
+    }, d);
+  }
+
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.src) return;
+    var u;
+    try { u = new URL(img.src, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin) return;
+    var n = Number(img.getAttribute('data-r') || 0);
+    if (n >= IMG_DELAYS.length) return;
+    var base = img.getAttribute('data-base') || plainUrl(u.href);
+    img.setAttribute('data-base', base);
+    img.setAttribute('data-r', String(n + 1));
+    boot.retries++;
+    setTimeout(function () { img.src = withQuery(base, n + 1); }, IMG_DELAYS[n]);
+  }, true);
+
+  function showError() {
+    var box = $('boot-error');
+    if (box && boot.state !== 'started') box.hidden = false;
+    var note = $('boot');
+    if (note && boot.state !== 'started') note.hidden = true;
+  }
+  function started() {
+    boot.state = 'started';
+    clearTimeout(timer);
+    var note = $('boot'), box = $('boot-error');
+    if (note) note.hidden = true;
+    if (box) box.hidden = true;
+  }
+  // Trang chưa chạy được: thử một lần tải lại (tối đa mỗi 60 giây), nếu vẫn lỗi thì hiện hộp báo.
+  function fail(err) {
+    if (boot.state === 'started') return;
+    try { console.error(err); } catch (e) { /* không có console */ }
+    var last = 0, can = true;
+    try { last = Number(sessionStorage.getItem(RETRY_KEY) || 0); } catch (e) { can = false; }
+    if (can && Date.now() - last > 60000) {
+      try { sessionStorage.setItem(RETRY_KEY, String(Date.now())); } catch (e) { can = false; }
+    } else can = false;
+    if (can) {
+      warm(ENTRY, 'reload').then(function () { location.reload(); });
+      return;
+    }
+    boot.state = 'failed';
+    showError();
+  }
+
+  var timer = setTimeout(function () { if (boot.state !== 'started') showError(); }, 30000);
+
+  function begin() {
+    var button = $('boot-reload');
+    if (button) button.addEventListener('click', function () {
+      button.disabled = true;
+      warm(ENTRY, 'reload').then(function () { location.reload(); });
+    });
+    if (!dynImport || !realFetch) { fail(new Error('trình duyệt cũ')); return; }
+    loadScript('/static/vendor/marked.min.js')
+      .then(function () { return warm(ENTRY); })
+      .then(function () { return dynImport(ENTRY); })
+      .catch(fail);
+  }
+
+  boot.started = started;
+  boot.fail = fail;
+  boot.loadScript = loadScript;
+  boot.loadModule = loadModule;
+  boot.css = cssRetry;
+  boot.begin = begin;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
+})();
+</script>
+<link rel="stylesheet" href="/static/css/site.css" onerror="__boot.css(this)">
+<link rel="stylesheet" href="/static/css/quickstart.css" onerror="__boot.css(this)">
+<link rel="stylesheet" href="/static/css/docs.css" onerror="__boot.css(this)">
+<link rel="stylesheet" href="/static/css/sim.css" onerror="__boot.css(this)">
+<link rel="stylesheet" href="/static/css/sim-draw.css" onerror="__boot.css(this)">
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua phần đầu trang</a>
@@ -22,6 +222,11 @@
 <div id="layout" class="layout">
   <nav id="sidenav" class="sidenav" aria-label="Mục lục"></nav>
   <main id="main" class="main">
+    <div id="boot" role="status">Đang tải trang…</div>
+    <div id="boot-error" role="alert" hidden>
+      <p>Trang chưa tải xong, có thể do mạng chập chờn.</p>
+      <button id="boot-reload" type="button">Tải lại trang</button>
+    </div>
     <article id="article" class="article"></article>
     <nav id="pager" class="pager" aria-label="Bài trước và bài sau"></nav>
   </main>
@@ -29,7 +234,5 @@
 </div>
 <div id="backdrop" class="backdrop" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/static/vendor/marked.min.js"></script>
-<script type="module" src="/static/js/app.js"></script>
 </body>
 </html>

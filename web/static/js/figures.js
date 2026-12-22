@@ -3,6 +3,10 @@ const C = { fused: '#d9660a', gps: '#2a78d6', imu: '#7b4fc9', truth: '#2f3b4c', 
 
 let plotly = null;
 function loadPlotly() {
+  if (globalThis.__boot?.loadScript) {
+    plotly ??= globalThis.__boot.loadScript('/static/vendor/plotly.min.js').then(() => window.Plotly, () => { plotly = null; throw new Error('Plotly'); });
+    return plotly;
+  }
   plotly ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = '/static/vendor/plotly.min.js';

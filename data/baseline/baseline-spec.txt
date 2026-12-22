@@ -1,0 +1,20 @@
+Phiên bản Baseline
+
+1. Phạm vi Data Generator
+Data Generator mo phỏng quỹ đạo chuyển động 2D của xe tự hành/UAV trong mặt phắng (x-y), gồm dữ liệu ground truth, IMU và GPS. IMU có tần số cao 50 Hz, GPS có tần số thấp 2 Hz. Phiên bản baseline sử dụng nhiễu trắng cho accelerometer, gyroscope và GPS; chua xét bias, GPS outage, GPS outlier hay các hiệu ứng 3D nâng cao.
+
+2. Phạm vi Algorithm
+Các nhóm tự do sáng tạo, cải tiến thuật toán.
+
+3. Interface dữ liệu đầu ra
+Data Generator xuất một thư mục dataset gồm:
+- imu.csv: t, ax, ay, gyro
+- gps.csv: t, x, y
+- ground_truth.csv: t, x, y, vx, vy, theta, omega
+- metadata.json: thông tin trajectory, sampling rate, noise.
+
+4. Đánh giá hiệu quả
+Kết quả được so sánh với ground truth và đưa ra thông số position RMSE:
+- Sai số vị trí trung bình, đơn vị mét
+- Hình quỹ đạo so sánh giữa quỹ đạo thực tế và hình quỹ đạo sau khi đã áp dụng thuật toán.
+Ngoài ra, các nhóm tuỳ ý mở rộng theo ý thích.

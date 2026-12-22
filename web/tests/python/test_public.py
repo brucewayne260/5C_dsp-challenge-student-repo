@@ -943,3 +943,90 @@ def test_password_not_in_any_answer_or_log(site, capfd):
     out = capfd.readouterr()
     for blob in chunks + [out.out.encode(), out.err.encode()]:
         assert site.password.encode() not in blob
+
+
+# ---- giai đoạn 8: file tĩnh nhớ tạm chỉ sau cổng
+def _static_js():
+    base = os.path.join(server.STATIC, "js")
+    for name in sorted(os.listdir(base)):
+        if name.endswith(".js") and os.path.getsize(os.path.join(base, name)) > 2000:
+            return "/static/js/" + name
+    pytest.skip("không có file js mẫu")
+
+
+def test_static_needs_a_session_also_with_if_none_match(site):
+    path = _static_js()
+    cookie = site.login()
+    status, headers, body = site.ask("GET", path, cookie=cookie)
+    tag = headers["etag"]
+    assert status == 200 and headers["cache-control"] == "private, max-age=600"
+    for extra in ({}, {"If-None-Match": tag}, {"If-None-Match": "*"}, {"Accept-Encoding": "gzip", "If-None-Match": tag}):
+        status, headers, payload = site.ask("GET", path, headers=extra)
+        assert status == 401 and "etag" not in headers and headers["cache-control"] == "no-store"
+        assert b"function" not in payload and b"import" not in payload
+        status, headers, _ = site.ask("GET", path, headers=dict(extra, Accept="text/html"))
+        assert status == 303 and headers["location"].startswith("/dang-nhap") and "etag" not in headers
+    status, headers, payload = site.ask("GET", "/static/vendor/marked.min.js", headers={"If-None-Match": "*"})
+    assert status == 401 and "etag" not in headers
+
+
+def test_static_with_session_keeps_security_headers_on_200_and_304(site):
+    path = _static_js()
+    cookie = site.login()
+    _, first, _ = site.ask("GET", path, cookie=cookie)
+    status, headers, body = site.ask("GET", path, cookie=cookie, headers={"If-None-Match": first["etag"]})
+    assert status == 304 and body == b"" and headers["etag"] == first["etag"]
+    assert headers["cache-control"] == "private, max-age=600" and "public" not in headers["cache-control"]
+    assert headers["x-frame-options"] == "DENY" and headers["referrer-policy"] == "no-referrer"
+    assert headers["content-security-policy"] == "frame-ancestors 'none'" and headers["server"] == "insgps"
+    assert headers["x-content-type-options"] == "nosniff"
+    status, headers, packed = site.ask("GET", path + "?r=1", cookie=cookie, headers={"Accept-Encoding": "gzip"})
+    assert status == 200 and headers["content-encoding"] == "gzip" and headers["vary"] == "Accept-Encoding"
+    assert headers["x-frame-options"] == "DENY" and len(packed) > 0
+
+
+def test_html_login_page_and_api_stay_no_store_in_public_mode(site):
+    cookie = site.login()
+    for path, kw in (("/dang-nhap", {}), ("/static/login.html", {}), ("/", {"cookie": cookie}), ("/mo-phong", {"cookie": cookie}),
+                     ("/api/status", {"cookie": cookie}), ("/content/nav.json", {"cookie": cookie})):
+        status, headers, _ = site.ask("GET", path, **kw)
+        assert headers["cache-control"] == "no-store" and "etag" not in headers, path
+    for path in ("/static/login.css", "/static/login.js"):
+        status, headers, _ = site.ask("GET", path)
+        assert status == 200 and headers["cache-control"] == "private, max-age=600" and "etag" in headers
+
+
+def test_gate_with_dead_cookies_and_validators_on_both_hosts(site):
+    path = _static_js()
+    live = site.login()
+    tag = site.ask("GET", path, cookie=live)[1]["etag"]
+    gone = site.login()
+    site.ask("POST", "/api/logout", {}, cookie=gone)                       # cookie đã đăng xuất
+    expired = site.login()
+    site.clock.now += public_mode.ABSOLUTE_S + 1                          # hết hạn (live cũng hết)
+    cookies = {"absent": None, "made-up": "__Host-insgps_session=" + "a" * 43,
+               "logged-out": gone, "expired": expired, "expired-first": live}
+    hosts = (NAME, "127.0.0.1:%d" % site.port)
+    for name, cookie in cookies.items():
+        for host in hosts:
+            for extra in ({"If-None-Match": tag}, {"If-None-Match": "*"}, {"If-None-Match": tag, "Accept-Encoding": "gzip"}):
+                for accept in ({}, {"Accept": "text/html"}):
+                    for target in (path, "/static/vendor/marked.min.js", "/content/img/x.webp", "/static/css/site.css"):
+                        status, headers, body = site.ask("GET", target, cookie=cookie, host=host, headers=dict(extra, **accept))
+                        assert status in (401, 303) and body in (b"", ) or status == 401, (name, host, target, status)
+                        assert status != 304 and "etag" not in headers and "content-encoding" not in headers, (name, target)
+                        assert headers["cache-control"] == "no-store", (name, target)
+                        assert b"function" not in body and b"import" not in body
+
+
+def test_one_cache_control_header_on_304_in_public_mode(site):
+    path = _static_js()
+    cookie = site.login()
+    tag = site.ask("GET", path, cookie=cookie)[1]["etag"]
+    conn = http.client.HTTPConnection("127.0.0.1", site.port, timeout=30)
+    conn.request("GET", path, headers={"Host": NAME, "Cookie": cookie, "If-None-Match": tag})
+    answer = conn.getresponse()
+    answer.read()
+    conn.close()
+    assert answer.status == 304 and answer.msg.get_all("Cache-Control") == ["private, max-age=600"]
+    assert len(answer.msg.get_all("X-Frame-Options")) == 1

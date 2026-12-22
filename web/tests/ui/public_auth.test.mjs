@@ -230,7 +230,7 @@ async function launchEdge(spkiPin, debugPort) {
       await cdp.send('Page.navigate', { url });
     },
     async submitLogin(password) {
-      await cdp.waitFor('document.readyState === "complete" && !!document.getElementById("password") && !!document.getElementById("submit")');
+      await cdp.waitFor('document.readyState === "complete" && !!document.getElementById("password") && !!document.getElementById("submit") && !document.getElementById("submit").disabled');
       await delay(80);
       await cdp.eval(`(() => {
         const inp = document.getElementById('password');

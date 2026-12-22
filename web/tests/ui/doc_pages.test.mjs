@@ -5,7 +5,7 @@
 // and screenshots for visual inspection.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
@@ -29,6 +29,9 @@ const MA_GIA_SLUGS = new Set([
   'cham-diem',
 ]);
 
+// Bài hướng dẫn trang Mô phỏng: các mục theo thứ tự và số mục của danh sách sau mỗi hình (01 đến 10).
+const GUIDE_SECTIONS = ['Bước 1. Mở trang và làm quen (tab Mặt phẳng 2D)', 'Bước 2. Chỉnh thông số và phát lại', 'Bước 3. Thử lỗi cảm biến và cách chữa', 'Bước 4. Đọc các biểu đồ', 'Bước 5. Tính đường sai số theo mức nhiễu', 'Bước 6. Tab Không gian (3D)', 'Bước 7. Tab Dữ liệu thật (KITTI)', 'Bước 8. Dùng trên điện thoại', 'Khi trang báo trạng thái', 'Câu hỏi hay gặp', 'Nguồn'];
+const GUIDE_MARKERS = [9, 9, 5, 6, 5, 6, 5, 7, 4, 3];
 const REQUIRED_SECTIONS = [
   'Ví dụ đời thường',
   'Lý thuyết',
@@ -52,6 +55,9 @@ test('Stage 2 Point 3: Documentation pages at 1440x900 and 390x844 (order, 8 par
   const browser = await launchBrowser();
 
   try {
+    assert.equal(DOC_PAGES.length, 15, `Expected 15 doc pages in nav.json, got ${DOC_PAGES.length}`);
+    assert.ok(DOC_PAGES.some((p) => p.path === '/documentation/huong-dan-mo-phong'));
+
     // Collect valid glossary term IDs from /glossary once
     await browser.setViewport(1440, 900);
     await browser.navigate(`${BASE_URL}/glossary`);
@@ -83,6 +89,7 @@ test('Stage 2 Point 3: Documentation pages at 1440x900 and 390x844 (order, 8 par
           const katexErrors = document.querySelectorAll('#article .katex-error').length;
           const imgs = [...document.querySelectorAll('#article img')].map(img => ({
             src: img.getAttribute('src'),
+            alt: img.getAttribute('alt') || '',
             ok: img.complete && img.naturalWidth > 0,
           }));
           const codeBoxes = [...document.querySelectorAll('#article .code-box:not(.ma-gia)')].map(box => ({
@@ -109,8 +116,55 @@ test('Stage 2 Point 3: Documentation pages at 1440x900 and 390x844 (order, 8 par
         for (const img of check.imgs) {
           assert.ok(img.ok, `${page.path} @${width}: broken image ${img.src}`);
         }
+        if (slug === 'huong-dan-mo-phong') {
+          assert.ok(check.imgs.length >= 10, `${page.path} @${width}: expected >= 10 images, got ${check.imgs.length}`);
+          let totalBytes = 0;
+          const seen = new Set();
+          for (const img of check.imgs) {
+            assert.ok(img.src && img.src.endsWith('.webp'), `Expected .webp src, got ${img.src}`);
+            assert.ok(img.alt.trim().length > 0, `Missing alt text for ${img.src}`);
+            const diskPath = join(PROJECT_ROOT, 'web', ...img.src.replace(/^\//, '').split('/'));
+            const st = statSync(diskPath);
+            const hdr = readFileSync(diskPath).subarray(0, 12);
+            assert.equal(hdr.subarray(0, 4).toString('ascii'), 'RIFF', `${img.src} not RIFF`);
+            assert.equal(hdr.subarray(8, 12).toString('ascii'), 'WEBP', `${img.src} not WEBP`);
+            assert.ok(st.size <= 150 * 1024, `${img.src} too large: ${st.size} bytes > 150 KB`);
+            if (!seen.has(diskPath)) {
+              seen.add(diskPath);
+              totalBytes += st.size;
+            }
+            const res = await fetch(`${BASE_URL}${img.src}`);
+            assert.equal(res.status, 200);
+            assert.equal(res.headers.get('content-type'), 'image/webp');
+          }
+          assert.ok(totalBytes <= 2.5 * 1024 * 1024, `Total image bytes ${totalBytes} > 2.5 MB`);
+        }
 
-        if (page.path !== '/documentation') {
+        if (slug === 'huong-dan-mo-phong') {
+          // Bài hướng dẫn từng bước: khung riêng (kế hoạch giai đoạn 7, điểm 3).
+          const g = await browser.evalJs(`(() => {
+            const art = document.querySelector('#article');
+            const flow = [...art.querySelectorAll('h1, h2, p')];
+            const firstH2 = flow.findIndex((n) => n.tagName === 'H2');
+            const intro = flow.slice(0, firstH2).filter((n) => n.tagName === 'P' && !n.closest('blockquote') && n.textContent.trim().length > 20).length;
+            const lists = [...art.querySelectorAll('img')].map((img) => {
+              let n = img.closest('figure') ?? img.closest('p'); n = n && n.nextElementSibling;
+              return n && n.tagName === 'OL' ? [...n.children].map((li) => li.firstElementChild?.tagName === 'STRONG' || li.firstChild?.nodeName === 'STRONG') : null;
+            });
+            return { intro, h2s: [...art.querySelectorAll('h2')].map((h) => h.textContent.trim()), lists,
+              notes: art.querySelectorAll('blockquote.note').length, warns: art.querySelectorAll('blockquote.warn').length,
+              tables: art.querySelectorAll('table').length, h1: art.querySelectorAll('h1').length };
+          })()`);
+          assert.equal(g.h1, 1);
+          assert.ok(g.intro >= 1, `${page.path} @${width}: thiếu câu giới thiệu trước mục đầu`);
+          assert.deepEqual(g.h2s, GUIDE_SECTIONS, `${page.path} @${width}: danh sách mục`);
+          assert.deepEqual(g.lists.map((l) => (l ? l.length : -1)), GUIDE_MARKERS, `${page.path} @${width}: số mục danh sách theo từng hình`);
+          for (const l of g.lists) assert.ok(l.every(Boolean), `${page.path} @${width}: có mục không mở đầu bằng chữ đậm`);
+          assert.ok(g.notes >= 1 && g.warns >= 1, `${page.path} @${width}: thiếu khối Lưu ý hoặc Cảnh báo`);
+          assert.equal(g.tables, 0, 'bài hướng dẫn không dùng bảng');
+        }
+
+        if (page.path !== '/documentation' && slug !== 'huong-dan-mo-phong') {
           assert.match(check.articleText, /Nói ngắn gọn:/, `${page.path}: missing Nói ngắn gọn`);
           assert.equal(check.h2s.length, REQUIRED_SECTIONS.length, `${page.path}: unexpected h2 list ${JSON.stringify(check.h2s)}`);
           for (let i = 0; i < REQUIRED_SECTIONS.length; i++) {
@@ -184,6 +238,16 @@ test('Stage 2 Point 3: Documentation pages at 1440x900 and 390x844 (order, 8 par
     await browser.waitFor(`document.querySelector('#article h1')?.textContent.includes('Không tìm thấy trang')`);
     const resp404 = await fetch(`${BASE_URL}/documentation/khong-co-trang-nay`, { headers: { Accept: 'text/html' } });
     assert.equal(resp404.status, 404, `Expected 404 for unknown /documentation/khong-co-trang-nay, got ${resp404.status}`);
+
+    // 4. /mo-phong shows visible link "Xem hướng dẫn dùng trang này" -> /documentation/huong-dan-mo-phong
+    await browser.setViewport(1440, 900);
+    await browser.navigate(`${BASE_URL}/mo-phong`);
+    await browser.waitFor(`Boolean(document.querySelector('.sim-guide a[href="/documentation/huong-dan-mo-phong"]'))`);
+    const simLink = await browser.evalJs(`(() => {
+      const a = document.querySelector('.sim-guide a[href="/documentation/huong-dan-mo-phong"]');
+      return a ? { text: a.textContent.trim(), rect: a.getBoundingClientRect().toJSON() } : null;
+    })()`);
+    assert.ok(simLink && simLink.text.includes('Xem hướng dẫn dùng trang này') && simLink.rect.width > 0 && simLink.rect.height > 0, JSON.stringify(simLink));
 
     assertOnlyLocalRequests(browser.allRequests);
   } finally {

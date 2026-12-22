@@ -40,15 +40,38 @@ export function uploadTooLarge(bytes, limit) {
 
 const sameSite = (url) => typeof url === 'string' ? url.startsWith('/') && !url.startsWith('//') : false;
 
+const methodOf = (input, init) => String(init?.method ?? (input && typeof input === 'object' ? input.method : undefined) ?? 'GET').toUpperCase();
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 // fetch bọc lại: mã 401 ở bất kỳ yêu cầu nào của trang này (trừ đăng nhập) đưa người đọc về trang đăng nhập.
-export function gateFetch(realFetch, onLogin) {
+// Yêu cầu GET gặp lỗi mạng, 502 hoặc 504 được thử lại hai lần (sau 500 ms rồi 1500 ms); POST không bao giờ được thử lại,
+// vì có thể máy chủ đã nhận việc. Việc bị hủy (AbortError) cũng không được thử lại.
+export function gateFetch(realFetch, onLogin, { delays = [500, 1500], sleep = wait } = {}) {
   return async (input, init) => {
-    const res = await realFetch(input, init);
+    const canRetry = methodOf(input, init) === 'GET';
+    let res;
+    for (let n = 0; ; n++) {
+      try {
+        res = await realFetch(input, init);
+      } catch (err) {
+        if (!canRetry || err?.name === 'AbortError' || init?.signal?.aborted || input?.signal?.aborted || n >= delays.length) throw err;
+        await sleep(delays[n]);
+        continue;
+      }
+      if (canRetry && (res.status === 502 || res.status === 504) && n < delays.length && !init?.signal?.aborted && !input?.signal?.aborted) {
+        await sleep(delays[n]);
+        continue;
+      }
+      break;
+    }
     const url = typeof input === 'string' ? input : input?.url;
     if (res.status === 401 && sameSite(url) && !url.startsWith('/api/login') && !url.startsWith(LOGIN)) onLogin();
     return res;
   };
 }
+
+// Nạp một mô-đun qua khung khởi động của trang (làm nóng và thử lại); không có khung (kiểm thử Node) thì import thường.
+export const loadModule = (absUrl) => (globalThis.__boot?.loadModule ? globalThis.__boot.loadModule(absUrl) : import(absUrl));
 
 // Một yêu cầu JSON của trang: gửi, đọc, và đổi mã lỗi thành câu cho người đọc.
 export async function request(fetchFn, path, body, { limit, onLogin = () => {} } = {}) {

@@ -1,4 +1,6 @@
 // Ba khối riêng của trang Documentation: hình bấm thử, mã nguồn và bảng tham số.
+import { loadModule } from './net.js';
+
 let cleanups = [];
 let page = 0;
 
@@ -32,7 +34,7 @@ function getJson(url) {
 }
 
 async function api(path, body) {
-  const { api: call } = await import('./app.js');
+  const { api: call } = await loadModule(new URL('./app.js', import.meta.url).href);
   return call(path, body);
 }
 
@@ -40,7 +42,7 @@ export async function mountWidget(host, name, run) {
   const mine = page;
   try {
     if (!/^[a-z0-9-]+$/.test(name)) throw new Error(name);
-    const mod = await import(`/static/js/docs/${name}.js`);
+    const mod = await loadModule(new URL(`./docs/${name}.js`, import.meta.url).href);
     await new Promise((r) => requestAnimationFrame(r));
     if (mine !== page) return;
     const stop = await mod.mount(host, { run, api });
