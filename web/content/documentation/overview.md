@@ -12,7 +12,7 @@ Trong dự án, việc đếm bước là [IMU](thuat-ngu:imu), còn cái cây q
 
 ### Ý cơ bản
 
-![Hình minh họa: dữ liệu đi qua ba chặng, từ nguồn tín hiệu tới chấm điểm](/content/img/doc-buc-tranh-chung-ba-chang.svg)
+![Hình minh họa: dữ liệu đi qua ba chặng, từ nguồn tín hiệu tới chấm điểm](/content/img/doc-overview-three-steps.svg)
 
 Đầu tiên máy tính tạo một [đường thật](thuat-ngu:duong-that). Từ đường đó nó tạo số đo IMU và GPS, có cộng thêm [nhiễu](thuat-ngu:nhieu). Thuật toán chỉ nhận hai loại số đo này. Cuối cùng, phần chấm điểm mới mở đường thật ra để so.
 
@@ -52,7 +52,7 @@ Dự án giải một lần cho cả quãng đường, sau khi đã có đủ s�
 ## Thử ngay
 
 ```tuong-tac
-so-do-khoi
+block-diagram
 ```
 
 - Chỉ chuột (hoặc dùng phím Tab) vào khối "Gộp số đo IMU" để xem nó nhận gì và trả gì.
@@ -61,7 +61,7 @@ so-do-khoi
 
 ## Trong dự án này
 
-Toàn bộ chuỗi chạy bằng MATLAB trong thư mục `ins_gps_2d/`. Web chỉ gọi MATLAB và vẽ kết quả. Khi không có MATLAB, web dùng một lần chạy đã lưu sẵn.
+Toàn bộ chuỗi chạy bằng MATLAB trong các thư mục `src/data_generator/baseline/`, `src/algorithm/baseline/` và `src/evaluator/`. Web chỉ gọi MATLAB và vẽ kết quả. Khi không có MATLAB, web dùng một lần chạy đã lưu sẵn.
 
 Baseline chưa xử lý: chuyển động 3D, [độ lệch cố định](thuat-ngu:bias) của IMU, [mất GPS](thuat-ngu:mat-gps) và [GPS báo sai](thuat-ngu:outlier). Ba điều sau cùng bạn bật thử được trên trang [Mô phỏng](/mo-phong). Cách chúng làm hỏng đường đi và cách chữa: [Khi cảm biến có lỗi](/documentation/khi-cam-bien-co-loi).
 

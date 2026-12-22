@@ -58,7 +58,7 @@ Hai điều rút ra:
 
 Mặc định $seed = 42$.
 
-Trong mã: `ins_gps_2d/make_dataset_2d.m` (hàm `make_dataset_2d`, `add_faults`), `ins_gps_2d/generate_trajectory_2d.m`, `generate_imu_2d.m`, `generate_gps_2d.m`.
+Trong mã: `src/data_generator/baseline/make_dataset_2d.m` (hàm `make_dataset_2d`, `add_faults`), `src/data_generator/baseline/generate_trajectory_2d.m`, `generate_imu_2d.m`, `generate_gps_2d.m`.
 
 ## 2. Hệ trục và trạng thái 2D
 
@@ -88,7 +88,7 @@ $$R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\thet
 
 Góc $\theta$ được giữ liên tục (hàm `unwrap`), nên có thể lớn hơn $\pi$ khi xe quay nhiều vòng.
 
-Trong mã: `ins_gps_2d/generate_trajectory_2d.m` (các dòng tính `theta`, `truth.ax`, `truth.ay`).
+Trong mã: `src/data_generator/baseline/generate_trajectory_2d.m` (các dòng tính `theta`, `truth.ax`, `truth.ay`).
 
 ## 3. Quỹ đạo chuẩn
 
@@ -152,7 +152,7 @@ $$t_k = \frac{k}{f_{IMU}}, \qquad k = 0, 1, \dots, \mathrm{round}(T_d \cdot f_{I
 
 Mặc định $T_d = 60$ s và $f_{IMU} = 50$ Hz cho 3001 mẫu, cách nhau 0.02 s. Thời gian chạy (`duration_s`) và thời gian một vòng (`lap_time_s`) là hai tham số riêng: chạy 60 s với một vòng 60 s thì xe đi đúng một vòng.
 
-Trong mã: `ins_gps_2d/generate_trajectory_2d.m` (hàm `generate_trajectory_2d`), `ins_gps_2d/make_dataset_2d.m` (dãy `t`).
+Trong mã: `src/data_generator/baseline/generate_trajectory_2d.m` (hàm `generate_trajectory_2d`), `src/data_generator/baseline/make_dataset_2d.m` (dãy `t`).
 
 ## 4. Tín hiệu IMU sạch
 
@@ -176,7 +176,7 @@ với $\omega$ ở công thức (10), đơn vị rad/s. Dấu dương là quay n
 
 IMU đọc cùng nhịp với dãy $t_k$ ở công thức (12). Số đo không bị làm tròn (lượng tử hoá) và không có trễ. Các hiệu ứng này không được mô phỏng.
 
-Trong mã: `ins_gps_2d/generate_imu_2d.m` (các trường `truth.ax`, `truth.ay`, `truth.omega` được cộng nhiễu ở bước sau).
+Trong mã: `src/data_generator/baseline/generate_imu_2d.m` (các trường `truth.ax`, `truth.ay`, `truth.omega` được cộng nhiễu ở bước sau).
 
 ## 5. Nhiễu IMU
 
@@ -219,7 +219,7 @@ Datasheet ghi con số 0.005 °/s/√Hz "tại 10 Hz" và con số 400 µg/√Hz
 
 Bản 2D mặc định không có độ lệch. Khi bật, độ lệch được thêm ở mục 7 (công thức 21). Đây là độ lệch **không đổi suốt lần chạy**. Độ lệch trôi chậm theo thời gian chỉ có ở bản 3D (mục 10).
 
-Trong mã: `ins_gps_2d/generate_imu_2d.m` (hàm `generate_imu_2d`), `ins_gps_2d/default_config_2d.m` (các trường `cfg.noise.*`).
+Trong mã: `src/data_generator/baseline/generate_imu_2d.m` (hàm `generate_imu_2d`), `src/data_generator/baseline/default_config_2d.m` (các trường `cfg.noise.*`).
 
 ## 6. GPS
 
@@ -257,7 +257,7 @@ Với CEP $= 2.5$ m: $\sigma_{gps} = 2.5 / 1.1774 \approx 2.1233$ m mỗi trục
 
 Bản 2D chỉ có nhiễu trắng này. Phần lệch trôi chậm và ăng-ten đặt lệch chỉ có ở bản 3D (mục 10).
 
-Trong mã: `ins_gps_2d/generate_gps_2d.m` (hàm `generate_gps_2d`), `ins_gps_2d/default_config_2d.m` (`cfg.noise.gps_cep_m`, `cfg.noise.gps_sigma`).
+Trong mã: `src/data_generator/baseline/generate_gps_2d.m` (hàm `generate_gps_2d`), `src/data_generator/baseline/default_config_2d.m` (`cfg.noise.gps_cep_m`, `cfg.noise.gps_sigma`).
 
 ## 7. Lỗi cảm biến
 
@@ -310,11 +310,11 @@ Bộ sinh còn giữ danh sách các lần đo bị sai (`data.wrong`) và thờ
 
 Các giá trị 15 m và 40 m là giá trị chọn cho mô phỏng.
 
-Trong mã: `ins_gps_2d/make_dataset_2d.m` (hàm `add_faults`); `web/matlab/web_sim_data.m` (đổi đơn vị của trang web, công thức 23).
+Trong mã: `src/data_generator/baseline/make_dataset_2d.m` (hàm `add_faults`); `web/matlab/web_sim_data.m` (đổi đơn vị của trang web, công thức 23).
 
 ## 8. Bảng tham số
 
-Hai nguồn tham số: `ins_gps_2d/default_config_2d.m` (cấu hình mặc định) và `web/matlab/sim_parameters.json` (các thanh trượt của trang Mô phỏng; cột "Khoảng trên web" lấy từ file này). Giá trị mặc định của trang web bằng giá trị của `default_config_2d.m`.
+Hai nguồn tham số: `src/data_generator/baseline/default_config_2d.m` (cấu hình mặc định) và `web/matlab/sim_parameters.json` (các thanh trượt của trang Mô phỏng; cột "Khoảng trên web" lấy từ file này). Giá trị mặc định của trang web bằng giá trị của `default_config_2d.m`.
 
 "Giá trị chọn cho mô phỏng" nghĩa là giá trị này do dự án tự đặt, không lấy từ tài liệu nào.
 
@@ -408,7 +408,7 @@ Những tham số sau có trong cùng cấu hình nhưng **không ảnh hưởng
 
 Hai tham số `believed_imu_noise`, `believed_gps_noise` là hệ số nhân so với nhiễu thật, dùng để cho thuật toán "tin sai" mức nhiễu. Dữ liệu được sinh với **nhiễu thật**; chỉ giá trị ghi trong biến `meta.noise` mà thuật toán đọc mới bị nhân hệ số. Ba mức tin này không bao giờ nhỏ hơn mức tối thiểu: $10^{-3}$ m/s² (gia tốc), $2 \cdot 10^{-5}$ rad/s (con quay), 0.01 m (GPS), vì thuật toán phải chia cho các số này.
 
-Trong mã: `ins_gps_2d/default_config_2d.m`, `web/matlab/sim_parameters.json`, `web/matlab/web_sim_data.m`.
+Trong mã: `src/data_generator/baseline/default_config_2d.m`, `web/matlab/sim_parameters.json`, `web/matlab/web_sim_data.m`.
 
 ## 9. File dữ liệu
 
@@ -480,11 +480,11 @@ Hàm `read_dataset_2d` đọc `imu.csv` và `gps.csv` (bắt buộc), `ground_tr
 
 Thiếu `metadata.json` hoặc thiếu một mức nhiễu thì dùng mức mặc định kèm cảnh báo. Mức nhiễu ghi bằng 0 được thay bằng mức tối thiểu ($10^{-3}$, $2 \cdot 10^{-5}$, 0.01) kèm cảnh báo. Nếu file ghi mật độ nhiễu mà thiếu độ lệch chuẩn, mã tính độ lệch chuẩn bằng công thức (16) với tần số IMU đo được từ dữ liệu.
 
-Trong mã: `ins_gps_2d/write_dataset_2d.m`, `write_csv_2d.m`, `read_dataset_2d.m`, `read_csv_2d.m`, `make_dataset_2d.m` (trường `data.meta`).
+Trong mã: `src/data_generator/baseline/write_dataset_2d.m`, `write_csv_2d.m`, `read_dataset_2d.m`, `read_csv_2d.m`, `make_dataset_2d.m` (trường `data.meta`).
 
 ## 10. Bản 3D
 
-Bản 3D nằm trong thư mục `ins_gps_project/`. Dùng cùng ý tưởng (đường thật, IMU và GPS lý tưởng, rồi cộng sai số) nhưng có ba chiều và nhiều loại sai số hơn. Trang Mô phỏng, tab "Không gian (3D)", gọi cùng các hàm này qua `W2/Phong/ui/matlab/ui_build.m`.
+Bản 3D nằm trong thư mục `src/data_generator/advanced/`. Dùng cùng ý tưởng (đường thật, IMU và GPS lý tưởng, rồi cộng sai số) nhưng có ba chiều và nhiều loại sai số hơn. Trang Mô phỏng, tab "Không gian (3D)", gọi cùng các hàm này qua `src/algorithm/advanced/ui/matlab/ui_build.m`.
 
 ### 10.1. Hệ trục và thời gian
 
@@ -621,7 +621,7 @@ Trạng thái giá trị: mọi giá trị GPS ở trên (`sigmaH`, `sigmaV`, `c
 
 ### 10.6. Bốn kịch bản
 
-Bốn kịch bản đều là đường số 8, 120 giây, IMU 100 Hz, GPS 1 Hz, `seed` 42, chỉ khác điều kiện. Bộ cấu hình đầy đủ nằm trong `config.json` của mỗi thư mục, trong `ins_gps_project/datasets/`:
+Bốn kịch bản đều là đường số 8, 120 giây, IMU 100 Hz, GPS 1 Hz, `seed` 42, chỉ khác điều kiện. Bộ cấu hình đầy đủ nằm trong `config.json` của mỗi thư mục, trong `data/advanced/`:
 
 | Thư mục | Cấp IMU | Tỉ lệ GPS báo sai | Mất GPS |
 |---|---|---|---|
@@ -634,7 +634,7 @@ Các thông số khác (đường đi, nhiễu GPS, ăng-ten) giống nhau ở c
 
 ### 10.7. Bảng tham số 3D
 
-Giá trị mặc định (`ins_gps_project/default_config.m`) và khoảng trên trang Mô phỏng (`web/matlab/sim3d_parameters.json`). Mọi giá trị trong bảng là **giá trị chọn cho mô phỏng**, trừ các dòng đã ghi nguồn ở mục 10.4.
+Giá trị mặc định (`src/data_generator/advanced/default_config.m`) và khoảng trên trang Mô phỏng (`web/matlab/sim3d_parameters.json`). Mọi giá trị trong bảng là **giá trị chọn cho mô phỏng**, trừ các dòng đã ghi nguồn ở mục 10.4.
 
 | Tham số | Khoá trong `cfg` | Mặc định | Đơn vị | Khoảng trên web |
 |---|---|---|---|---|
@@ -684,7 +684,7 @@ Hàm `save_dataset` ghi sáu file vào `datasets/<tên kịch bản>/`:
 
 Hàm `check_dataset` chạy năm kiểm tra sau mỗi lần sinh: (1) đổi toạ độ ENU sang vĩ độ-kinh độ rồi ngược lại phải ra đúng giá trị ban đầu; (2) IMU lý tưởng lúc đứng yên đo đúng $[0, 0, 9.81]$; (3) vòng kín: tích phân IMU lý tưởng phải ra lại đúng quỹ đạo thật; (4) nhiễu IMU sinh ra đúng mức đã đặt (đo lúc đứng yên); (5) nhiễu GPS sinh ra đúng mức đã đặt.
 
-Trong mã: `ins_gps_project/traj_generate.m`, `imu_params.m`, `imu_generate.m`, `gps_generate.m`, `Frames.m`, `save_dataset.m`, `check_dataset.m`, `default_config.m`, `generate_scenario_suite.m`; `W2/Phong/ui/matlab/ui_build.m`, `ui_generate.m`.
+Trong mã: `src/data_generator/advanced/traj_generate.m`, `imu_params.m`, `imu_generate.m`, `gps_generate.m`, `Frames.m`, `save_dataset.m`, `check_dataset.m`, `default_config.m`, `generate_scenario_suite.m`; `src/algorithm/advanced/ui/matlab/ui_build.m`, `ui_generate.m`.
 
 ## 11. Dữ liệu thật
 
@@ -748,23 +748,23 @@ Trong mã: `web/kitti.py` (hàm `status`, `load`, `block`, `noise_densities`, `a
 
 | Phần | File | Hàm | Việc làm |
 |---|---|---|---|
-| Cấu hình 2D | `ins_gps_2d/default_config_2d.m` | `default_config_2d` | mọi tham số mặc định |
-| Đường thật 2D | `ins_gps_2d/generate_trajectory_2d.m` | `generate_trajectory_2d` | vị trí, vận tốc, gia tốc, góc hướng, tốc độ quay |
-| IMU 2D | `ins_gps_2d/generate_imu_2d.m` | `generate_imu_2d` | cộng nhiễu trắng vào số đo lý tưởng |
-| GPS 2D | `ins_gps_2d/generate_gps_2d.m` | `generate_gps_2d` | chọn mẫu GPS và cộng nhiễu |
-| Bộ dữ liệu 2D | `ins_gps_2d/make_dataset_2d.m` | `make_dataset_2d`, `add_faults` | ghép các phần, thêm lỗi, tạo `meta` |
-| Ghi file | `ins_gps_2d/write_dataset_2d.m`, `write_csv_2d.m` | | ghi bốn file |
-| Đọc file | `ins_gps_2d/read_dataset_2d.m`, `read_csv_2d.m` | | đọc và kiểm tra |
+| Cấu hình 2D | `src/data_generator/baseline/default_config_2d.m` | `default_config_2d` | mọi tham số mặc định |
+| Đường thật 2D | `src/data_generator/baseline/generate_trajectory_2d.m` | `generate_trajectory_2d` | vị trí, vận tốc, gia tốc, góc hướng, tốc độ quay |
+| IMU 2D | `src/data_generator/baseline/generate_imu_2d.m` | `generate_imu_2d` | cộng nhiễu trắng vào số đo lý tưởng |
+| GPS 2D | `src/data_generator/baseline/generate_gps_2d.m` | `generate_gps_2d` | chọn mẫu GPS và cộng nhiễu |
+| Bộ dữ liệu 2D | `src/data_generator/baseline/make_dataset_2d.m` | `make_dataset_2d`, `add_faults` | ghép các phần, thêm lỗi, tạo `meta` |
+| Ghi file | `src/data_generator/baseline/write_dataset_2d.m`, `write_csv_2d.m` | | ghi bốn file |
+| Đọc file | `src/algorithm/baseline/read_dataset_2d.m`, `read_csv_2d.m` | | đọc và kiểm tra |
 | Tham số web | `web/matlab/sim_parameters.json` | | khoảng, mặc định, nguồn của từng thanh trượt |
 | Đổi tham số web | `web/matlab/web_sim_data.m` | `web_sim_data` | đổi đơn vị, tạo dữ liệu, đặt mức nhiễu thuật toán tin |
-| Quỹ đạo 3D | `ins_gps_project/traj_generate.m` | `traj_generate` | đường thật 3D |
-| Thông số IMU 3D | `ins_gps_project/imu_params.m` | `imu_params` | ba cấp IMU |
-| IMU 3D | `ins_gps_project/imu_generate.m` | `imu_generate` | lực riêng, tốc độ quay, sai số |
-| GPS 3D | `ins_gps_project/gps_generate.m` | `gps_generate` | ăng-ten lệch, nhiễu, báo sai, mất sóng |
-| Hệ toạ độ | `ins_gps_project/Frames.m` | `Frames.*` | LLA, ECEF, ENU, góc Euler, quaternion |
-| Xuất và kiểm 3D | `ins_gps_project/save_dataset.m`, `check_dataset.m` | | ghi file, năm kiểm tra |
-| Bốn kịch bản | `ins_gps_project/generate_scenario_suite.m` | | sinh `S1` đến `S4` |
-| 3D trên web | `W2/Phong/ui/matlab/ui_build.m`, `ui_generate.m` | `ui_build`, `ui_generate` | sinh dữ liệu theo thanh trượt |
+| Quỹ đạo 3D | `src/data_generator/advanced/traj_generate.m` | `traj_generate` | đường thật 3D |
+| Thông số IMU 3D | `src/data_generator/advanced/imu_params.m` | `imu_params` | ba cấp IMU |
+| IMU 3D | `src/data_generator/advanced/imu_generate.m` | `imu_generate` | lực riêng, tốc độ quay, sai số |
+| GPS 3D | `src/data_generator/advanced/gps_generate.m` | `gps_generate` | ăng-ten lệch, nhiễu, báo sai, mất sóng |
+| Hệ toạ độ | `src/data_generator/advanced/Frames.m` | `Frames.*` | LLA, ECEF, ENU, góc Euler, quaternion |
+| Xuất và kiểm 3D | `src/data_generator/advanced/save_dataset.m`, `check_dataset.m` | | ghi file, năm kiểm tra |
+| Bốn kịch bản | `src/data_generator/advanced/generate_scenario_suite.m` | | sinh `S1` đến `S4` |
+| 3D trên web | `src/algorithm/advanced/ui/matlab/ui_build.m`, `ui_generate.m` | `ui_build`, `ui_generate` | sinh dữ liệu theo thanh trượt |
 | Dữ liệu thật | `web/kitti.py` | `status`, `load`, `block`, `axis_checks` | đọc bản ghi, cắt đoạn |
 | Dữ liệu thật | `web/matlab/web_real_data.m` | `web_real_data` | số đọc GPS cộng nhiễu, mức tin |
 

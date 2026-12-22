@@ -34,12 +34,12 @@ class Replaced(Exception):
         super().__init__("Đã có yêu cầu mới hơn thay thế yêu cầu này.")
 
 
-def solve_week2(job):
+def solve_job(job):
     """job: {"ds": ..., "arguments": đối số của Options, "project": thư mục dự án},
     hoặc {"ping": True, "project": ...} để khởi động sẵn tiến trình và xem có GTSAM không."""
-    folder = os.path.join(job["project"], "legacy", "w2_phong")
-    if folder not in sys.path:
-        sys.path.append(folder)
+    for folder in sim3d.code_folders(job["project"]):
+        if folder not in sys.path:
+            sys.path.append(folder)
     from estimator import FactorGraphINS, Options      # nhập ở tiến trình con: cha không cần GTSAM
     if job.get("ping"):
         return True
@@ -99,7 +99,7 @@ class _Ticket:
 
 
 class Solver:
-    def __init__(self, solve=solve_week2):
+    def __init__(self, solve=solve_job):
         self.solve_function = solve
         self.cond = threading.Condition()
         self.waiting = {}             # client -> ticket, theo thứ tự tới trước (dict giữ thứ tự)

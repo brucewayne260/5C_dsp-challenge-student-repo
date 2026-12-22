@@ -37,13 +37,13 @@ Không cái nào dùng một mình là đủ. Cần một cách gộp chúng l�
 
 ## Sơ đồ khối
 
-![Ba nhóm khối: nguồn tín hiệu, xử lý tín hiệu, chấm điểm](/content/img/so-do-khoi.svg)
+![Ba nhóm khối: nguồn tín hiệu, xử lý tín hiệu, chấm điểm](/content/img/block-diagram.svg)
 
 ### 1. Tạo đường đi thật
 
 Máy tính vẽ sẵn một đường hình số 8 và cho xe chạy trên đó. Vì tự tạo nên ta biết chính xác ở mỗi lúc xe ở đâu, nhanh bao nhiêu và hướng nào. Đường này chỉ dùng để tạo số đo và để chấm điểm. Kích thước và tốc độ của đường là do nhóm tự chọn.
 
-![Đường đi thật lấy từ lần chạy đã lưu](/content/img/b1-duong-that.svg)
+![Đường đi thật lấy từ lần chạy đã lưu](/content/img/b1-true-path.svg)
 
 Tìm hiểu thêm: [Quỹ đạo chuẩn](/documentation/quy-dao-chuan).
 
@@ -67,7 +67,7 @@ Tìm hiểu thêm: [GPS và nhiễu](/documentation/gps-va-nhieu).
 
 Một [bộ lọc thông thấp](thuat-ngu:loc-thong-thap) giữ lại thay đổi chậm của tín hiệu IMU và làm yếu phần rung nhanh. Trong MATLAB, việc này nằm ở file `filter_imu_2d.m`.
 
-![Hình minh họa: tín hiệu trước và sau khi lọc](/content/img/b4-loc.svg)
+![Hình minh họa: tín hiệu trước và sau khi lọc](/content/img/b4-filter.svg)
 
 Dưới đây là tín hiệu thật sự của lần chạy đã lưu.
 
@@ -83,7 +83,7 @@ Tìm hiểu thêm: [Lọc nhiễu bằng bộ lọc số](/documentation/loc-nhi
 
 Để bắt đầu, thuật toán cần biết lúc đầu xe ở đâu, đi nhanh bao nhiêu và quay đầu về đâu. Nó không được xem đáp án. Nó nhìn vài điểm GPS đầu tiên và vẽ một đường cong trơn đi giữa các điểm đó. Từ đường cong này đoán ra [trạng thái ban đầu](thuat-ngu:trang-thai-ban-dau). File: `initial_state_2d.m`.
 
-![Hình minh họa: một đường cong đi giữa vài điểm GPS đầu và một mũi tên chỉ hướng](/content/img/b5-khoi-tao.svg)
+![Hình minh họa: một đường cong đi giữa vài điểm GPS đầu và một mũi tên chỉ hướng](/content/img/b5-init.svg)
 
 Tìm hiểu thêm: [Factor graph](/documentation/factor-graph).
 
@@ -91,7 +91,7 @@ Tìm hiểu thêm: [Factor graph](/documentation/factor-graph).
 
 Giữa hai lần có GPS, IMU đo được 25 bước nhỏ, mỗi bước 0.02 giây. Thay vì xử lý từng bước, ta cộng chúng thành một câu: trong nửa giây này xe quay bấy nhiêu, vận tốc đổi bấy nhiêu và đi được bấy xa. Cách này gọi là [gộp số đo IMU](thuat-ngu:gop-imu). Thuật toán cũng tính luôn câu đó đáng tin tới mức nào. File: `preintegrate_2d.m`.
 
-![Hình minh họa: 25 bước nhỏ nối đuôi nhau được gộp thành một mũi tên lớn](/content/img/b6-gop.svg)
+![Hình minh họa: 25 bước nhỏ nối đuôi nhau được gộp thành một mũi tên lớn](/content/img/b6-preintegrate.svg)
 
 Tìm hiểu thêm: [Gộp số đo IMU](/documentation/gop-so-do-imu).
 
@@ -107,7 +107,7 @@ Tìm hiểu thêm: [Factor graph](/documentation/factor-graph).
 
 Hãy coi mỗi sợi dây như một chiếc lò xo. Số đo càng đáng tin thì lò xo càng cứng. Bộ giải xê dịch tất cả các chấm cùng lúc cho tới khi tổng sức căng nhỏ nhất, rồi dừng khi lượng xê dịch đã rất nhỏ. File: `fuse_2d.m`.
 
-![Hình minh họa: các chấm ban đầu lệch được kéo dần về một đường trơn](/content/img/b8-giai.svg)
+![Hình minh họa: các chấm ban đầu lệch được kéo dần về một đường trơn](/content/img/b8-solve.svg)
 
 Tìm hiểu thêm: [Bộ giải](/documentation/bo-giai).
 
@@ -115,7 +115,7 @@ Tìm hiểu thêm: [Bộ giải](/documentation/bo-giai).
 
 Tại mỗi thời điểm có GPS, ta đo khoảng cách giữa vị trí ước lượng và vị trí thật. Từ các khoảng cách đó tính [RMSE](thuat-ngu:rmse) và [sai số trung bình](thuat-ngu:sai-so-trung-binh). Cả hai càng nhỏ càng tốt. File: `evaluate_2d.m`.
 
-![Hình minh họa: những đoạn ngắn nối đường ước lượng với đường thật là sai số](/content/img/b9-cham-diem.svg)
+![Hình minh họa: những đoạn ngắn nối đường ước lượng với đường thật là sai số](/content/img/b9-scoring.svg)
 
 Tìm hiểu thêm: [Chấm điểm](/documentation/cham-diem).
 

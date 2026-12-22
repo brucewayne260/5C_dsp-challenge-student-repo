@@ -10,7 +10,7 @@ Cắm vài hòn bi lên bàn, nối chúng với nhau bằng lò xo. Mỗi lò x
 
 ### Chấm và dây
 
-![Hình minh họa: các chấm nối nhau bằng dây IMU, mỗi chấm có một dây tới điểm GPS, chấm đầu có thêm một dây giữ hướng](/content/img/doc-factor-graph-cac-loai-day.svg)
+![Hình minh họa: các chấm nối nhau bằng dây IMU, mỗi chấm có một dây tới điểm GPS, chấm đầu có thêm một dây giữ hướng](/content/img/doc-factor-graph-factor-types.svg)
 
 - [Chấm](thuat-ngu:cham): [trạng thái](/documentation/he-truc-va-trang-thai) của xe ở một lần có GPS, gồm 5 số.
 - Dây IMU: nối hai chấm liền nhau, lấy từ [số đo IMU đã gộp](thuat-ngu:gop-imu).
@@ -64,7 +64,7 @@ Bảng $C$ được tính từ độ nhiễu của số đo IMU chưa lọc. Khi
 ## Thử ngay
 
 ```tuong-tac
-keo-cham
+drag-nodes
 ```
 
 - Kéo một chấm ra xa và xem tổng độ lệch tăng.

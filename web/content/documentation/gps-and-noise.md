@@ -25,7 +25,7 @@ $$z_x = x + \sigma n_1, \quad z_y = y + \sigma n_2$$
 
 Tờ thông số thường ghi [CEP](thuat-ngu:cep): bán kính vòng tròn quanh vị trí thật chứa **một nửa** số lần đo. CEP 2.5 m **không** có nghĩa là lần đo nào cũng nằm trong 2.5 m. Nửa còn lại nằm ngoài, một số ít lệch xa hơn nhiều.
 
-![Hình minh họa: các lần đo quanh vị trí thật, vòng trong chứa một nửa số điểm, vòng ngoài có bán kính gấp đôi](/content/img/doc-gps-vong-cep.svg)
+![Hình minh họa: các lần đo quanh vị trí thật, vòng trong chứa một nửa số điểm, vòng ngoài có bán kính gấp đôi](/content/img/doc-gps-cep-circle.svg)
 
 Khi hai trục nhiễu như nhau và độc lập, tỉ lệ số lần đo nằm trong bán kính $r$ là:
 
@@ -51,7 +51,7 @@ Bộ thu đo được nhanh hơn nhiều so với 2 lần mỗi giây. Con số 
 ## Thử ngay
 
 ```tuong-tac
-vong-cep
+cep-circle
 ```
 
 - Đổi CEP và xem đám điểm phình ra, co lại.

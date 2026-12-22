@@ -27,8 +27,7 @@ def test_parameter_table(port):
     groups = {g["key"] for g in body["groups"]}
     for row in body["parameters"]:
         assert row["group"] in groups and row["help"] and row["doc"].startswith("/documentation/")
-        page = os.path.join(server.CONTENT, "documentation", row["doc"].rsplit("/", 1)[1] + ".md")
-        assert os.path.isfile(page), row["key"]
+        assert server.doc_file(row["doc"].rsplit("/", 1)[1]), row["key"]
         if row["type"] == "choice":
             assert row["default"] in [c["value"] for c in row["choices"]]
         else:
@@ -267,3 +266,16 @@ def test_stop_really_stops(matlab_server):
     later = json.loads(ask(matlab_server, "GET", "/api/sim/sweep/" + body["id"])[1])
     assert later["done"] == report["done"]
     assert ask(matlab_server, "GET", "/api/sim/sweep/0123")[0] == 404
+
+
+def test_make_sim_samples_matches_server_sample_files():
+    import re
+    script = os.path.join(server.GLUE, "make_sim_samples.m")
+    with open(script, encoding="utf-8") as fh:
+        text = fh.read()
+    pairs = re.findall(r"^\s*'([a-z0-9-]+)',\s*'([a-z0-9-]+)',\s*'", text, re.MULTILINE)
+    assert len(pairs) == 10
+    mapping = {k: v for k, v in pairs if k != v}
+    assert mapping == server.SAMPLE_FILES
+    for _key, fname in pairs:
+        assert os.path.isfile(os.path.join(server.SAMPLE, "sim", fname + ".json")), fname

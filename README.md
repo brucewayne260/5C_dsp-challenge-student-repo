@@ -1,29 +1,51 @@
-# Web minh họa kết hợp IMU và GPS bằng factor graph
+# Kết hợp IMU và GPS bằng factor graph
 
-Đây là trang web của đề tài kết hợp cảm biến quán tính (IMU) và GPS để ước lượng đường đi của xe bằng factor graph. Trang giải thích thuật toán, cho chạy thử, và cho chỉnh thông số để xem sai số thay đổi ra sao. Toàn bộ chạy trên máy của bạn, qua địa chỉ `http://127.0.0.1:8766`.
+Đề tài của nhóm: ước lượng đường đi của xe từ hai cảm biến có sai số. IMU (gia tốc kế và con quay) đo nhanh nhưng sai số cộng dồn. GPS đo vị trí chậm hơn và nhiễu hơn, nhưng không trôi. Thuật toán ghép hai nguồn bằng factor graph (bài toán bình phương nhỏ nhất) và chấm điểm bằng đường đi thật của dữ liệu mô phỏng.
+
+Kho mã gồm bốn phần:
+
+- bộ sinh dữ liệu mô phỏng (`src/data_generator/`);
+- thuật toán kết hợp (`src/algorithm/`);
+- bộ chấm điểm (`src/evaluator/`);
+- một trang web giải thích thuật toán và cho chạy thử (`web/`), chạy trên máy của bạn qua địa chỉ `http://127.0.0.1:8766`.
+
+Hai bản của mỗi phần: `baseline/` là bản 2D theo đề bài chung (MATLAB), `advanced/` là bản 3D mở rộng (MATLAB sinh dữ liệu, Python và GTSAM giải).
+
+## Đọc ở đâu
+
+| Cần biết | Đọc |
+|---|---|
+| Mô hình dữ liệu, các nguồn tham số | [docs/data-model.md](docs/data-model.md) |
+| Dữ liệu vào và ra, lệnh chạy | [docs/interface.md](docs/interface.md) |
+| Cài đặt và cách chạy | [docs/usage.md](docs/usage.md) |
+| Bộ sinh dữ liệu, từng công thức | [docs/data-generator.md](docs/data-generator.md) (bản PDF: [docs/data-generator.pdf](docs/data-generator.pdf)) |
+| Thuật toán, từng công thức và mã giả | [docs/algorithm.md](docs/algorithm.md) (bản PDF: [docs/algorithm.pdf](docs/algorithm.pdf)) |
+| Bản 3D và các kịch bản S1 đến S4 | [reports/baseline-3d.md](reports/baseline-3d.md) |
+| Mở web cho bạn bè bằng mật khẩu | [docs/public-mode-guide.md](docs/public-mode-guide.md) |
+| Giấy phép của phần mềm và dữ liệu bên ngoài | [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) |
 
 ## Cài đặt
 
 1. Cài Miniforge hoặc Anaconda.
-2. Trong thư mục này, tạo môi trường Python từ file `environment.yml`:
+2. Ở thư mục gốc của kho, tạo môi trường Python từ `environment.yml`:
 
-```
+```text
 conda env create -f environment.yml
 ```
 
-Môi trường có tên `ins_gps`. `CHAY_WEB.bat` tự tìm môi trường này trong thư mục cá nhân của bạn.
-3. Chỉ khi muốn tính toán thật: cài MATLAB R2025a, rồi trong môi trường `ins_gps` chạy `pip install matlabengine==25.1` (bộ MATLAB Engine cho Python). Dự án không kèm MATLAB.
+Môi trường có tên `ins_gps`. `run_web.bat` tự tìm nó trong thư mục cá nhân của bạn.
+3. Chỉ khi muốn tính toán thật: cài MATLAB R2025a, rồi trong môi trường `ins_gps` chạy `pip install matlabengine==25.1` (bộ MATLAB Engine cho Python). Kho không kèm MATLAB.
 
-## Chạy
+## Chạy web
 
-Vào thư mục [ins_gps_web](ins_gps_web), bấm đúp `CHAY_WEB.bat`, hoặc gõ trong cửa sổ lệnh:
+Ở thư mục gốc của kho, bấm đúp `run_web.bat`, hoặc gõ trong cửa sổ lệnh:
 
 | Lệnh | Việc làm |
 |---|---|
-| `CHAY_WEB.bat` | Web trên máy bạn, có dùng MATLAB nếu có |
-| `CHAY_WEB.bat khong-matlab` | Web trên máy bạn, không dùng MATLAB |
-| `CHAY_WEB.bat cong-khai` | Web có mật khẩu cho bạn bè, có dùng MATLAB (xem `HUONG_DAN_CONG_KHAI.md`) |
-| `CHAY_WEB.bat cong-khai khong-matlab` | Như trên, không dùng MATLAB |
+| `run_web.bat` | Web trên máy bạn, có dùng MATLAB nếu có |
+| `run_web.bat no-matlab` | Web trên máy bạn, không dùng MATLAB |
+| `run_web.bat public` | Web có mật khẩu cho bạn bè, có dùng MATLAB (xem [docs/public-mode-guide.md](docs/public-mode-guide.md)) |
+| `run_web.bat public no-matlab` | Như trên, không dùng MATLAB |
 
 Muốn tắt web, đóng cửa sổ lệnh.
 
@@ -40,33 +62,58 @@ Có MATLAB:
 - sinh dữ liệu 3D.
 
 Ngoài ra:
-- Nghiệm 3D cần thư viện GTSAM (có trong môi trường `ins_gps`) và mã MATLAB cũ trong `legacy/`.
-- Tab "Dữ liệu thật" cần MATLAB và ba file KITTI nằm sẵn trong gói `gtsam` đã cài. Tab này không dùng bộ giải GTSAM. Dự án không chép các file KITTI vào đây. Nếu máy không có chúng, tab báo rõ là chưa dùng được.
+- Nghiệm 3D cần thư viện GTSAM (có trong môi trường `ins_gps`) và mã trong `src/algorithm/advanced/`, `src/data_generator/advanced/`.
+- Tab "Dữ liệu thật" cần MATLAB và ba file KITTI nằm sẵn trong gói `gtsam` đã cài. Tab này không dùng bộ giải GTSAM. Kho không chép các file KITTI vào đây. Nếu máy không có chúng, tab báo rõ là chưa dùng được.
 
-## Thư mục
+## Cấu trúc kho và cách các phần nối với nhau
 
-Danh sách các thư mục trong [ins_gps_web](ins_gps_web):
+```text
+.
+├── README.md, GROUP_INFO.md, AI_USAGE.md
+├── run_web.bat, environment.yml, THIRD_PARTY_LICENSES.md
+├── configs/project.yaml          # cấu hình chạy và phiên bản giao diện
+├── docs/                         # mô hình, giao diện, cách dùng; hai tài liệu chi tiết (md + pdf) và khung LaTeX
+├── src/
+│   ├── data_generator/           # baseline/ (2D, MATLAB)   advanced/ (3D, MATLAB)
+│   ├── algorithm/                # baseline/ (2D, MATLAB)   advanced/ (3D, Python + GTSAM, MATLAB cơ bản)
+│   └── evaluator/                # evaluate_2d.m, sweep_noise_2d.m, metrics.py
+├── tests/matlab/                 # kiểm thử MATLAB của bản 2D
+├── data/                         # baseline/ (2D)   advanced/ (4 kịch bản 3D)   tests/
+├── artifacts/                    # kết quả đã chạy, mỗi nơi có ghi cách tạo ra
+├── reports/                      # báo cáo bản 3D
+├── tools/scan_package.py         # quét kho trước khi nộp
+├── web/                          # trang web: static/ content/ matlab/ sample/ tests/ tools/ và các file Python
+├── slides/, logs/                # theo khung của giảng viên
+```
 
-| Thư mục hoặc file | Nội dung |
-|---|---|
-| `web/` | Máy chủ Python và các trang |
-| `ins_gps_2d/` | Mã và dữ liệu mẫu của bản 2D |
-| `legacy/` | Mã MATLAB và Python cũ mà tab 3D đọc, giữ nguyên bản (xem `legacy/README.md`) |
-| `tools/` | Công cụ kiểm tra gói zip |
-| `HUONG_DAN_CONG_KHAI.md` | Mở web cho bạn bè bằng mật khẩu |
-| `THIRD_PARTY_LICENSES.md` | Giấy phép của phần mềm và dữ liệu bên ngoài |
+Dòng chảy của dữ liệu:
+
+```text
+src/data_generator  ->  data/  ->  src/algorithm  ->  kết quả (artifacts/)  ->  src/evaluator  ->  sai số (RMSE)
+```
+
+1. Bộ sinh dữ liệu tạo `imu.csv`, `gps.csv`, `ground_truth.csv`, `metadata.json` vào `data/`.
+2. Thuật toán đọc số đo trong `data/` (không đọc `ground_truth.csv`) và ghi đường đi ước lượng, ví dụ vào `artifacts/`.
+3. Bộ chấm điểm so đường ước lượng với `ground_truth.csv` và tính RMSE.
+4. Trang web `web/` gọi chính các hàm MATLAB của ba phần trên (qua `web/matlab/`) và vẽ kết quả; không có bản sao riêng của mã tính toán.
+
+Mỗi thư mục có một README ngắn nói rõ nội dung và cách chạy.
 
 ## Kiểm thử
 
-Các kiểm thử ở `web/tests/` (Python và JavaScript, chạy bằng Node). Hướng dẫn chạy nằm ở đầu từng thư mục kiểm thử.
+Bản 2D (MATLAB), gõ trong MATLAB ở thư mục gốc của kho:
 
-Gói này không kèm các phần sau, vì chúng ghi nhật ký vào thư mục làm việc của nhóm hoặc so sánh với kho mã gốc: tám chương trình chạy kiểm thử có ghi nhật ký (`run_suite_log.py`, `run_stage2_log.py`, `run_stage2_retest.py`, `run_stage3_log.py`, `run_stage3b_log.py`, `run_stage3d_log.py`, `run_real_log.py`, `run_public_log.py`) và bảy kịch bản kiểm tra độc lập (`independent_checks.py`, `doc_independent_checks.py`, `sim_independent_checks.py`, `sim_b_independent_checks.py`, `sim3d_independent_checks.py`, `real_independent_checks.py`, `public_independent_checks.py`). Mọi kiểm thử JavaScript, Python và giao diện trình duyệt còn lại chạy được riêng trong gói.
+```matlab
+assertSuccess(runtests('tests/matlab'))
+```
+
+Web: các kiểm thử ở `web/tests/` (Python bằng pytest, JavaScript bằng Node, giao diện bằng trình duyệt). Hướng dẫn chạy nằm ở [docs/usage.md](docs/usage.md) và ở `web/README.md`.
 
 ## Nguồn và giấy phép
 
 - Bộ dữ liệu KITTI theo giấy phép CC BY-NC-SA 3.0, chỉ dùng phi thương mại. Khi dùng, trích dẫn Geiger, Lenz, Stiller và Urtasun, 2013.
 - KaTeX (cùng phông chữ), marked và Plotly được kèm theo mã, giấy phép ghi trong `THIRD_PARTY_LICENSES.md`.
-- GTSAM và MATLAB không nằm trong gói này; bạn tự cài và tự chịu giấy phép của chúng.
+- GTSAM và MATLAB không nằm trong kho này; bạn tự cài và tự chịu giấy phép của chúng.
 
 ## Repository structure
 
@@ -128,16 +175,10 @@ The repository should contain the generator and documentation for the challenge 
 
 ## Minimum run commands
 
-Trong MATLAB, chuyển tới thư mục [ins_gps_web/ins_gps_2d](ins_gps_web/ins_gps_2d) rồi gõ:
+Trong MATLAB, chuyển tới thư mục [src/algorithm/baseline](src/algorithm/baseline) rồi gõ:
 
 ```matlab
 run_baseline_2d
 ```
 
-Chương trình tạo dữ liệu trong `datasets/baseline_seed42/`, in bảng sai số, lưu `estimate.csv` và hình `trajectory.png`.
-
-Kiểm thử, gõ ở thư mục dự án:
-
-```matlab
-addpath('ins_gps_2d'); assertSuccess(runtests('ins_gps_2d/tests'))
-```
+Chương trình tạo dữ liệu trong `data/baseline/baseline_seed42/`, in bảng sai số, lưu `estimate.csv` và hình `trajectory.png` vào cùng thư mục. Bản đã lưu của hai file kết quả nằm ở `artifacts/baseline_seed42/`.

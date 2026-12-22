@@ -28,12 +28,12 @@ Nếu thiếu file, mật khẩu quá ngắn hoặc có cả file lẫn biến m
 
 ## Bước 3. Khởi động web công khai
 
-Chạy file `CHAY_WEB.bat cong-khai` ở thư mục gốc của dự án. Bạn sẽ thấy: địa chỉ công khai (tên của máy), cổng 8767, dòng cho biết đã đọc mật khẩu (không nói là mật khẩu gì), và lệnh Funnel ở bước 5.
+Chạy file `run_web.bat public` ở thư mục gốc của dự án. Bạn sẽ thấy: địa chỉ công khai (tên của máy), cổng 8767, dòng cho biết đã đọc mật khẩu (không nói là mật khẩu gì), và lệnh Funnel ở bước 5.
 
 Muốn chỉ cho xem các ví dụ lưu sẵn, không dùng MATLAB:
 
 ```
-CHAY_WEB.bat cong-khai khong-matlab
+run_web.bat public no-matlab
 ```
 
 Cửa sổ này phải mở suốt thời gian chia sẻ. Mỗi lần khóa đăng nhập (xem phần dưới) cũng được in ở đây, không kèm mật khẩu đã thử.
@@ -58,7 +58,7 @@ Chỉ sau khi bước 4 báo PASS. Trong cửa sổ lệnh **riêng**:
 tailscale funnel 8767
 ```
 
-Lần đầu, một trang web mở ra để bạn đồng ý dùng Funnel. Chép tên hiển thị (dạng `tên-máy.tên-mạng.ts.net`) vào file `%USERPROFILE%\.insgps\ten_cong_khai.txt` nếu `CHAY_WEB.bat cong-khai` chưa tự tìm ra; rồi khởi động lại web công khai.
+Lần đầu, một trang web mở ra để bạn đồng ý dùng Funnel. Chép tên hiển thị (dạng `tên-máy.tên-mạng.ts.net`) vào file `%USERPROFILE%\.insgps\ten_cong_khai.txt` nếu `run_web.bat public` chưa tự tìm ra; rồi khởi động lại web công khai.
 
 Chạy ở cửa sổ phía trước như trên, không dùng `--bg`: dạng `--bg` tự bật lại sau mỗi lần khởi động máy, dễ quên là đang mở.
 

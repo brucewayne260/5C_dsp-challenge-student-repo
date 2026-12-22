@@ -45,9 +45,9 @@ Bảng dưới là sai số vị trí trên mặt đất ([RMSE](thuat-ngu:rmse)
 | Đường hầm: mất GPS 30 giây | 43.19 | 7.11 | 1.30 |
 | Nhiều lỗi GPS: 10 % sai | 27.12 | 9.03 | 0.79 |
 
-![Sai số qua từng bước cải tiến ở bốn kịch bản, trục đứng theo thang log](/content/img/3d/buoc-cai-tien.png)
+![Sai số qua từng bước cải tiến ở bốn kịch bản, trục đứng theo thang log](/content/img/3d/improvement-steps.png)
 
-[Mở hình ở cỡ lớn](/content/img/3d/buoc-cai-tien.png). Trong hình, S1 là kịch bản lý tưởng, S2 là kịch bản chính, S3 là đường hầm, S4 là nhiều lỗi GPS.
+[Mở hình ở cỡ lớn](/content/img/3d/improvement-steps.png). Trong hình, S1 là kịch bản lý tưởng, S2 là kịch bản chính, S3 là đường hầm, S4 là nhiều lỗi GPS.
 
 1. Bước cải tiến nào làm sai số giảm mạnh nhất ở ba kịch bản IMU rẻ? (Đáp án: ước lượng độ lệch cố định. Ở kịch bản chính, sai số từ 29.4 m còn 1.44 m.)
 2. Ở kịch bản nào bản cải tiến thua thuật toán mốc? (Đáp án: kịch bản lý tưởng.)
@@ -55,7 +55,7 @@ Bảng dưới là sai số vị trí trên mặt đất ([RMSE](thuat-ngu:rmse)
 
 ## Trong dự án này
 
-Dữ liệu 3D do mã MATLAB trong `ins_gps_project/` tạo ra, phần cải tiến viết trong `W2/Phong/`. Trên trang Mô phỏng, tab [Không gian (3D)](/mo-phong?view=3d) cho bạn đổi thiết lập của bản 3D và xem kết quả. Tab đó chạy lại cùng cách làm trên dữ liệu bạn chọn, còn các con số trong trang này là kết quả đã ghi của tuần 2.
+Dữ liệu 3D do mã MATLAB trong `src/data_generator/advanced/` tạo ra, phần cải tiến viết trong `src/algorithm/advanced/`. Trên trang Mô phỏng, tab [Không gian (3D)](/mo-phong?view=3d) cho bạn đổi thiết lập của bản 3D và xem kết quả. Tab đó chạy lại cùng cách làm trên dữ liệu bạn chọn, còn các con số trong trang này là kết quả đã ghi của tuần 2.
 
 Những điều tuần 2 cũng cho thấy, cần nói thẳng:
 
@@ -89,5 +89,5 @@ Các giá trị này do nhóm đặt cho mô phỏng, chưa có nguồn.
 
 ## Nguồn
 
-- Kết quả: bảng và hình của tuần 2 trong dự án (`W2/Phong.md`, `BASELINE.md`).
+- Kết quả: bảng và hình của tuần 2 trong dự án (`reports/baseline-3d.md`, `artifacts/3d-results/results.csv`).
 - Các tham số mô phỏng 3D: chưa có nguồn ngoài.

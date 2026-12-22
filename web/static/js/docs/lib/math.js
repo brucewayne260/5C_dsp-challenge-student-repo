@@ -40,7 +40,7 @@ export function rotateVehicleToMap(axVeh, ayVeh, thetaRad) {
 }
 
 // =========================================================================
-// 2. bo-loc: exact port of ins_gps_2d/filter_imu_2d.m (design + zero_phase)
+// 2. bo-loc: exact port of src/algorithm/baseline/filter_imu_2d.m (design + zero_phase)
 // =========================================================================
 export function designFilter(filt, fs) {
   const type = filt?.type || 'none';
@@ -235,7 +235,7 @@ export function computeSpectrum(x, fs, maxBins = 96) {
 }
 
 // =========================================================================
-// 3. gop-imu: exact port of ins_gps_2d/preintegrate_2d.m with step snapshots
+// 3. gop-imu: exact port of src/algorithm/baseline/preintegrate_2d.m with step snapshots
 // =========================================================================
 function mat5Mul(A, B) {
   const C = Array.from({ length: 5 }, () => new Array(5).fill(0));

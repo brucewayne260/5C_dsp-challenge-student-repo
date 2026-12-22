@@ -10,7 +10,7 @@ Bạn chỉ đường cho bạn mình: "rẽ trái". Trái là trái của ngư�
 
 ### Hai bộ trục
 
-![Hình minh họa: trục bản đồ cố định và trục xe quay theo đầu xe một góc theta](/content/img/doc-he-truc-hai-bo-truc.svg)
+![Hình minh họa: trục bản đồ cố định và trục xe quay theo đầu xe một góc theta](/content/img/doc-frames-two-frames.svg)
 
 - Trục bản đồ: $x$ chỉ về Đông, $y$ chỉ về Bắc.
 - Trục xe: $x$ chỉ về phía trước xe, $y$ chỉ sang trái.
@@ -59,7 +59,7 @@ Góc có một chỗ dễ sai: $179^{\circ}$ và $-179^{\circ}$ chỉ cách nhau
 ## Thử ngay
 
 ```tuong-tac
-quay-truc
+rotate-frame
 ```
 
 - Để đầu xe chỉ về Đông rồi xem: hai cách đọc mũi tên cho cùng số.

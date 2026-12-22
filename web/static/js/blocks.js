@@ -110,11 +110,11 @@ function sourceCell(source) {
   return source.url ? el('a', { href: source.url, target: '_blank', rel: 'noopener' }, label) : label;
 }
 
-// Ký hiệu trong tham-so.json viết kiểu công thức, hiện giống như trong bài.
+// Ký hiệu trong parameters.json viết kiểu công thức, hiện giống như trong bài.
 export async function drawParams(host, keys, symbolHtml) {
   missing(host, 'Đang tải bảng tham số...');
   try {
-    const [all, code] = await Promise.all([getJson('/content/documentation/tham-so.json'), getJson('/api/code').catch(() => null)]);
+    const [all, code] = await Promise.all([getJson('/content/documentation/parameters.json'), getJson('/api/code').catch(() => null)]);
     const rows = keys.map((key) => {
       const p = all.find((item) => item.key === key);
       if (!p) return el('tr', {}, el('td', { colSpan: 5 }, `Chưa có tham số “${key}”.`));

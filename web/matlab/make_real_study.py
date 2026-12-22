@@ -1,22 +1,26 @@
 """Nghiên cứu trên bản ghi xe thật (phần C): bốn cách, 20 hạt giống, các khối được chọn.
 
 Chạy: python make_real_study.py looked [ra.json [k]]   (các khối B1, B3, B5, B7, để xem trước; k mặc định 1)
-      python make_real_study.py grid ra.json           (chọn k, mục 7.2)
-Cài đặt đóng băng (plan-real-data.md 6.1): hạt giống 1 đến 20, cùng GPS nhiễu cho cả bốn cách của một khối và
+      python make_real_study.py grid ra.json           (chọn k)
+Cài đặt đóng băng: hạt giống 1 đến 20, cùng GPS nhiễu cho cả bốn cách của một khối và
 hạt giống, GPS sigma 2.12 m mỗi trục, lọc Butterworth 5 Hz, tối đa 30 vòng, tuyến tính hoá nhanh, Huber 2.5.
 Chỉ ghi kết quả của ta (RMSE, đếm, trung bình), không có dòng nào của bản ghi.
 Các khối B2, B4, B6 chỉ được tính bởi `final` (một lần, sau khi giới hạn được viết và kiểm thử đạt);
-`final` (lần 2, mục 7.9) từ chối nếu real_study_v2.json đã có.
+`final` (lần 2) từ chối nếu real_study_v2.json đã có.
       python make_real_study.py mock ra.json           (cùng cấu trúc, số bịa)
 """
 import json
 import os
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.dirname(HERE)
 PROJECT = os.path.dirname(WEB)
+SRC = os.path.join(PROJECT, "src")
+CORE_DIRS = [os.path.join(SRC, "data_generator", "baseline"), os.path.join(SRC, "algorithm", "baseline"),
+             os.path.join(SRC, "evaluator")]
 sys.path.insert(0, WEB)
 sys.dont_write_bytecode = True
 
@@ -37,7 +41,8 @@ def start_engine():
     import process_guard
     eng = matlab.engine.start_matlab("-nodesktop -nosplash")
     process_guard.guard(eng)                 # MATLAB (and its windows) ends with this script
-    eng.addpath(os.path.join(PROJECT, "ins_gps_2d"), nargout=0)
+    for folder in CORE_DIRS:
+        eng.addpath(folder, nargout=0)
     eng.addpath(HERE, nargout=0)
     return eng
 
@@ -75,10 +80,11 @@ def provenance():
     computing = ["web/kitti.py", "web/matlab/web_real_data.m", "web/matlab/web_run_real.m",
                  "web/matlab/web_real_study_block.m", "web/matlab/make_real_study.py"]
     core = {}
-    for name in sorted(os.listdir(os.path.join(PROJECT, "ins_gps_2d"))):
-        path = os.path.join(PROJECT, "ins_gps_2d", name)
-        if os.path.isfile(path):
-            core[name] = sha(path)
+    for code_dir in CORE_DIRS:
+        for name in sorted(os.listdir(code_dir)):
+            path = os.path.join(code_dir, name)
+            if os.path.isfile(path) and name.endswith(".m"):
+                core[name] = sha(path)
     return {"package": "gtsam", "package_version": state["package_version"],
             "data_state": state["state"],
             "data_files_sha256": kitti.parsed_hashes(),          # measured: the exact bytes that are parsed
@@ -128,7 +134,7 @@ def summarise(result):
 
 
 def grid(eng, names):
-    """Cách chọn k (plan-real-data.md mục 7.2): trung vị của tổng độ lệch cuối / (n/2) của cách có độ lệch,
+    """Cách chọn k: trung vị của tổng độ lệch cuối / (n/2) của cách có độ lệch,
     không Huber, trên các khối đã xem và hạt giống 1 đến 20; k chọn là k có trung vị gần 1 nhất (thang log).
     RMSE theo k chỉ để tham khảo, không dùng để chọn, đường tham chiếu không dùng."""
     out = {"grid": GRID, "per_k": {}}
@@ -186,7 +192,8 @@ def mock():
 
 
 STUDY_V2_FILE = os.path.join(WEB, "sample", "real_study_v2.json")
-MANIFEST_FILE = os.path.join(PROJECT, ".team", "drafts", "real", "coder-1", "manifest_run2.json")
+WORK = os.environ.get("INSGPS_STUDY_WORK") or tempfile.gettempdir()      # nơi giữ file làm việc, ngoài kho
+MANIFEST_FILE = os.path.join(WORK, "manifest_run2.json")
 
 
 def sha256_file(path):
@@ -224,7 +231,7 @@ def compare_runs(first, second):
 
 
 def final():
-    """Lần tính thứ hai (mục 7.9): cả bảy khối, k = 1 và k = 20, ra real_study_v2.json (có mean và max).
+    """Lần tính thứ hai: cả bảy khối, k = 1 và k = 20, ra real_study_v2.json (có mean và max).
     Bản kê (phiên bản, hash dữ liệu, file tính toán, lõi, cài đặt, hạt giống) được ghi TRƯỚC lần tính đầu,
     kiểm lại trước khi ghi; khác thì không ghi."""
     if not os.path.exists(STUDY_FILE):
@@ -240,7 +247,7 @@ def final():
     first = json.load(open(STUDY_FILE, encoding="utf-8"))
     eng = start_engine()
     try:
-        grid_result = json.load(open(os.path.join(PROJECT, ".team", "drafts", "real", "coder-1", "grid.json")))
+        grid_result = json.load(open(os.path.join(WORK, "grid.json")))
         by_k = {}
         for k in (1, 20):
             by_k[k] = study(eng, [b["name"] for b in kitti.BLOCKS], k)

@@ -1,6 +1,6 @@
 """Máy chủ chạy ngay trên máy của bạn cho trang web INS/GPS bản 2D.
 
-Chạy:  bấm đúp CHAY_WEB.bat ở thư mục dự án
+Chạy:  bấm đúp run_web.bat ở thư mục gốc của kho
   hoặc python web/server.py --open          (trong môi trường conda ins_gps)
        python web/server.py --no-matlab     (không khởi động MATLAB, chỉ xem kết quả đã lưu)
 Mở:    http://127.0.0.1:8766               (đổi cổng bằng biến INSGPS_WEB_PORT)
@@ -39,8 +39,12 @@ import process_guard  # noqa: E402
 import public_mode  # noqa: E402
 
 GLUE = os.path.join(WEB, "matlab")
-OLD = [os.path.join(PROJECT, "legacy", "ins_gps_project"), os.path.join(PROJECT, "legacy", "w2_phong", "ui", "matlab")]  # mã MATLAB cũ cho phần 3D, chỉ đọc
-CORE = os.path.join(PROJECT, "ins_gps_2d")
+SRC = os.path.join(PROJECT, "src")
+# mã MATLAB 3D (bộ sinh dữ liệu 3D và cầu nối của trang), chỉ đọc
+OLD = [os.path.join(SRC, "data_generator", "advanced"), os.path.join(SRC, "algorithm", "advanced", "ui", "matlab")]
+# mã MATLAB 2D: bộ sinh dữ liệu, thuật toán, chấm điểm
+CORE_DIRS = [os.path.join(SRC, "data_generator", "baseline"), os.path.join(SRC, "algorithm", "baseline"),
+             os.path.join(SRC, "evaluator")]
 
 PORT = int(os.environ.get("INSGPS_WEB_PORT", "8766"))
 MAX_BODY = 20 * 1024 * 1024
@@ -55,7 +59,36 @@ TYPES = {".md": "text/markdown; charset=utf-8", ".svg": "image/svg+xml",
          ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".json": "application/json; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp"}
 PAGES = re.compile(r"/(gioi-thieu|quickstart|documentation|mo-phong|glossary)?")
-DOC_PAGE = re.compile(r"/documentation/([a-z0-9-]+)")   # có khi file .md cùng tên tồn tại
+DOC_PAGE = re.compile(r"/documentation/([a-z0-9-]+)")   # có khi trang này có file .md (tra qua nav.json)
+
+
+def nav_files():
+    """{đường dẫn trang: tên file} theo trường "file" trong content/nav.json (địa chỉ trang giữ nguyên tiếng Việt)."""
+    try:
+        with open(os.path.join(CONTENT, "nav.json"), encoding="utf-8") as fh:
+            nav = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    found = {}
+
+    def walk(items):
+        for item in items:
+            if isinstance(item, dict):
+                if isinstance(item.get("path"), str) and isinstance(item.get("file"), str):
+                    found[item["path"]] = item["file"]
+                walk(item.get("children", []))
+    for group in nav.get("groups", []) if isinstance(nav, dict) else []:
+        walk(group.get("items", []))
+    return found
+
+
+def doc_file(slug):
+    """File .md của một trang tài liệu, hoặc None nếu trang không có (hay file không có thật)."""
+    name = nav_files().get("/documentation/" + slug)
+    if not name or "/" in name or "\\" in name or not name.endswith(".md"):
+        return None
+    full = os.path.join(CONTENT, "documentation", name)
+    return full if os.path.isfile(full) else None
 
 
 
@@ -219,7 +252,8 @@ class Matlab:
         try:
             import matlab.engine
             eng = matlab.engine.start_matlab("-nodesktop -nosplash")
-            eng.addpath(CORE, nargout=0)
+            for folder in CORE_DIRS:
+                eng.addpath(folder, nargout=0)
             eng.addpath(GLUE, nargout=0)
             for folder in OLD:                      # bản 3D dùng lại mã sinh dữ liệu của tuần 2
                 if os.path.isdir(folder):
@@ -426,11 +460,14 @@ def api_code():
     """Đọc mã MATLAB và tìm vị trí của từng bước theo hai dòng đánh dấu."""
     files, found = {}, {}
     marker = re.compile(r"^\s*%\s*(>>>|<<<)\s*([a-z-]+)\s*$")
-    names = sorted(os.listdir(CORE)) if os.path.isdir(CORE) else []
-    for name in names:
-        if not name.endswith(".m"):
-            continue
-        with open(os.path.join(CORE, name), encoding="utf-8-sig") as fh:
+    sources = {}
+    for folder in CORE_DIRS:
+        if os.path.isdir(folder):
+            for name in os.listdir(folder):
+                if name.endswith(".m"):
+                    sources[name] = os.path.join(folder, name)
+    for name in sorted(sources):
+        with open(sources[name], encoding="utf-8-sig") as fh:
             files[name] = fh.read()
         for number, line in enumerate(files[name].split("\n"), 1):
             match = marker.match(line.rstrip("\r"))
@@ -673,6 +710,13 @@ def find_sweep(sweep_id):
     return SWEEP
 
 
+# tên kết quả lưu sẵn (giữ trong API) -> file JSON (tên tiếng Anh)
+SAMPLE_FILES = {"gps-nhieu-manh": "gps-strong-noise", "gps-sai-huber": "gps-wrong-huber",
+                "imu-lech-chua": "imu-offset-fixed", "imu-lech": "imu-offset", "imu-nhieu-manh": "imu-strong-noise",
+                "khong-loc": "no-filter", "tat-ca": "all-faults", "tin-gps-qua": "overtrust-gps",
+                "xe-chay-nhanh": "fast-car"}
+
+
 def api_samples():
     return read_json(os.path.join(SAMPLE, "sim", "samples.json"))
 
@@ -700,7 +744,7 @@ class Sim3d:
             if self._module is None:
                 try:
                     import sim3d
-                    sim3d.week2_metrics(PROJECT)
+                    sim3d.load_metrics(PROJECT)
                 except Exception as exc:
                     raise ApiError(503, "Máy này không chạy được phần 3D: " + str(exc),
                                    general="Máy này không chạy được phần 3D.")
@@ -791,7 +835,7 @@ class Sim3d:
         if name not in self.samples:
             import sim3d_worker  # noqa: F401
             try:
-                self.samples[name] = module.load_sample(name, module.week2_metrics(PROJECT), PROJECT)
+                self.samples[name] = module.load_sample(name, module.load_metrics(PROJECT), PROJECT)
             except ImportError as exc:
                 raise ApiError(503, "Không đọc được dữ liệu tuần 2 (thiếu scipy): " + str(exc),
                                general="Không đọc được dữ liệu của kịch bản này.")
@@ -908,7 +952,7 @@ def api_sim3d_solve(body):
     options = sim3d_checked(module.check_options, body.get("options"), SIM3D.table(), params)
     raw = SIM3D.solve({"ds": ds, "arguments": module.solver_arguments(options, params), "project": PROJECT},
                       client)
-    result = module.solve_payload(ds, raw, module.week2_metrics(PROJECT), options["bias"] == "on")
+    result = module.solve_payload(ds, raw, module.load_metrics(PROJECT), options["bias"] == "on")
     result.update(request=number, data_id=data_id, options=options,
                   seconds=round(time.perf_counter() - start, 4))
     return to_json(result)
@@ -1263,7 +1307,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._other
         raise AttributeError(name)
 
-    # ---- chế độ công khai (plan-public.md mục 10)
+    # ---- chế độ công khai
     def _fail(self, status, message, extra=(), body=None, close=False):
         """Câu trả lời lỗi của chế độ công khai: JSON, mọi tiêu đề an toàn; close = đóng sau khi trả lời."""
         if close:
@@ -1515,7 +1559,8 @@ class Handler(BaseHTTPRequestHandler):
         if match:
             if match.group(1) not in [s["name"] for s in api_samples()["samples"]]:
                 raise ApiError(404, "Không có kết quả lưu sẵn tên này.")
-            return self._file(os.path.join(SAMPLE, "sim"), match.group(1) + ".json", TYPES[".json"])
+            return self._file(os.path.join(SAMPLE, "sim"), SAMPLE_FILES.get(match.group(1), match.group(1)) + ".json",
+                              TYPES[".json"])
         match = re.fullmatch(r"/api/sim3d/samples/([A-Za-z0-9-]+)", path)
         if match:
             return self._json(200, api_sim3d_sample(match.group(1)))
@@ -1527,8 +1572,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/content/"):
             return self._file(CONTENT, path[len("/content/"):])
         doc = DOC_PAGE.fullmatch(path)
-        if PAGES.fullmatch(path) or (
-                doc and os.path.isfile(os.path.join(CONTENT, "documentation", doc.group(1) + ".md"))):
+        if PAGES.fullmatch(path) or (doc and doc_file(doc.group(1))):
             return self._file(STATIC, "index.html", "text/html; charset=utf-8")
         # Trình duyệt mở một địa chỉ lạ: gửi trang web (kèm mã 404) để nó tự báo "không tìm thấy"
         if (not path.startswith(("/api/", "/static/", "/content/"))

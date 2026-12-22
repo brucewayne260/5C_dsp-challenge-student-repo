@@ -4,8 +4,11 @@ tests = functiontests(localfunctions);
 end
 
 function setupOnce(tc)
-core = fileparts(fileparts(mfilename('fullpath')));
-addpath(core, fullfile(core, '..', 'web', 'matlab'));
+root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
+addpath(fullfile(root, 'src', 'data_generator', 'baseline'), ...
+        fullfile(root, 'src', 'algorithm', 'baseline'), ...
+        fullfile(root, 'src', 'evaluator'), ...
+        fullfile(root, 'web', 'matlab'));
 end
 
 function same(tc, data, opts, where)

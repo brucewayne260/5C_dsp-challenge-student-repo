@@ -1,5 +1,5 @@
 % =====================================================================
-%  mau.tex -- Khung LaTeX chung cho cac tai lieu trong tai_lieu/
+%  template.tex -- Khung LaTeX chung cho cac tai lieu trong docs/
 %  Bien dich offline bang: tectonic -X compile --only-cached
 %  Khong sua file .tex duoc sinh ra; sua file Markdown nguon va chay build.py.
 % =====================================================================
@@ -105,11 +105,12 @@
 {\color{docaccent}\hrule height 1.2pt}
 \vspace{0.9em}
 
-Tài liệu này mô tả thuật toán của bản 2D (thư mục
-\texttt{ins\_gps\_2d/}, mọi tên file dưới đây tính từ thư mục đó) từng
-bước, kèm công thức và mã giả. Mọi công thức đều đối chiếu với mã. Mục 1
-đến 9 và 12 là bản 2D; mục 10 nói về bản 3D và mục 11 về lần chạy trên
-dữ liệu thật. Cuối mỗi mục có dòng ``Trong mã'' nói rõ file và hàm.
+Tài liệu này mô tả thuật toán của bản 2D (mã MATLAB ở
+\texttt{src/algorithm/baseline/}, \texttt{src/data\_generator/baseline/}
+và \texttt{src/evaluator/}) từng bước, kèm công thức và mã giả. Mọi công
+thức đều đối chiếu với mã. Mục 1 đến 9 và 12 là bản 2D; mục 10 nói về
+bản 3D và mục 11 về lần chạy trên dữ liệu thật. Cuối mỗi mục có dòng
+``Trong mã'' nói rõ file và hàm.
 
 \section{1. Bài toán và nguyên
 lý}\label{buxe0i-touxe1n-vuxe0-nguyuxean-luxfd}
@@ -1031,12 +1032,12 @@ Trong mã: \texttt{evaluate\_2d.m} (hàm \texttt{evaluate\_2d}),
 
 Mục này mô tả thuật toán của bản 3D: cùng ý tưởng factor graph như bản
 2D, nhưng trạng thái có xoay và độ lệch cố định của IMU, và gia tốc kế
-đo cả trọng lực. Mã nằm trong \texttt{W2/Phong/estimator.py} (đường dẫn
-tính từ gốc dự án, không phải từ \texttt{ins\_gps\_2d/}) (lớp
-\texttt{FactorGraphINS}), phần Python của trang web nằm trong
-\texttt{web/sim3d.py} và \texttt{web/sim3d\_worker.py}. Mục này chỉ mô
-tả cách làm; cách sinh dữ liệu 3D nằm trong tài liệu về bộ sinh dữ liệu
-(\texttt{bo-sinh-du-lieu.md}), mục 10.
+đo cả trọng lực. Mã nằm trong
+\texttt{src/algorithm/advanced/estimator.py}, đường dẫn tính từ gốc của
+kho mã (lớp \texttt{FactorGraphINS}), phần Python của trang web nằm
+trong \texttt{web/sim3d.py} và \texttt{web/sim3d\_worker.py}. Mục này
+chỉ mô tả cách làm; cách sinh dữ liệu 3D nằm trong tài liệu về bộ sinh
+dữ liệu (\texttt{data-generator.md}), mục 10.
 
 Về công cụ: bộ giải 3D dùng thư viện GTSAM 4.3 (các lớp
 \texttt{PreintegratedImuMeasurements}, \texttt{ImuFactor},
@@ -1431,9 +1432,9 @@ Cách giải & cả quãng đường & \texttt{solver} & \texttt{batch} hoặc
 Bộ giải chạy trong một tiến trình riêng (\texttt{web/sim3d\_worker.py}),
 để máy chủ vẫn trả lời các yêu cầu khác.
 
-Chấm điểm (\texttt{W2/Phong/metrics.py}, hàm \texttt{score}): tại các
-nút (1 Hz) lấy sai số vị trí \(e = \hat p - p\) so với đường thật, rồi
-tính
+Chấm điểm (\texttt{src/evaluator/metrics.py}, hàm \texttt{score}): tại
+các nút (1 Hz) lấy sai số vị trí \(e = \hat p - p\) so với đường thật,
+rồi tính
 
 \[\text{RMSE}_h = \sqrt{\frac{1}{n}\sum_k \big(e_{E,k}^2 + e_{N,k}^2\big)}, \qquad \text{RMSE}_{3D} = \sqrt{\frac{1}{n}\sum_k \|e_k\|^2} \tag{10.14}\]
 
@@ -1475,19 +1476,20 @@ riêng \\
 \end{longtable}
 }
 
-Trong mã: \texttt{W2/Phong/estimator.py} (\texttt{Options},
-\texttt{FactorGraphINS}: \texttt{pim}, \texttt{imu\_factors},
-\texttt{gps\_factor}, \texttt{initial\_state}, \texttt{\_batch},
-\texttt{\_fixed\_lag}), \texttt{W2/Phong/metrics.py} (\texttt{score},
-\texttt{references}), \texttt{web/sim3d.py} (\texttt{solver\_arguments},
-\texttt{make\_ds}, \texttt{check\_options}),
-\texttt{web/sim3d\_worker.py} (\texttt{Solver}).
+Trong mã: \texttt{src/algorithm/advanced/estimator.py}
+(\texttt{Options}, \texttt{FactorGraphINS}: \texttt{pim},
+\texttt{imu\_factors}, \texttt{gps\_factor}, \texttt{initial\_state},
+\texttt{\_batch}, \texttt{\_fixed\_lag}),
+\texttt{src/evaluator/metrics.py} (\texttt{score}, \texttt{references}),
+\texttt{web/sim3d.py} (\texttt{solver\_arguments}, \texttt{make\_ds},
+\texttt{check\_options}), \texttt{web/sim3d\_worker.py}
+(\texttt{Solver}).
 
 \section{11. Dữ liệu thật}\label{dux1eef-liux1ec7u-thux1eadt}
 
 Mục này nói lần chạy trên bản ghi xe thật khác lần chạy trên dữ liệu mô
 phỏng ở những điểm nào. Cách đọc và chuẩn bị bản ghi nằm trong tài liệu
-về bộ sinh dữ liệu (\texttt{bo-sinh-du-lieu.md}), mục 11.
+về bộ sinh dữ liệu (\texttt{data-generator.md}), mục 11.
 
 \subsection{11.1. Cùng thuật toán, khác dữ liệu đầu
 vào}\label{cuxf9ng-thuux1eadt-touxe1n-khuxe1c-dux1eef-liux1ec7u-ux111ux1ea7u-vuxe0o}
@@ -1619,8 +1621,8 @@ Trong mã: \texttt{web/matlab/web\_run\_real.m},
 \texttt{web/matlab/web\_real\_study\_block.m},
 \texttt{web/matlab/make\_real\_study.py}, \texttt{web/kitti.py} (hàm
 \texttt{block}, \texttt{noise\_densities}, \texttt{axis\_checks}),
-\texttt{ins\_gps\_2d/run\_pipeline\_2d.m},
-\texttt{ins\_gps\_2d/fuse\_2d.m} (hàm \texttt{suspicious}).
+\texttt{src/algorithm/baseline/run\_pipeline\_2d.m},
+\texttt{src/algorithm/baseline/fuse\_2d.m} (hàm \texttt{suspicious}).
 
 \section{12. Mã giả}\label{muxe3-giux1ea3}
 
@@ -1792,8 +1794,7 @@ End Function
 \section{13. Bản đồ mã
 nguồn}\label{bux1ea3n-ux111ux1ed3-muxe3-nguux1ed3n}
 
-Các dòng 2D nằm trong \texttt{ins\_gps\_2d/}; các dòng ở mục 10 và 11
-ghi đường dẫn từ gốc dự án.
+Đường dẫn tính từ gốc của kho mã.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1856,9 +1857,9 @@ Nhiều lần chạy & \texttt{sweep\_noise\_2d.m} & \texttt{sweep\_noise\_2d}
 & theo mức nhiễu, 50 seed \\
 Tham số & \texttt{default\_config\_2d.m} & \texttt{default\_config\_2d}
 & mọi giá trị mặc định \\
-Bản 3D (mục 10) & \texttt{W2/Phong/estimator.py} &
+Bản 3D (mục 10) & \texttt{src/algorithm/advanced/estimator.py} &
 \texttt{FactorGraphINS} & graph 3D bằng GTSAM \\
-& \texttt{W2/Phong/metrics.py} & \texttt{score} & chấm điểm 3D \\
+& \texttt{src/evaluator/metrics.py} & \texttt{score} & chấm điểm 3D \\
 & \texttt{web/sim3d.py} & \texttt{solver\_arguments} & tùy chọn của
 trang web \\
 Dữ liệu thật (mục 11) & \texttt{web/matlab/web\_run\_real.m} &

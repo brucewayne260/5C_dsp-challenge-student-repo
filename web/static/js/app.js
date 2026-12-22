@@ -148,10 +148,13 @@ function scrollToHash() {
   return !!el;
 }
 
+// Địa chỉ trang giữ tên tiếng Việt; tên file nội dung (tiếng Anh) nằm ở trường "file" của nav.json.
+const fileOf = (path, fallback) => pages().find((p) => p.path === path)?.file ?? fallback;
+
 async function renderPage(path, root, mine) {
   const ctx = { api, toast, navigate, renderMarkdown };
   if (path === '/gioi-thieu') {
-    const text = await getText('/content/gioi-thieu.md');
+    const text = await getText(`/content/${fileOf(path, 'introduction.md')}`);
     if (mine === token) root.append(renderMarkdown(text));
   } else if (path === '/quickstart') {
     try {
@@ -166,7 +169,7 @@ async function renderPage(path, root, mine) {
       if (mine === token) root.replaceChildren(renderMarkdown('# Quickstart\n\nKhông mở được trang Quickstart. Hãy tải lại trang. Trong lúc đó bạn có thể đọc [Giới thiệu](/gioi-thieu).'));
     }
   } else if (path === '/documentation' || pages().some((p) => p.path === path && path.startsWith('/documentation/'))) {
-    const text = await getText(`/content/documentation/${path.split('/')[2] ?? 'index'}.md`).catch(() => PREPARING(pages().find((p) => p.path === path).title));
+    const text = await getText(`/content/documentation/${fileOf(path, path === '/documentation' ? 'index.md' : null)}`).catch(() => PREPARING(pages().find((p) => p.path === path).title));
     if (mine === token) root.append(renderMarkdown(text));
   } else if (path === '/mo-phong') {
     try {

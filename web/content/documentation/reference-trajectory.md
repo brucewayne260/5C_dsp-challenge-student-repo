@@ -12,7 +12,7 @@ Muốn biết một chiếc cân có chính xác không, bạn đặt lên đó 
 
 Đường số 8 có cả cua trái và cua phải, có đoạn nhanh, đoạn chậm. Đường thẳng thì quá dễ: xe không quay, nhiều lỗi về hướng không lộ ra.
 
-![Hình minh họa: đường số 8 với mũi tên vận tốc và gia tốc tại vài điểm, vẽ từ công thức](/content/img/doc-quy-dao-so-8.svg)
+![Hình minh họa: đường số 8 với mũi tên vận tốc và gia tốc tại vài điểm, vẽ từ công thức](/content/img/doc-trajectory-figure8.svg)
 
 ### Công thức
 
@@ -58,7 +58,7 @@ Hàm $atan2$ trả góc trong khoảng từ $-\pi$ tới $\pi$. Khi xe quay qua 
 ## Thử ngay
 
 ```tuong-tac
-quy-dao
+trajectory
 ```
 
 - Kéo thanh thời gian tới giữa một vòng cua: mũi tên gia tốc chỉ vào phía trong cua.

@@ -149,7 +149,7 @@ def test_no_recording_values_in_the_project():
     number = re.compile(r"[-+]?\d+\.\d{6,}(?:[eE][-+]?\d+)?")
     suffixes = {".json", ".js", ".py", ".m", ".md", ".csv", ".txt", ".html", ".css", ".log", ".bat", ".ps1", ".mjs"}
     offenders = []
-    for top in ("web", "ins_gps_2d"):
+    for top in ("web", "src"):
         for folder, dirs, files in os.walk(os.path.join(PROJECT, top)):
             dirs[:] = [d for d in dirs if d not in ("vendor", "__pycache__", "node_modules")]
             for name in files:
@@ -172,7 +172,7 @@ def test_importing_the_reader_does_not_load_gtsam():
 
 
 def test_synthetic_answer_is_marked_and_has_the_real_shape():
-    path = os.path.join(server.WEB, "tests", "fixtures", "real_answer_synthetic.json")
+    path = os.path.join(server.PROJECT, "data", "tests", "real_answer_synthetic.json")
     answer = json.load(open(path, encoding="utf-8"))
     assert answer["synthetic"] is True and answer["reference"] is True
     assert "wrong" not in answer["gps"] and answer["offset"]["true"] is None

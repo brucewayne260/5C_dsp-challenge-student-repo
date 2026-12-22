@@ -4,7 +4,10 @@ tests = functiontests(localfunctions);
 end
 
 function setupOnce(tc)
-addpath(fileparts(fileparts(mfilename('fullpath'))));
+root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
+addpath(fullfile(root, 'src', 'data_generator', 'baseline'), ...
+        fullfile(root, 'src', 'algorithm', 'baseline'), ...
+        fullfile(root, 'src', 'evaluator'));
 tc.TestData.types = {'moving_average', 'fir', 'butterworth'};
 end
 

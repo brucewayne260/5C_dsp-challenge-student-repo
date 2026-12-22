@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 
 def add_conda_dlls():
-    """Chạy python.exe mà không kích hoạt môi trường conda (CHAY_WEB.bat làm vậy) thì numpy
+    """Chạy python.exe mà không kích hoạt môi trường conda (run_web.bat làm vậy) thì numpy
     không tìm thấy thư viện BLAS và cả tiến trình bị sập khi nhân ma trận. Thêm thư mục vào PATH."""
     folder = os.path.join(sys.prefix, "Library", "bin")
     if os.name == "nt" and os.path.isdir(folder) and folder not in os.environ.get("PATH", ""):
@@ -22,7 +22,7 @@ def add_conda_dlls():
 
 
 add_conda_dlls()                                    # trước khi nhập numpy
-sys.dont_write_bytecode = True      # không ghi __pycache__ vào legacy/, chỉ đọc
+sys.dont_write_bytecode = True      # không ghi __pycache__ vào src/, chỉ đọc
 import numpy as np                                  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,10 +68,15 @@ class DataStore:
             return self.items[data_id]
 
 
-def week2_metrics(project=PROJECT):
-    folder = os.path.join(project, "legacy", "w2_phong")
-    if folder not in sys.path:
-        sys.path.append(folder)
+def code_folders(project=PROJECT):
+    """Hai thư mục mã Python của bản 3D: chấm điểm (metrics.py, nhập baseline_io) và bộ giải (estimator.py, baseline_io.py)."""
+    return [os.path.join(project, "src", "evaluator"), os.path.join(project, "src", "algorithm", "advanced")]
+
+
+def load_metrics(project=PROJECT):
+    for folder in code_folders(project):
+        if folder not in sys.path:
+            sys.path.append(folder)
     import metrics
     return metrics
 
@@ -295,7 +300,7 @@ def load_sample(name, metrics, project=PROJECT):
     from scipy.io import loadmat
     if name not in SAMPLES:
         raise ParamError("Không có kịch bản này.")       # máy chủ trả 404
-    folder = os.path.join(project, "legacy", "ins_gps_project", "datasets", SAMPLES[name])
+    folder = os.path.join(project, "data", "advanced", SAMPLES[name])
     m = loadmat(os.path.join(folder, "dataset.mat"), squeeze_me=True, struct_as_record=False)
     traj, imu, gps, cfg = m["traj"], m["imu"], m["gps"], m["cfg"]
     g = cfg.gps
@@ -316,7 +321,7 @@ def load_sample(name, metrics, project=PROJECT):
     a = {k: v if isinstance(v, float) else np.asarray(v, dtype=float) for k, v in a.items()}
     ds = make_ds(a, str(cfg.imuGrade))
     t, p, v, eul = metrics.read_estimate_csv(
-        os.path.join(project, "legacy", "w2_phong", "results", "estimates", SAMPLES[name] + "_tu_khoi_tao.csv"))
+        os.path.join(project, "artifacts", "3d-results", "estimates", SAMPLES[name] + "_self_init.csv"))
     # file ước lượng tuần 2 không lưu độ lệch: offset và start là null
     fusion = solve_payload(ds, {"t": t, "p": p, "v": v, "eul": eul}, metrics, with_offset=False,
                            why_no_offset="not_saved", why_no_start="not_saved")

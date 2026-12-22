@@ -15,7 +15,7 @@ from test_server import ask, matlab_server, port, post  # noqa: F401
 import server  # noqa: E402
 
 PROJECT = server.PROJECT
-OLD = ("legacy/ins_gps_project", "legacy/w2_phong")
+OLD = ("src/data_generator/advanced", "src/algorithm/advanced", "src/evaluator", "data/advanced", "artifacts/3d-results")
 TABLE = server.SIM3D.table()
 OPTIONS = {r["key"]: r["default"] for r in TABLE["options"]}
 PARAMS = {r["key"]: r["default"] for r in TABLE["parameters"]}
@@ -53,7 +53,7 @@ def get(port, path):
 
 
 def week2():
-    with open(os.path.join(PROJECT, "legacy", "w2_phong", "results", "ket_qua.csv"), encoding="utf-8-sig") as fh:
+    with open(os.path.join(PROJECT, "artifacts", "3d-results", "results.csv"), encoding="utf-8-sig") as fh:
         rows = {r["scenario"]: r for r in csv.DictReader(fh) if r["slug"] == "tu_khoi_tao"}
     from sim3d import SAMPLES
     return {name: rows[folder] for name, folder in SAMPLES.items()}

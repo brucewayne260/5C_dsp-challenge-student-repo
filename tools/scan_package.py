@@ -1,4 +1,4 @@
-"""Generic security & hygiene scanner for ins_gps_web.zip or a folder (plan-stage5.md point 6).
+"""Generic security & hygiene scanner for a zip package or a folder.
 
 Checks ONLY generic patterns (never embeds private user names or e-mails in code):
 - Forbidden paths/folders: .git, .team, ins_gps_baseline, drafts, snapshots, __pycache__, *.log, *.pyc
@@ -59,22 +59,22 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 # Paths where long numeric arrays or third-party licence emails are expected & permitted
 SKIP_NUMBER_ROW_PREFIXES = (
     "web/sample/",
-    "web/tests/fixtures/",
+    "data/",
+    "artifacts/",
     "web/static/vendor/",
-    "legacy/",
 )
 SKIP_EMAIL_PREFIXES = (
     "web/static/vendor/",
     "THIRD_PARTY_LICENSES",
 )
 SKIP_SELF_PATHS = (
-    "tools/quet_zip.py",
+    "tools/scan_package.py",
 )
 
 
 def _norm_rel(raw_name: str) -> str:
     s = raw_name.replace("\\", "/").lstrip("/")
-    # Strip top-level archive prefix ins_gps_web/ if present
+    # Strip a top-level archive prefix (old package name) if present
     if s.startswith("ins_gps_web/"):
         s = s[len("ins_gps_web/"):]
     return s
@@ -166,8 +166,8 @@ def scan_target(target: pathlib.Path, extra_words: list[str]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generic scanner for ins_gps_web zip or directory.")
-    parser.add_argument("target", help="Path to ins_gps_web.zip or ins_gps_web/ directory.")
+    parser = argparse.ArgumentParser(description="Generic scanner for a zip package or a repository folder.")
+    parser.add_argument("target", help="Path to a .zip file or a folder (for example the repository root).")
     parser.add_argument("--extra-word", action="append", default=[], help="Extra sensitive word supplied at runtime (never stored in project).")
     parser.add_argument("--extra-words-file", default="", help="Optional external text file with one sensitive word per line.")
     args = parser.parse_args(argv)

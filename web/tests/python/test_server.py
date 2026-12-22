@@ -166,7 +166,7 @@ def test_code_returns_one_region_per_step(port):
 
 def test_code_fails_loudly_when_a_marker_is_missing(port, tmp_path, monkeypatch):
     (tmp_path / "a.m").write_text("% >>> doc-du-lieu\nx = 1;\n", encoding="utf-8")
-    monkeypatch.setattr(server, "CORE", str(tmp_path))
+    monkeypatch.setattr(server, "CORE_DIRS", [str(tmp_path)])
     status, data, _ = ask(port, "GET", "/api/code")
     assert status == 500 and "doc-du-lieu" in json.loads(data)["error"]
 

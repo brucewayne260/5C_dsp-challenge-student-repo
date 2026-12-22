@@ -81,11 +81,11 @@ Tổng nhiễu GPS mỗi trục ngang ≈ √(1.5² + 1.0²) ≈ **1.8 m**.
 **Dữ liệu kịch bản chính.** Đường xanh lá là đường thật, chấm xanh là GPS, vòng cam là GPS báo sai, đoạn đen là lúc mất sóng.
 Đường đỏ đứt là vị trí tính chỉ bằng IMU: lệch 3.9 km sau 2 phút.
 
-![Dữ liệu kịch bản chính](BASELINE_img/S2_du_lieu_ban_do.png)
+![Dữ liệu kịch bản chính](img/baseline-3d/S2_data_map.png)
 
 **6 kênh IMU:** xanh nhạt là số đo, đen là giá trị thật. Khoảng lệch cố định giữa hai đường (rõ nhất ở gia tốc z, con quay x) chính là bias.
 
-![Tín hiệu IMU](BASELINE_img/S2_du_lieu_imu.png)
+![Tín hiệu IMU](img/baseline-3d/S2_data_imu.png)
 
 ---
 
@@ -229,7 +229,7 @@ Sai số vị trí ngang (RMSE, mét):
 
 Với IMU giá rẻ, hướng xe sai 16–18° và RMSE 3D tới 77–99 m (phần lớn là sai theo chiều cao).
 
-![Kết quả thuật toán baseline trên kịch bản chính](BASELINE_img/S2_fg_simple_ban_do.png)
+![Kết quả thuật toán baseline trên kịch bản chính](img/baseline-3d/S2_fg_simple_map.png)
 
 *Kịch bản chính: đường đỏ (baseline) lệch xa đường thật (xanh lá), xa hơn cả các chấm GPS.*
 

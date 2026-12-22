@@ -1,5 +1,5 @@
 function text = web_run_baseline(jsonText)
-%WEB_RUN_BASELINE  Cầu nối giữa máy chủ web và thư mục ins_gps_2d.
+%WEB_RUN_BASELINE  Cầu nối giữa máy chủ web và mã nguồn 2D (src/*/baseline, src/evaluator).
 %   Nhận yêu cầu dạng chữ JSON, trả kết quả dạng chữ JSON.
 %   Yêu cầu: mode ('baseline' hoặc 'files'), run_dir, run_id, source, filter, seed.
 

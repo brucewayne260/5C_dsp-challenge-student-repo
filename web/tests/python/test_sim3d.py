@@ -83,7 +83,7 @@ def test_scoring():
     nodes = np.arange(0, 2001, 100)
     r = {"t": a["t"][nodes], "p": a["pos"][nodes] + [3, 4, 1], "v": a["vel"][nodes], "eul": a["eul"][nodes],
          "ba": np.zeros((21, 3)), "bg": np.zeros((21, 3))}
-    out = sim3d.solve_payload(ds, r, sim3d.week2_metrics(PROJECT), True)
+    out = sim3d.solve_payload(ds, r, sim3d.load_metrics(PROJECT), True)
     assert out["metrics"]["rmse_h"] == pytest.approx(5) and out["metrics"]["rmse_gap"] == pytest.approx(5)
     assert out["errors"]["v"][0] == 1 and out["offset"]["acc_true"][0][0] == pytest.approx(0.1) and out["start"] is None
 
@@ -140,10 +140,10 @@ def test_sample_list():
 def test_stored_sets_read_as_week2():
     """Đọc dữ liệu thật của tuần 2 (chỉ đọc): hai dòng tham chiếu và RMSE phải khớp ket_qua.csv."""
     import csv
-    path = os.path.join(PROJECT, "legacy", "w2_phong", "results", "ket_qua.csv")
+    path = os.path.join(PROJECT, "artifacts", "3d-results", "results.csv")
     with open(path, encoding="utf-8-sig") as fh:
         rows = {r["scenario"]: r for r in csv.DictReader(fh) if r["slug"] == "tu_khoi_tao"}
-    metrics = sim3d.week2_metrics(PROJECT)
+    metrics = sim3d.load_metrics(PROJECT)
     for name, folder in sim3d.SAMPLES.items():
         data, fusion, _ = sim3d.load_sample(name, metrics, PROJECT)
         refs, fused = data["refs"], fusion["metrics"]
@@ -163,7 +163,7 @@ def test_angles_are_degrees_continuous_and_named():
     assert yaw[-1] == pytest.approx(720) and np.all(np.diff(yaw) > 0)
     nodes = np.arange(0, 2001, 100)
     r = {"t": a["t"][nodes], "p": a["pos"][nodes], "v": a["vel"][nodes], "eul": a["eul"][nodes]}
-    out = sim3d.solve_payload(ds, r, sim3d.week2_metrics(PROJECT), False)
+    out = sim3d.solve_payload(ds, r, sim3d.load_metrics(PROJECT), False)
     assert out["estimate"]["yaw_deg"][-1] == pytest.approx(720) and "yaw" not in out["estimate"]
     assert sim3d_worker.Replaced().status == 409
 

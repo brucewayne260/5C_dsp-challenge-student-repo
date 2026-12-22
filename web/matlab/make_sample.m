@@ -3,7 +3,11 @@ function make_sample()
 %   Đi đúng đường mà máy chủ dùng: web_run_baseline, seed 42, tham số mặc định.
 
 here = fileparts(mfilename('fullpath'));
-addpath(here, fullfile(here, '..', '..', 'ins_gps_2d'));
+root = fullfile(here, '..', '..');
+addpath(here, ...
+        fullfile(root, 'src', 'data_generator', 'baseline'), ...
+        fullfile(root, 'src', 'algorithm', 'baseline'), ...
+        fullfile(root, 'src', 'evaluator'));
 folder = fullfile(here, '..', 'sample');
 if ~exist(folder, 'dir'), mkdir(folder); end
 cfg = default_config_2d();

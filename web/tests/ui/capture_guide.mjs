@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = resolve(__dirname, '..', '..', '..');
-const OUT_DIR = join(PROJECT_ROOT, 'web', 'content', 'img', 'huong-dan');
+const OUT_DIR = join(PROJECT_ROOT, 'web', 'content', 'img', 'guide');
 const PYTHON_EXE =
   process.env.INSGPS_PYTHON ||
   (process.env.USERPROFILE ? join(process.env.USERPROFILE, 'miniforge3', 'envs', 'ins_gps', 'python.exe') : 'python');
@@ -643,7 +643,7 @@ try {
   await setGroupsOpen(cdp, ['^Đường đi']);
   await delay(250);
   const clip01 = await wholeClip(cdp, ['.sim-top', '.sim-side', '.sim-views', '.sim-playback', '.sim-cards', '.sim-actions', '.sim-experiments'], { padL: 34, padR: 20, padT: 8, padB: 10 });
-  totalBytes += await captureWebp(cdp, '01-tong-quan-2d.webp', clip01, [
+  totalBytes += await captureWebp(cdp, '01-overview-2d.webp', clip01, [
     { num: 1, selector: '.sim-mode a:last-child', prefer: 'right' },
     { num: 2, selector: '.sim-guide', prefer: 'rightText' },
     { num: 3, selector: '.sim-side', prefer: 'left' },
@@ -669,7 +669,7 @@ try {
   })()`);
   await delay(200);
   const clip02 = await wholeClip(cdp, ['.sim-side', '.sim-views', '.sim-playback', '.sim-cards', '.sim-actions'], { padL: 34, padR: 20, padT: 8, padB: 8 });
-  totalBytes += await captureWebp(cdp, '02-dieu-khien-va-phat-lai.webp', clip02, [
+  totalBytes += await captureWebp(cdp, '02-controls-and-playback.webp', clip02, [
     { num: 1, selector: '.sim-side button', textMatch: 'Về mặc định', prefer: 'left' },
     { num: 2, selector: '.sim-param', index: 1, prefer: 'left' },
     { num: 3, selector: '.sim-ask', index: 1, prefer: 'above' },
@@ -724,7 +724,7 @@ try {
     const y = Math.max(0, Math.floor(minY - 6));
     return { x, y, width: Math.ceil(maxX - x + 20), height: Math.ceil(maxY - y) };
   })()`);
-  totalBytes += await captureWebp(cdp, '03-loi-va-khac-phuc-2d.webp', clip03, [
+  totalBytes += await captureWebp(cdp, '03-faults-and-fixes-2d.webp', clip03, [
     { num: 1, selector: '.sim-side details[open] summary', prefer: 'left' },
     { num: 2, selector: '.sim-side details[open] .sim-param', textMatch: 'ước lượng độ lệch', prefer: 'left' },
     { num: 3, selector: '.sim-map .sd-title', prefer: 'rightText' },
@@ -746,7 +746,7 @@ try {
   })()`);
   await delay(200);
   const clip04 = await wholeClip(cdp, ['.sd-charts-grid'], { padL: 6, padR: 8, padT: 6, padB: 8 });
-  totalBytes += await captureWebp(cdp, '04-bieu-do-2d.webp', clip04, [
+  totalBytes += await captureWebp(cdp, '04-charts-2d.webp', clip04, [
     { num: 1, selector: '.sd-charts-grid .sd-panel .sd-title', index: 0, prefer: 'rightText' },
     { num: 2, selector: '.sd-charts-grid .sd-panel .sd-title', index: 1, prefer: 'rightText' },
     { num: 3, selector: '.sd-charts-grid .sd-panel .sd-title', index: 2, prefer: 'rightText' },
@@ -794,7 +794,7 @@ try {
       height: Math.ceil(r.height + 12),
     };
   })()`);
-  totalBytes += await captureWebp(cdp, '05-quet-nhieu-2d.webp', clip05, [
+  totalBytes += await captureWebp(cdp, '05-noise-sweep-2d.webp', clip05, [
     { num: 1, selector: '.sd-charts-grid .sd-panel:last-child select', index: 0, prefer: 'above' },
     { num: 2, selector: '.sd-charts-grid .sd-panel:last-child select', index: 1, prefer: 'right' },
     { num: 3, selector: '.sd-charts-grid .sd-panel:last-child button', textMatch: 'Tính đường sai số', prefer: 'right' },
@@ -810,7 +810,7 @@ try {
   await setGroupsOpen(cdp, []);
   await delay(300);
   const clip06 = await wholeClip(cdp, ['.sim-top', '.sim-side', '.sim-views', '.sim-playback', '.sim-cards3d', '.sim-actions'], { padL: 34, padR: 20, padT: 8, padB: 8 });
-  totalBytes += await captureWebp(cdp, '06-tab-3d-tong-quan.webp', clip06, [
+  totalBytes += await captureWebp(cdp, '06-tab-3d-overview.webp', clip06, [
     { num: 1, selector: '.sim-sets', prefer: 'rightText' },
     { num: 2, selector: '.sim-controls', prefer: 'left' },
     { num: 3, selector: '.sim-views .sd-panel .sd-title', index: 0, prefer: 'rightText' },
@@ -831,7 +831,7 @@ try {
   })()`);
   await delay(100);
   const clip07 = await wholeClip(cdp, ['.sd-charts-grid'], { padL: 6, padR: 8, padT: 6, padB: 8 });
-  totalBytes += await captureWebp(cdp, '07-tab-3d-bieu-do.webp', clip07, [
+  totalBytes += await captureWebp(cdp, '07-tab-3d-charts.webp', clip07, [
     { num: 1, selector: '.sd-charts-grid .sd-panel .sd-title', index: 0, prefer: 'rightText' },
     { num: 2, selector: '.sd-charts-grid .sd-panel .sd-title', index: 1, prefer: 'rightText' },
     { num: 3, selector: '.sd-charts-grid .sd-panel .sd-title', index: 2, prefer: 'rightText' },
@@ -853,7 +853,7 @@ try {
   })()`);
   await delay(250);
   const clip08 = await wholeClip(cdp, ['.sim-real-box', '.sim-side', '.sim-views', '.sim-playback', '.sim-cards', '.sim-actions'], { padL: 34, padR: 20, padT: 8, padB: 8 });
-  totalBytes += await captureWebp(cdp, '08-tab-du-lieu-that.webp', clip08, [
+  totalBytes += await captureWebp(cdp, '08-tab-real-data.webp', clip08, [
     { num: 1, selector: '.sim-real-box', prefer: 'right' },
     { num: 2, selector: '.sim-side details', textMatch: 'Đoạn dữ liệu', prefer: 'left' },
     { num: 3, selector: '.sim-side details', textMatch: '^GPS', prefer: 'left' },
@@ -878,7 +878,7 @@ try {
   })()`);
   await delay(100);
   const clip09 = await wholeClip(cdp, ['.sim-top', '.sim-side', '.sim-tabs', '.sim-views', '.sim-playback', '.sim-cards'], { padL: 6, padR: 6, padT: 6, padB: 28 });
-  totalBytes += await captureWebp(cdp, '09-dien-thoai-2d.webp', clip09, [
+  totalBytes += await captureWebp(cdp, '09-phone-2d.webp', clip09, [
     { num: 1, selector: '.sim-mode a:last-child', prefer: 'right' },
     { num: 2, selector: '.sim-side details', index: 0, prefer: 'rightText' },
     { num: 3, selector: '.sim-tabs button', index: 0, prefer: 'above' },
@@ -896,7 +896,7 @@ try {
   })()`);
   await delay(600);
   const clip10 = await wholeClip(cdp, ['.sim-sets', '.sim-side', '.sim-views > div:first-child .sd-panel', '.sim-views > div:first-child .sd-note'], { padL: 6, padR: 6, padT: 6, padB: 28 });
-  totalBytes += await captureWebp(cdp, '10-dien-thoai-3d.webp', clip10, [
+  totalBytes += await captureWebp(cdp, '10-phone-3d.webp', clip10, [
     { num: 1, selector: '.sim-sets', prefer: 'rightText' },
     { num: 2, selector: '.sim-side details', index: 0, prefer: 'rightText' },
     { num: 3, selector: '.sim-views > div:first-child .sd-panel .sd-title', prefer: 'rightText' },

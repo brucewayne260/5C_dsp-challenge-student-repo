@@ -1,13 +1,16 @@
 function make_fault_study()
 %MAKE_FAULT_STUDY  Ghi web/sample/fault_study.json: tác dụng của hai cách chữa
 %   trên các seed 1..20 ("first") và 101..120 ("held_out"), vài phút.
-%   Phép đo nằm ở ins_gps_2d/tests/measure_limits.m.
+%   Phép đo nằm ở tests/matlab/measure_limits.m.
 %   ratio = remedy / plain; worst = lần lớn nhất khi có cách chữa (m);
 %   not_converged, restarted đếm cả hai lần chạy (không chữa và có chữa).
 
 here = fileparts(mfilename('fullpath'));
-core = fullfile(here, '..', '..', 'ins_gps_2d');
-addpath(core, fullfile(core, 'tests'));
+root = fullfile(here, '..', '..');
+addpath(fullfile(root, 'src', 'data_generator', 'baseline'), ...
+        fullfile(root, 'src', 'algorithm', 'baseline'), ...
+        fullfile(root, 'src', 'evaluator'), ...
+        fullfile(root, 'tests', 'matlab'));
 cfg = default_config_2d();
 huberLimit = 2.5;
 

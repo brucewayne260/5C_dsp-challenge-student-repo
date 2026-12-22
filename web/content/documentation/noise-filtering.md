@@ -50,7 +50,7 @@ Lọc hai chiều làm độ lợi bị bình phương: tại $f_c$, Butterworth
 ## Thử ngay
 
 ```tuong-tac
-bo-loc
+filter
 ```
 
 - Hạ tần số cắt xuống thấp: tín hiệu rất mượt, nhưng các khúc cua bị làm tù đi.

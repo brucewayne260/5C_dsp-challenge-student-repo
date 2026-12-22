@@ -553,7 +553,7 @@ test('Part C (reference: true): honest labels ("Đường tham chiếu (GPS chí
     assert.equal(drawnRedRings.length, 0, 'No wrong-reading red rings in reference mode');
 
     // 4. Also verify coder-1's exact real_answer_synthetic.json fixture renders cleanly in reference mode
-    const syntheticFixturePath = path.resolve(__dirname, '../../fixtures/real_answer_synthetic.json');
+    const syntheticFixturePath = path.resolve(REPO_ROOT, 'data/tests/real_answer_synthetic.json');
     if (fs.existsSync(syntheticFixturePath)) {
       const realFixture = JSON.parse(fs.readFileSync(syntheticFixturePath, 'utf8'));
       drawnTexts.length = 0;

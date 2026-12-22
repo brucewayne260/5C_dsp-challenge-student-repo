@@ -54,7 +54,7 @@ $$\sigma_p^2 = \Delta t^4 \sigma^2 \sum_{k=0}^{n-1} k^2 \approx \Delta t^4 \sigm
 ## Thử ngay
 
 ```tuong-tac
-troi-imu
+imu-drift
 ```
 
 - Chọn "sai vận tốc đầu": các đường tách ra đều, thẳng theo thời gian.

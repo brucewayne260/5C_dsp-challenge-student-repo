@@ -12,7 +12,7 @@
 //    all redirect safely to the same-origin root instead of an external or invalid target.
 // 6. Wrong password message + 5-try lockout (423) message (even right password stays locked).
 // 7. Busy (503) message shows server sentence and keeps the reader's modified settings.
-// 8. Passive self-check web/tools/kiem_tra_cong_khai.py passes (exit 0) against the live public server.
+// 8. Passive self-check web/tools/check_public_mode.py passes (exit 0) against the live public server.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -259,7 +259,7 @@ test('Public mode via HTTPS harness (keep & rewrite Host), Secure+HttpOnly cooki
 
   try {
     // 0. Passive local self-check passes (exit 0) against the live public server
-    const sc = spawn(PYTHON_EXE, [join(PROJECT_ROOT, 'web', 'tools', 'kiem_tra_cong_khai.py'), '--port', String(srv.port), '--host', PUBLIC_HOST], {
+    const sc = spawn(PYTHON_EXE, [join(PROJECT_ROOT, 'web', 'tools', 'check_public_mode.py'), '--port', String(srv.port), '--host', PUBLIC_HOST], {
       cwd: PROJECT_ROOT,
       env: srv.env,
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -267,7 +267,7 @@ test('Public mode via HTTPS harness (keep & rewrite Host), Secure+HttpOnly cooki
     let scOut = '';
     sc.stdout.on('data', (d) => { scOut += d.toString(); });
     const scCode = await new Promise((r) => sc.once('exit', r));
-    assert.equal(scCode, 0, `kiem_tra_cong_khai.py must pass:\n${scOut}`);
+    assert.equal(scCode, 0, `check_public_mode.py must pass:\n${scOut}`);
 
     // 1. Variant A: Host kept as thu-nghiem.vi-du.ts.net (1440 px)
     harnessKeep = await startHttpsHarness(srv.port, 'keep');

@@ -2,7 +2,7 @@
 
 ## Mở trang web
 
-1. Bấm đúp file `CHAY_WEB.bat` ở thư mục dự án.
+1. Bấm đúp file `run_web.bat` ở thư mục gốc của kho.
 2. Trình duyệt tự mở địa chỉ `http://127.0.0.1:8766`. Địa chỉ này chỉ dùng được trên máy của bạn.
 3. Muốn tắt: đóng cửa sổ màu đen.
 

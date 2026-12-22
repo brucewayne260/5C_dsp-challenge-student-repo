@@ -1,11 +1,15 @@
 function out = run_baseline_2d()
 %RUN_BASELINE_2D  Chạy baseline từ đầu đến cuối: gõ run_baseline_2d trong MATLAB.
-%   Tạo dữ liệu vào datasets/baseline_seed42, kết hợp, chấm điểm, in bảng,
+%   Tạo dữ liệu vào data/baseline/baseline_seed42, kết hợp, chấm điểm, in bảng,
 %   lưu estimate.csv và hình trajectory.png.
 
 here = fileparts(mfilename('fullpath'));
+root = fileparts(fileparts(fileparts(here)));
+addpath(fullfile(root, 'src', 'data_generator', 'baseline'), ...
+        fullfile(root, 'src', 'algorithm', 'baseline'), ...
+        fullfile(root, 'src', 'evaluator'));
 cfg = default_config_2d();
-folder = fullfile(here, 'datasets', sprintf('baseline_seed%d', cfg.seed));
+folder = fullfile(root, 'data', 'baseline', sprintf('baseline_seed%d', cfg.seed));
 write_dataset_2d(folder, make_dataset_2d(cfg));
 data = read_dataset_2d(folder);
 out = run_pipeline_2d(data);

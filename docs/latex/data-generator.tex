@@ -1,5 +1,5 @@
 % =====================================================================
-%  mau.tex -- Khung LaTeX chung cho cac tai lieu trong tai_lieu/
+%  template.tex -- Khung LaTeX chung cho cac tai lieu trong docs/
 %  Bien dich offline bang: tectonic -X compile --only-cached
 %  Khong sua file .tex duoc sinh ra; sua file Markdown nguon va chay build.py.
 % =====================================================================
@@ -219,9 +219,9 @@ Hai điều rút ra:
 
 Mặc định \(seed = 42\).
 
-Trong mã: \texttt{ins\_gps\_2d/make\_dataset\_2d.m} (hàm
+Trong mã: \texttt{src/data\_generator/baseline/make\_dataset\_2d.m} (hàm
 \texttt{make\_dataset\_2d}, \texttt{add\_faults}),
-\texttt{ins\_gps\_2d/generate\_trajectory\_2d.m},
+\texttt{src/data\_generator/baseline/generate\_trajectory\_2d.m},
 \texttt{generate\_imu\_2d.m}, \texttt{generate\_gps\_2d.m}.
 
 \section{2. Hệ trục và trạng thái
@@ -267,8 +267,9 @@ tưởng (công thức 11).
 Góc \(\theta\) được giữ liên tục (hàm \texttt{unwrap}), nên có thể lớn
 hơn \(\pi\) khi xe quay nhiều vòng.
 
-Trong mã: \texttt{ins\_gps\_2d/generate\_trajectory\_2d.m} (các dòng
-tính \texttt{theta}, \texttt{truth.ax}, \texttt{truth.ay}).
+Trong mã:
+\texttt{src/data\_generator/baseline/generate\_trajectory\_2d.m} (các
+dòng tính \texttt{theta}, \texttt{truth.ax}, \texttt{truth.ay}).
 
 \section{3. Quỹ đạo chuẩn}\label{quux1ef9-ux111ux1ea1o-chuux1ea9n}
 
@@ -355,9 +356,11 @@ Mặc định \(T_d = 60\) s và \(f_{IMU} = 50\) Hz cho 3001 mẫu, cách nhau
 (\texttt{lap\_time\_s}) là hai tham số riêng: chạy 60 s với một vòng 60
 s thì xe đi đúng một vòng.
 
-Trong mã: \texttt{ins\_gps\_2d/generate\_trajectory\_2d.m} (hàm
+Trong mã:
+\texttt{src/data\_generator/baseline/generate\_trajectory\_2d.m} (hàm
 \texttt{generate\_trajectory\_2d}),
-\texttt{ins\_gps\_2d/make\_dataset\_2d.m} (dãy \texttt{t}).
+\texttt{src/data\_generator/baseline/make\_dataset\_2d.m} (dãy
+\texttt{t}).
 
 \section{4. Tín hiệu IMU sạch}\label{tuxedn-hiux1ec7u-imu-sux1ea1ch}
 
@@ -386,9 +389,9 @@ IMU đọc cùng nhịp với dãy \(t_k\) ở công thức (12). Số đo khôn
 tròn (lượng tử hoá) và không có trễ. Các hiệu ứng này không được mô
 phỏng.
 
-Trong mã: \texttt{ins\_gps\_2d/generate\_imu\_2d.m} (các trường
-\texttt{truth.ax}, \texttt{truth.ay}, \texttt{truth.omega} được cộng
-nhiễu ở bước sau).
+Trong mã: \texttt{src/data\_generator/baseline/generate\_imu\_2d.m} (các
+trường \texttt{truth.ax}, \texttt{truth.ay}, \texttt{truth.omega} được
+cộng nhiễu ở bước sau).
 
 \section{5. Nhiễu IMU}\label{nhiux1ec5u-imu}
 
@@ -482,9 +485,10 @@ Bản 2D mặc định không có độ lệch. Khi bật, độ lệch được
 (công thức 21). Đây là độ lệch \textbf{không đổi suốt lần chạy}. Độ lệch
 trôi chậm theo thời gian chỉ có ở bản 3D (mục 10).
 
-Trong mã: \texttt{ins\_gps\_2d/generate\_imu\_2d.m} (hàm
-\texttt{generate\_imu\_2d}), \texttt{ins\_gps\_2d/default\_config\_2d.m}
-(các trường \texttt{cfg.noise.*}).
+Trong mã: \texttt{src/data\_generator/baseline/generate\_imu\_2d.m} (hàm
+\texttt{generate\_imu\_2d}),
+\texttt{src/data\_generator/baseline/default\_config\_2d.m} (các trường
+\texttt{cfg.noise.*}).
 
 \section{6. GPS}\label{gps}
 
@@ -544,8 +548,9 @@ gần nhà cao, cầu và cây.
 Bản 2D chỉ có nhiễu trắng này. Phần lệch trôi chậm và ăng-ten đặt lệch
 chỉ có ở bản 3D (mục 10).
 
-Trong mã: \texttt{ins\_gps\_2d/generate\_gps\_2d.m} (hàm
-\texttt{generate\_gps\_2d}), \texttt{ins\_gps\_2d/default\_config\_2d.m}
+Trong mã: \texttt{src/data\_generator/baseline/generate\_gps\_2d.m} (hàm
+\texttt{generate\_gps\_2d}),
+\texttt{src/data\_generator/baseline/default\_config\_2d.m}
 (\texttt{cfg.noise.gps\_cep\_m}, \texttt{cfg.noise.gps\_sigma}).
 
 \section{7. Lỗi cảm biến}\label{lux1ed7i-cux1ea3m-biux1ebfn}
@@ -636,13 +641,14 @@ Lệch nhiều nhất & \texttt{wrong\_max\_m} & 40 & m \\
 
 Các giá trị 15 m và 40 m là giá trị chọn cho mô phỏng.
 
-Trong mã: \texttt{ins\_gps\_2d/make\_dataset\_2d.m} (hàm
+Trong mã: \texttt{src/data\_generator/baseline/make\_dataset\_2d.m} (hàm
 \texttt{add\_faults}); \texttt{web/matlab/web\_sim\_data.m} (đổi đơn vị
 của trang web, công thức 23).
 
 \section{8. Bảng tham số}\label{bux1ea3ng-tham-sux1ed1}
 
-Hai nguồn tham số: \texttt{ins\_gps\_2d/default\_config\_2d.m} (cấu hình
+Hai nguồn tham số:
+\texttt{src/data\_generator/baseline/default\_config\_2d.m} (cấu hình
 mặc định) và \texttt{web/matlab/sim\_parameters.json} (các thanh trượt
 của trang Mô phỏng; cột ``Khoảng trên web'' lấy từ file này). Giá trị
 mặc định của trang web bằng giá trị của \texttt{default\_config\_2d.m}.
@@ -850,7 +856,7 @@ này không bao giờ nhỏ hơn mức tối thiểu: \(10^{-3}\) m/s² (gia t�
 \(2 \cdot 10^{-5}\) rad/s (con quay), 0.01 m (GPS), vì thuật toán phải
 chia cho các số này.
 
-Trong mã: \texttt{ins\_gps\_2d/default\_config\_2d.m},
+Trong mã: \texttt{src/data\_generator/baseline/default\_config\_2d.m},
 \texttt{web/matlab/sim\_parameters.json},
 \texttt{web/matlab/web\_sim\_data.m}.
 
@@ -995,17 +1001,18 @@ Thiếu \texttt{metadata.json} hoặc thiếu một mức nhiễu thì dùng m�
 độ nhiễu mà thiếu độ lệch chuẩn, mã tính độ lệch chuẩn bằng công thức
 (16) với tần số IMU đo được từ dữ liệu.
 
-Trong mã: \texttt{ins\_gps\_2d/write\_dataset\_2d.m},
+Trong mã: \texttt{src/data\_generator/baseline/write\_dataset\_2d.m},
 \texttt{write\_csv\_2d.m}, \texttt{read\_dataset\_2d.m},
 \texttt{read\_csv\_2d.m}, \texttt{make\_dataset\_2d.m} (trường
 \texttt{data.meta}).
 
 \section{10. Bản 3D}\label{bux1ea3n-3d}
 
-Bản 3D nằm trong thư mục \texttt{ins\_gps\_project/}. Dùng cùng ý tưởng
-(đường thật, IMU và GPS lý tưởng, rồi cộng sai số) nhưng có ba chiều và
-nhiều loại sai số hơn. Trang Mô phỏng, tab ``Không gian (3D)'', gọi cùng
-các hàm này qua \texttt{W2/Phong/ui/matlab/ui\_build.m}.
+Bản 3D nằm trong thư mục \texttt{src/data\_generator/advanced/}. Dùng
+cùng ý tưởng (đường thật, IMU và GPS lý tưởng, rồi cộng sai số) nhưng có
+ba chiều và nhiều loại sai số hơn. Trang Mô phỏng, tab ``Không gian
+(3D)'', gọi cùng các hàm này qua
+\texttt{src/algorithm/advanced/ui/matlab/ui\_build.m}.
 
 \subsection{10.1. Hệ trục và thời
 gian}\label{hux1ec7-trux1ee5c-vuxe0-thux1eddi-gian}
@@ -1299,8 +1306,7 @@ phỏng}.
 
 Bốn kịch bản đều là đường số 8, 120 giây, IMU 100 Hz, GPS 1 Hz,
 \texttt{seed} 42, chỉ khác điều kiện. Bộ cấu hình đầy đủ nằm trong
-\texttt{config.json} của mỗi thư mục, trong
-\texttt{ins\_gps\_project/datasets/}:
+\texttt{config.json} của mỗi thư mục, trong \texttt{data/advanced/}:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
@@ -1324,10 +1330,11 @@ kịch bản và bằng giá trị trong \texttt{default\_config.m}.
 
 \subsection{10.7. Bảng tham số 3D}\label{bux1ea3ng-tham-sux1ed1-3d}
 
-Giá trị mặc định (\texttt{ins\_gps\_project/default\_config.m}) và
-khoảng trên trang Mô phỏng (\texttt{web/matlab/sim3d\_parameters.json}).
-Mọi giá trị trong bảng là \textbf{giá trị chọn cho mô phỏng}, trừ các
-dòng đã ghi nguồn ở mục 10.4.
+Giá trị mặc định
+(\texttt{src/data\_generator/advanced/default\_config.m}) và khoảng trên
+trang Mô phỏng (\texttt{web/matlab/sim3d\_parameters.json}). Mọi giá trị
+trong bảng là \textbf{giá trị chọn cho mô phỏng}, trừ các dòng đã ghi
+nguồn ở mục 10.4.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1441,12 +1448,13 @@ kín: tích phân IMU lý tưởng phải ra lại đúng quỹ đạo thật; (
 sinh ra đúng mức đã đặt (đo lúc đứng yên); (5) nhiễu GPS sinh ra đúng
 mức đã đặt.
 
-Trong mã: \texttt{ins\_gps\_project/traj\_generate.m},
+Trong mã: \texttt{src/data\_generator/advanced/traj\_generate.m},
 \texttt{imu\_params.m}, \texttt{imu\_generate.m},
 \texttt{gps\_generate.m}, \texttt{Frames.m}, \texttt{save\_dataset.m},
 \texttt{check\_dataset.m}, \texttt{default\_config.m},
 \texttt{generate\_scenario\_suite.m};
-\texttt{W2/Phong/ui/matlab/ui\_build.m}, \texttt{ui\_generate.m}.
+\texttt{src/algorithm/advanced/ui/matlab/ui\_build.m},
+\texttt{ui\_generate.m}.
 
 \section{11. Dữ liệu thật}\label{dux1eef-liux1ec7u-thux1eadt}
 
@@ -1614,42 +1622,46 @@ Việc làm
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Cấu hình 2D & \texttt{ins\_gps\_2d/default\_config\_2d.m} &
+Cấu hình 2D &
+\texttt{src/data\_generator/baseline/default\_config\_2d.m} &
 \texttt{default\_config\_2d} & mọi tham số mặc định \\
-Đường thật 2D & \texttt{ins\_gps\_2d/generate\_trajectory\_2d.m} &
+Đường thật 2D &
+\texttt{src/data\_generator/baseline/generate\_trajectory\_2d.m} &
 \texttt{generate\_trajectory\_2d} & vị trí, vận tốc, gia tốc, góc hướng,
 tốc độ quay \\
-IMU 2D & \texttt{ins\_gps\_2d/generate\_imu\_2d.m} &
+IMU 2D & \texttt{src/data\_generator/baseline/generate\_imu\_2d.m} &
 \texttt{generate\_imu\_2d} & cộng nhiễu trắng vào số đo lý tưởng \\
-GPS 2D & \texttt{ins\_gps\_2d/generate\_gps\_2d.m} &
+GPS 2D & \texttt{src/data\_generator/baseline/generate\_gps\_2d.m} &
 \texttt{generate\_gps\_2d} & chọn mẫu GPS và cộng nhiễu \\
-Bộ dữ liệu 2D & \texttt{ins\_gps\_2d/make\_dataset\_2d.m} &
+Bộ dữ liệu 2D &
+\texttt{src/data\_generator/baseline/make\_dataset\_2d.m} &
 \texttt{make\_dataset\_2d}, \texttt{add\_faults} & ghép các phần, thêm
 lỗi, tạo \texttt{meta} \\
-Ghi file & \texttt{ins\_gps\_2d/write\_dataset\_2d.m},
+Ghi file & \texttt{src/data\_generator/baseline/write\_dataset\_2d.m},
 \texttt{write\_csv\_2d.m} & & ghi bốn file \\
-Đọc file & \texttt{ins\_gps\_2d/read\_dataset\_2d.m},
+Đọc file & \texttt{src/algorithm/baseline/read\_dataset\_2d.m},
 \texttt{read\_csv\_2d.m} & & đọc và kiểm tra \\
 Tham số web & \texttt{web/matlab/sim\_parameters.json} & & khoảng, mặc
 định, nguồn của từng thanh trượt \\
 Đổi tham số web & \texttt{web/matlab/web\_sim\_data.m} &
 \texttt{web\_sim\_data} & đổi đơn vị, tạo dữ liệu, đặt mức nhiễu thuật
 toán tin \\
-Quỹ đạo 3D & \texttt{ins\_gps\_project/traj\_generate.m} &
+Quỹ đạo 3D & \texttt{src/data\_generator/advanced/traj\_generate.m} &
 \texttt{traj\_generate} & đường thật 3D \\
-Thông số IMU 3D & \texttt{ins\_gps\_project/imu\_params.m} &
+Thông số IMU 3D & \texttt{src/data\_generator/advanced/imu\_params.m} &
 \texttt{imu\_params} & ba cấp IMU \\
-IMU 3D & \texttt{ins\_gps\_project/imu\_generate.m} &
+IMU 3D & \texttt{src/data\_generator/advanced/imu\_generate.m} &
 \texttt{imu\_generate} & lực riêng, tốc độ quay, sai số \\
-GPS 3D & \texttt{ins\_gps\_project/gps\_generate.m} &
+GPS 3D & \texttt{src/data\_generator/advanced/gps\_generate.m} &
 \texttt{gps\_generate} & ăng-ten lệch, nhiễu, báo sai, mất sóng \\
-Hệ toạ độ & \texttt{ins\_gps\_project/Frames.m} & \texttt{Frames.*} &
-LLA, ECEF, ENU, góc Euler, quaternion \\
-Xuất và kiểm 3D & \texttt{ins\_gps\_project/save\_dataset.m},
+Hệ toạ độ & \texttt{src/data\_generator/advanced/Frames.m} &
+\texttt{Frames.*} & LLA, ECEF, ENU, góc Euler, quaternion \\
+Xuất và kiểm 3D & \texttt{src/data\_generator/advanced/save\_dataset.m},
 \texttt{check\_dataset.m} & & ghi file, năm kiểm tra \\
-Bốn kịch bản & \texttt{ins\_gps\_project/generate\_scenario\_suite.m} &
-& sinh \texttt{S1} đến \texttt{S4} \\
-3D trên web & \texttt{W2/Phong/ui/matlab/ui\_build.m},
+Bốn kịch bản &
+\texttt{src/data\_generator/advanced/generate\_scenario\_suite.m} & &
+sinh \texttt{S1} đến \texttt{S4} \\
+3D trên web & \texttt{src/algorithm/advanced/ui/matlab/ui\_build.m},
 \texttt{ui\_generate.m} & \texttt{ui\_build}, \texttt{ui\_generate} &
 sinh dữ liệu theo thanh trượt \\
 Dữ liệu thật & \texttt{web/kitti.py} & \texttt{status}, \texttt{load},

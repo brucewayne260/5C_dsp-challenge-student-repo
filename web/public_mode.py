@@ -1,7 +1,7 @@
 """Chế độ công khai (giai đoạn 4): cài đặt, phiên đăng nhập, khoá tạm thời, giới hạn, kiểm Host/Origin.
 
 Chỉ dùng thư viện chuẩn. Không có gì ở đây in, ghi hay trả về mật khẩu. Đồng hồ là hàm có thể thay
-(`clock`), để kiểm thử không phải chờ. Quy tắc: xem HUONG_DAN_CONG_KHAI.md và web/public_routes.md.
+(`clock`), để kiểm thử không phải chờ. Quy tắc: xem docs/public-mode-guide.md và web/public_routes.md.
 """
 import collections
 import hashlib

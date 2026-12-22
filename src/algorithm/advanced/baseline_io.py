@@ -1,4 +1,4 @@
-"""Đọc một kịch bản của baseline: ins_gps_project/datasets/<tên kịch bản>/.
+"""Đọc một kịch bản của baseline: data/advanced/<tên kịch bản>/.
 
 Tách rõ hai loại thông tin:
   - sensor: thuật toán được dùng (imu.csv, gps.csv, thông số cảm biến trong config.json)
@@ -13,7 +13,7 @@ import numpy as np
 G = 9.81
 UG, MG, DPS = 1e-6 * G, 1e-3 * G, np.pi / 180
 
-# config.json chỉ ghi tên cấp IMU ("consumer", ...). Số cụ thể chép từ ins_gps_project/imu_params.m.
+# config.json chỉ ghi tên cấp IMU ("consumer", ...). Số cụ thể chép từ src/data_generator/advanced/imu_params.m.
 IMU_GRADES = {
     "ideal": dict(acc_nd=0.0, gyro_nd=0.0, acc_rw=0.0, gyro_rw=0.0, acc_bi=0.0, gyro_bi=0.0, tau=1.0),
     "consumer": dict(acc_nd=400 * UG, gyro_nd=0.005 * DPS, acc_rw=20 * UG, gyro_rw=0.0005 * DPS,

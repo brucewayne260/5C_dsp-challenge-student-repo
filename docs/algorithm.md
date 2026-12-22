@@ -1,6 +1,6 @@
 # Thuật toán kết hợp IMU và GPS bằng factor graph
 
-Tài liệu này mô tả thuật toán của bản 2D (thư mục `ins_gps_2d/`, mọi tên file dưới đây tính từ thư mục đó) từng bước, kèm công thức và mã giả. Mọi công thức đều đối chiếu với mã. Mục 1 đến 9 và 12 là bản 2D; mục 10 nói về bản 3D và mục 11 về lần chạy trên dữ liệu thật. Cuối mỗi mục có dòng "Trong mã" nói rõ file và hàm.
+Tài liệu này mô tả thuật toán của bản 2D (mã MATLAB ở `src/algorithm/baseline/`, `src/data_generator/baseline/` và `src/evaluator/`) từng bước, kèm công thức và mã giả. Mọi công thức đều đối chiếu với mã. Mục 1 đến 9 và 12 là bản 2D; mục 10 nói về bản 3D và mục 11 về lần chạy trên dữ liệu thật. Cuối mỗi mục có dòng "Trong mã" nói rõ file và hàm.
 
 ## 1. Bài toán và nguyên lý
 
@@ -495,7 +495,7 @@ Trong mã: `evaluate_2d.m` (hàm `evaluate_2d`), `sweep_noise_2d.m` (hàm `sweep
 
 ## 10. Mở rộng 3D
 
-Mục này mô tả thuật toán của bản 3D: cùng ý tưởng factor graph như bản 2D, nhưng trạng thái có xoay và độ lệch cố định của IMU, và gia tốc kế đo cả trọng lực. Mã nằm trong `W2/Phong/estimator.py` (đường dẫn tính từ gốc dự án, không phải từ `ins_gps_2d/`) (lớp `FactorGraphINS`), phần Python của trang web nằm trong `web/sim3d.py` và `web/sim3d_worker.py`. Mục này chỉ mô tả cách làm; cách sinh dữ liệu 3D nằm trong tài liệu về bộ sinh dữ liệu (`bo-sinh-du-lieu.md`), mục 10.
+Mục này mô tả thuật toán của bản 3D: cùng ý tưởng factor graph như bản 2D, nhưng trạng thái có xoay và độ lệch cố định của IMU, và gia tốc kế đo cả trọng lực. Mã nằm trong `src/algorithm/advanced/estimator.py`, đường dẫn tính từ gốc của kho mã (lớp `FactorGraphINS`), phần Python của trang web nằm trong `web/sim3d.py` và `web/sim3d_worker.py`. Mục này chỉ mô tả cách làm; cách sinh dữ liệu 3D nằm trong tài liệu về bộ sinh dữ liệu (`data-generator.md`), mục 10.
 
 Về công cụ: bộ giải 3D dùng thư viện GTSAM 4.3 (các lớp `PreintegratedImuMeasurements`, `ImuFactor`, `GPSFactor`, `GPSFactorArm`, `BetweenFactorConstantBias`, bộ tối ưu Levenberg-Marquardt). Các công thức của GTSAM tính bên trong thư viện; tài liệu này không đọc mã nguồn của GTSAM, nên các công thức dưới đây là công thức của bài báo mà thư viện dựa theo (Forster và cộng sự, 2017), không phải bản chép lại từng dòng của thư viện.
 
@@ -662,7 +662,7 @@ Tab 3D gửi một bộ tuỳ chọn cho `solver_arguments` (trong `web/sim3d.py
 
 Bộ giải chạy trong một tiến trình riêng (`web/sim3d_worker.py`), để máy chủ vẫn trả lời các yêu cầu khác.
 
-Chấm điểm (`W2/Phong/metrics.py`, hàm `score`): tại các nút (1 Hz) lấy sai số vị trí $e = \hat p - p$ so với đường thật, rồi tính
+Chấm điểm (`src/evaluator/metrics.py`, hàm `score`): tại các nút (1 Hz) lấy sai số vị trí $e = \hat p - p$ so với đường thật, rồi tính
 
 $$\text{RMSE}_h = \sqrt{\frac{1}{n}\sum_k \big(e_{E,k}^2 + e_{N,k}^2\big)}, \qquad \text{RMSE}_{3D} = \sqrt{\frac{1}{n}\sum_k \|e_k\|^2} \tag{10.14}$$
 
@@ -680,11 +680,11 @@ cùng sai số lớn nhất theo phương ngang, RMSE ngang trong các đoạn m
 | Bộ giải | mã MATLAB của dự án (Gauss-Newton có giảm chấn) | GTSAM, Levenberg-Marquardt |
 | Số giải ở tiến trình | cùng tiến trình MATLAB | tiến trình Python riêng |
 
-Trong mã: `W2/Phong/estimator.py` (`Options`, `FactorGraphINS`: `pim`, `imu_factors`, `gps_factor`, `initial_state`, `_batch`, `_fixed_lag`), `W2/Phong/metrics.py` (`score`, `references`), `web/sim3d.py` (`solver_arguments`, `make_ds`, `check_options`), `web/sim3d_worker.py` (`Solver`).
+Trong mã: `src/algorithm/advanced/estimator.py` (`Options`, `FactorGraphINS`: `pim`, `imu_factors`, `gps_factor`, `initial_state`, `_batch`, `_fixed_lag`), `src/evaluator/metrics.py` (`score`, `references`), `web/sim3d.py` (`solver_arguments`, `make_ds`, `check_options`), `web/sim3d_worker.py` (`Solver`).
 
 ## 11. Dữ liệu thật
 
-Mục này nói lần chạy trên bản ghi xe thật khác lần chạy trên dữ liệu mô phỏng ở những điểm nào. Cách đọc và chuẩn bị bản ghi nằm trong tài liệu về bộ sinh dữ liệu (`bo-sinh-du-lieu.md`), mục 11.
+Mục này nói lần chạy trên bản ghi xe thật khác lần chạy trên dữ liệu mô phỏng ở những điểm nào. Cách đọc và chuẩn bị bản ghi nằm trong tài liệu về bộ sinh dữ liệu (`data-generator.md`), mục 11.
 
 ### 11.1. Cùng thuật toán, khác dữ liệu đầu vào
 
@@ -726,7 +726,7 @@ Không có đường thật nên không thể chỉ nhìn sai số để biết 
 
 Dự án có chạy sẵn bảng so bốn cách (chỉ GPS, cơ bản, có tìm độ lệch, có tìm độ lệch kèm Huber) trên các đoạn 60 giây của bản ghi, nhiều hạt giống nhiễu GPS. Kết quả nằm trong hai file: `web/sample/real_study.json` và `web/sample/real_study_v2.json` (lần chạy thứ hai, dùng để so với lần đầu). Cùng một số đọc GPS có nhiễu được dùng cho cả bốn cách của một hạt giống. Bảng chỉ đúng cho đúng bản gói và file dữ liệu đã dùng: trang web so mã băm SHA-256 của ba file dữ liệu và chỉ hiện bảng khi mã băm khớp.
 
-Trong mã: `web/matlab/web_run_real.m`, `web/matlab/web_real_data.m` (hàm `web_real_data`), `web/matlab/web_real_study_block.m`, `web/matlab/make_real_study.py`, `web/kitti.py` (hàm `block`, `noise_densities`, `axis_checks`), `ins_gps_2d/run_pipeline_2d.m`, `ins_gps_2d/fuse_2d.m` (hàm `suspicious`).
+Trong mã: `web/matlab/web_run_real.m`, `web/matlab/web_real_data.m` (hàm `web_real_data`), `web/matlab/web_real_study_block.m`, `web/matlab/make_real_study.py`, `web/kitti.py` (hàm `block`, `noise_densities`, `axis_checks`), `src/algorithm/baseline/run_pipeline_2d.m`, `src/algorithm/baseline/fuse_2d.m` (hàm `suspicious`).
 
 
 ## 12. Mã giả
@@ -896,7 +896,7 @@ End Function
 
 ## 13. Bản đồ mã nguồn
 
-Các dòng 2D nằm trong `ins_gps_2d/`; các dòng ở mục 10 và 11 ghi đường dẫn từ gốc dự án.
+Đường dẫn tính từ gốc của kho mã.
 
 | Phần của thuật toán | File | Hàm | Việc |
 |----------|----------------------------|---------------------------|----------------|
@@ -919,8 +919,8 @@ Các dòng 2D nằm trong `ins_gps_2d/`; các dòng ở mục 10 và 11 ghi đư
 | Chấm điểm | `evaluate_2d.m` | `evaluate_2d` | $e_k$, RMSE, trung bình, lớn nhất |
 | Nhiều lần chạy | `sweep_noise_2d.m` | `sweep_noise_2d` | theo mức nhiễu, 50 seed |
 | Tham số | `default_config_2d.m` | `default_config_2d` | mọi giá trị mặc định |
-| Bản 3D (mục 10) | `W2/Phong/estimator.py` | `FactorGraphINS` | graph 3D bằng GTSAM |
-| | `W2/Phong/metrics.py` | `score` | chấm điểm 3D |
+| Bản 3D (mục 10) | `src/algorithm/advanced/estimator.py` | `FactorGraphINS` | graph 3D bằng GTSAM |
+| | `src/evaluator/metrics.py` | `score` | chấm điểm 3D |
 | | `web/sim3d.py` | `solver_arguments` | tùy chọn của trang web |
 | Dữ liệu thật (mục 11) | `web/matlab/web_run_real.m` | `web_run_real` | chạy `run_pipeline_2d` trên bản ghi |
 | | `web/matlab/web_real_data.m` | `web_real_data` | dựng `data` từ bản ghi |

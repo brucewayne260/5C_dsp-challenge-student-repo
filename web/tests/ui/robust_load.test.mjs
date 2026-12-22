@@ -5,8 +5,8 @@
 //
 // Cases:
 // A. Clean load (1440 px) + browser cache reuse on second load for app.js & site.css.
-// B. Fail once each: markdown.js, site.css, marked.min.js, /content/gioi-thieu.md,
-//    and one /content/img/huong-dan/*.webp on /documentation/huong-dan-mo-phong.
+// B. Fail once each: markdown.js, site.css, marked.min.js, /content/introduction.md,
+//    and one /content/img/guide/*.webp on /documentation/huong-dan-mo-phong.
 // C. Documentation page with Plotly charts (/documentation/cham-diem): plotly.min.js fails once -> charts drawn.
 // D. net.js always fails (390 px): #boot-error + "Tải lại trang" visible within 40 s,
 //    body text never empty (sampled every 250 ms), exactly one automatic reload.
@@ -402,7 +402,7 @@ test('Stage 8 robust loading under flaky network (cases A through F)', { timeout
 
     // =========================================================================
     // Case B: Fail once each: markdown.js, site.css, marked.min.js,
-    //         /content/gioi-thieu.md, and one /content/img/huong-dan/*.webp
+    //         /content/introduction.md, and one /content/img/guide/*.webp
     // =========================================================================
     await t.test('B. Fail once each (nested module, CSS, marked, markdown content, guide webp)', async () => {
       await browser.setViewport(1440, 1000, false);
@@ -414,8 +414,8 @@ test('Stage 8 robust loading under flaky network (cases A through F)', { timeout
         { name: 'markdown.js', times: 1, match: (u) => urlPath(u) === '/static/js/markdown.js' },
         { name: 'site.css', times: 1, match: (u) => urlPath(u) === '/static/css/site.css' },
         { name: 'marked.min.js', times: 1, match: (u) => urlPath(u) === '/static/vendor/marked.min.js' },
-        { name: 'gioi-thieu.md', times: 1, match: (u) => urlPath(u) === '/content/gioi-thieu.md' },
-        { name: 'guide-webp', times: 1, match: (u) => /^\/content\/img\/huong-dan\/.+\.webp$/i.test(urlPath(u)) },
+        { name: 'introduction.md', times: 1, match: (u) => urlPath(u) === '/content/introduction.md' || urlPath(u) === '/content/gioi-thieu.md' },
+        { name: 'guide-webp', times: 1, match: (u) => /^\/content\/img\/guide\/.+\.webp$/i.test(urlPath(u)) },
       ]);
 
       try {
@@ -443,23 +443,23 @@ test('Stage 8 robust loading under flaky network (cases A through F)', { timeout
         assert.ok(stateB1.h1Visible && stateB1.h1Text.length > 0, `Case B: h1 missing on /gioi-thieu: ${JSON.stringify(stateB1)}`);
         assert.ok(stateB1.accent.length > 0, 'Case B: site.css must be applied after retry');
         assert.ok(stateB1.retries > 0, `Case B: __boot.retries must be > 0, got ${stateB1.retries}`);
-        for (const name of ['markdown.js', 'site.css', 'marked.min.js', 'gioi-thieu.md']) {
+        for (const name of ['markdown.js', 'site.css', 'marked.min.js', 'introduction.md']) {
           const r = rules.find((x) => x.name === name);
           assert.equal(r.failedCount, 1, `Case B: expected ${name} to fail once, got ${r.failedCount}`);
         }
 
         // Navigate to /documentation/huong-dan-mo-phong so one guide WebP fails once and retries
         await browser.navigate(`${harness.origin}/documentation/huong-dan-mo-phong`);
-        await cdp.waitFor('location.pathname === "/documentation/huong-dan-mo-phong" && window.__boot?.state === "started" && document.querySelectorAll("#article img[src*=\'/content/img/huong-dan/\']").length > 0', 30000);
+        await cdp.waitFor('location.pathname === "/documentation/huong-dan-mo-phong" && window.__boot?.state === "started" && document.querySelectorAll("#article img[src*=\'/content/img/guide/\']").length > 0', 30000);
         await cdp.waitFor(`(() => {
-          const imgs = [...document.querySelectorAll('#article img[src*="/content/img/huong-dan/"]')];
+          const imgs = [...document.querySelectorAll('#article img[src*="/content/img/guide/"]')];
           return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
         })()`, 25000);
 
         const webpRule = rules.find((x) => x.name === 'guide-webp');
         assert.equal(webpRule.failedCount, 1, `Case B: expected one guide WebP to fail once, got ${webpRule.failedCount}`);
         const imgCheck = await cdp.eval(`(() => {
-          const imgs = [...document.querySelectorAll('#article img[src*="/content/img/huong-dan/"]')];
+          const imgs = [...document.querySelectorAll('#article img[src*="/content/img/guide/"]')];
           return { total: imgs.length, loaded: imgs.filter((i) => i.complete && i.naturalWidth > 0).length };
         })()`);
         assert.ok(imgCheck.total > 0 && imgCheck.loaded === imgCheck.total, `Case B: all guide images must load after retry: ${JSON.stringify(imgCheck)}`);

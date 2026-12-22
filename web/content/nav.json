@@ -1,26 +1,26 @@
 {
   "groups": [
     {"title": "Bắt đầu", "items": [
-      {"title": "Giới thiệu", "path": "/gioi-thieu"},
+      {"title": "Giới thiệu", "path": "/gioi-thieu", "file": "introduction.md"},
       {"title": "Quickstart", "path": "/quickstart"}
     ]},
     {"title": "Tìm hiểu", "items": [
-      {"title": "Documentation", "path": "/documentation", "children": [
-        {"title": "Bức tranh chung", "path": "/documentation/buc-tranh-chung"},
-        {"title": "Hệ trục và trạng thái của xe", "path": "/documentation/he-truc-va-trang-thai"},
-        {"title": "Quỹ đạo chuẩn", "path": "/documentation/quy-dao-chuan"},
-        {"title": "IMU và nhiễu trắng", "path": "/documentation/imu-va-nhieu-trang"},
-        {"title": "GPS và nhiễu", "path": "/documentation/gps-va-nhieu"},
-        {"title": "Chỉ dùng IMU", "path": "/documentation/chi-dung-imu"},
-        {"title": "Lọc nhiễu bằng bộ lọc số", "path": "/documentation/loc-nhieu"},
-        {"title": "Gộp số đo IMU", "path": "/documentation/gop-so-do-imu"},
-        {"title": "Factor graph", "path": "/documentation/factor-graph"},
-        {"title": "Bộ giải", "path": "/documentation/bo-giai"},
-        {"title": "Chấm điểm", "path": "/documentation/cham-diem"},
-        {"title": "Dữ liệu và bảng tham số", "path": "/documentation/du-lieu-va-tham-so"},
-        {"title": "Khi cảm biến có lỗi", "path": "/documentation/khi-cam-bien-co-loi"},
-        {"title": "Mở rộng 3D", "path": "/documentation/mo-rong-3d"},
-        {"title": "Hướng dẫn dùng trang Mô phỏng", "path": "/documentation/huong-dan-mo-phong"}
+      {"title": "Documentation", "path": "/documentation", "file": "index.md", "children": [
+        {"title": "Bức tranh chung", "path": "/documentation/buc-tranh-chung", "file": "overview.md"},
+        {"title": "Hệ trục và trạng thái của xe", "path": "/documentation/he-truc-va-trang-thai", "file": "frames-and-state.md"},
+        {"title": "Quỹ đạo chuẩn", "path": "/documentation/quy-dao-chuan", "file": "reference-trajectory.md"},
+        {"title": "IMU và nhiễu trắng", "path": "/documentation/imu-va-nhieu-trang", "file": "imu-and-white-noise.md"},
+        {"title": "GPS và nhiễu", "path": "/documentation/gps-va-nhieu", "file": "gps-and-noise.md"},
+        {"title": "Chỉ dùng IMU", "path": "/documentation/chi-dung-imu", "file": "imu-only.md"},
+        {"title": "Lọc nhiễu bằng bộ lọc số", "path": "/documentation/loc-nhieu", "file": "noise-filtering.md"},
+        {"title": "Gộp số đo IMU", "path": "/documentation/gop-so-do-imu", "file": "imu-preintegration.md"},
+        {"title": "Factor graph", "path": "/documentation/factor-graph", "file": "factor-graph.md"},
+        {"title": "Bộ giải", "path": "/documentation/bo-giai", "file": "solver.md"},
+        {"title": "Chấm điểm", "path": "/documentation/cham-diem", "file": "scoring.md"},
+        {"title": "Dữ liệu và bảng tham số", "path": "/documentation/du-lieu-va-tham-so", "file": "data-and-parameters.md"},
+        {"title": "Khi cảm biến có lỗi", "path": "/documentation/khi-cam-bien-co-loi", "file": "sensor-faults.md"},
+        {"title": "Mở rộng 3D", "path": "/documentation/mo-rong-3d", "file": "3d-extension.md"},
+        {"title": "Hướng dẫn dùng trang Mô phỏng", "path": "/documentation/huong-dan-mo-phong", "file": "simulation-guide.md"}
       ]},
       {"title": "Mô phỏng", "path": "/mo-phong"}
     ]},

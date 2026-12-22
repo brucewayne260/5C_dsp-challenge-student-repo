@@ -62,7 +62,7 @@ Bản cơ bản cũng có một thứ đỡ được phần nào: khi tổng đ�
 ## Thử ngay
 
 ```tuong-tac
-loi-cam-bien
+sensor-faults
 ```
 
 Trên trang Mô phỏng, mỗi đường dẫn dưới đây mở sẵn một tình huống:

@@ -1,9 +1,9 @@
 @echo off
-rem Khoi dong trang web INS/GPS. Cach dung:
-rem   CHAY_WEB.bat                         che do thuong (http://127.0.0.1:8766), co MATLAB neu may co
-rem   CHAY_WEB.bat khong-matlab            chi xem ket qua da luu, khong khoi dong MATLAB
-rem   CHAY_WEB.bat cong-khai               che do cong khai (cong 127.0.0.1:8767, bat buoc mat khau), co MATLAB
-rem   CHAY_WEB.bat cong-khai khong-matlab  che do cong khai, khong MATLAB
+rem Khoi dong trang web INS/GPS. Usage:
+rem   run_web.bat                         che do thuong (http://127.0.0.1:8766), co MATLAB neu may co
+rem   run_web.bat no-matlab            chi xem ket qua da luu, khong khoi dong MATLAB
+rem   run_web.bat public               che do cong khai (cong 127.0.0.1:8767, bat buoc mat khau), co MATLAB
+rem   run_web.bat public no-matlab  che do cong khai, khong MATLAB
 rem Script nay KHONG BAO GIO chay tailscale funnel, serve hay reset, va khong bao gio hien mat khau.
 title INS/GPS - Trang web
 
@@ -12,13 +12,13 @@ set "PUBLIC="
 set "NO_MATLAB="
 :args
 if "%~1"=="" goto args_done
-if /i "%~1"=="khong-matlab" (
+if /i "%~1"=="no-matlab" (
   set "NO_MATLAB=--no-matlab"
-) else if /i "%~1"=="cong-khai" (
+) else if /i "%~1"=="public" (
   set "PUBLIC=1"
 ) else (
-  echo Tham so khong hop le: %~1
-  echo Cach dung: CHAY_WEB.bat [cong-khai] [khong-matlab]
+  echo Invalid argument: %~1
+  echo Usage: run_web.bat [public] [no-matlab]
   pause
   exit /b 1
 )
@@ -48,7 +48,7 @@ if "%PUB_PORT%"=="" set "PUB_PORT=8767"
 
 rem Ten cong khai: INSGPS_PUBLIC_HOST -> %USERPROFILE%\.insgps\ten_cong_khai.txt -> tailscale status --json (Self.DNSName, chi doc)
 set "FOUND_HOST="
-for /f "usebackq delims=" %%H in (`call "%ENVDIR%\python.exe" web\tools\tim_ten_cong_khai.py`) do set "FOUND_HOST=%%H"
+for /f "usebackq delims=" %%H in (`call "%ENVDIR%\python.exe" web\tools\find_public_name.py`) do set "FOUND_HOST=%%H"
 
 if "%FOUND_HOST%"=="" (
   echo Khong tim thay ten mien cong khai.
@@ -79,7 +79,7 @@ if defined INSGPS_PASSWORD_FILE (
 )
 echo --------------------------------------------------------------
 echo Buoc tiep theo ^(mo cua so khac, KHONG chay tu dong o day^):
-echo   1. Kiem tra noi bo : "%ENVDIR%\python.exe" web\tools\kiem_tra_cong_khai.py
+echo   1. Kiem tra noi bo : "%ENVDIR%\python.exe" web\tools\check_public_mode.py
 echo   2. Mo Funnel       : tailscale funnel %PUB_PORT%
 echo De tat trang web     : dong cua so nay hoac bam Ctrl+C.
 echo ==============================================================

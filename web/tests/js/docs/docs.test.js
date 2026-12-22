@@ -298,18 +298,18 @@ test('all 12 figure modules mount and unmount cleanly with zero leaked timers or
   };
 
   const modules = [
-    'so-do-khoi',
-    'quay-truc',
-    'bo-loc',
-    'keo-cham',
-    'gop-imu',
-    'quy-dao',
-    'nhieu-trang',
-    'vong-cep',
-    'troi-imu',
-    'bo-giai',
+    'block-diagram',
+    'rotate-frame',
+    'filter',
+    'drag-nodes',
+    'imu-preintegration',
+    'trajectory',
+    'white-noise',
+    'cep-circle',
+    'imu-drift',
+    'solver',
     'rmse',
-    'loi-cam-bien',
+    'sensor-faults',
   ];
 
   try {
@@ -327,7 +327,7 @@ test('all 12 figure modules mount and unmount cleanly with zero leaked timers or
       // Verify all listeners registered via cleanup.on and all intervals were cleared
       assert.equal(activeIntervals, beforeIntervals, `${name}: leaked interval`);
       // Note: inner ephemeral SVG child listeners in so-do-khoi/keo-cham/rmse are GC'd when SVG is cleared on unmount
-      if (name !== 'so-do-khoi' && name !== 'keo-cham' && name !== 'rmse') {
+      if (name !== 'block-diagram' && name !== 'drag-nodes' && name !== 'rmse') {
         assert.equal(activeListeners, beforeListeners, `${name}: leaked listener`);
       }
     }

@@ -1,4 +1,4 @@
-"""Tạo sim3d_parameters.json (bên cạnh file này). Khoảng giá trị chép từ W2/Phong/ui/static/app.js;
+"""Tạo sim3d_parameters.json (bên cạnh file này). Khoảng giá trị lấy từ giao diện 3D cũ (src/algorithm/advanced/ui);
 riêng tTakeoff và gpsSigmaVel trang cũ không có, nhóm tự chọn."""
 import json
 import os

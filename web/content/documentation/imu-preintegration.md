@@ -61,7 +61,7 @@ Phép đo gộp dùng $P^{-1}$ làm [trọng số](thuat-ngu:trong-so). Mã tín
 ## Thử ngay
 
 ```tuong-tac
-gop-imu
+imu-preintegration
 ```
 
 - Chạy từng bước một đoạn thẳng rồi một đoạn cua, so mũi tên cộng dồn.

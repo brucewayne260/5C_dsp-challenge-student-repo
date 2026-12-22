@@ -1,4 +1,4 @@
-"""Resolve the public DNS name for Stage 4 public mode (plan-public.md section 10.10).
+"""Resolve the public DNS name for Stage 4 public mode.
 
 Order:
 1. INSGPS_PUBLIC_HOST environment variable

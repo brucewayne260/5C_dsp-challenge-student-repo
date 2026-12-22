@@ -24,7 +24,7 @@ $$m = g + n$$
 
 Độ lớn điển hình gọi là [độ lệch chuẩn](thuat-ngu:do-lech-chuan) $\sigma$. Khoảng 68 phần trăm số mẫu lệch không quá $\sigma$.
 
-![Hình minh họa: số đo rung quanh giá trị thật, bên cạnh là biểu đồ hình chuông của độ lệch](/content/img/doc-imu-hinh-chuong.svg)
+![Hình minh họa: số đo rung quanh giá trị thật, bên cạnh là biểu đồ hình chuông của độ lệch](/content/img/doc-imu-bell-curve.svg)
 
 ### Từ tờ thông số ra độ lệch chuẩn
 
@@ -52,7 +52,7 @@ Cộng dồn nhiễu trắng không làm nó biến mất. Sau thời gian $t$, 
 ## Thử ngay
 
 ```tuong-tac
-nhieu-trang
+white-noise
 ```
 
 - Tăng mật độ nhiễu lên gấp đôi: hình chuông rộng gấp đôi.

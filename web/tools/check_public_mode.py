@@ -1,4 +1,4 @@
-"""Passive local self-check for Stage 4 public mode (plan-public.md section 10.11).
+"""Passive local self-check for Stage 4 public mode.
 
 Connects ONLY to 127.0.0.1 on the public port (default 8767).
 Never reads or sends any password, never triggers wrong-login attempts or lockout,
@@ -94,7 +94,7 @@ def run_checks(port: int, public_host: str = "") -> list[tuple[bool, str, str]]:
     try:
         st, hdrs, body = _request(port, "GET", "/dang-nhap", {"Host": local_host, "Accept": "text/html"})
     except OSError as exc:
-        record(False, "Ket noi 127.0.0.1", f"Khong ket noi duoc toi 127.0.0.1:{port} ({exc}). Hay chay CHAY_WEB_CONG_KHAI.bat truoc.")
+        record(False, "Ket noi 127.0.0.1", f"Khong ket noi duoc toi 127.0.0.1:{port} ({exc}). Hay chay run_web.bat public truoc.")
         return results
 
     banner = hdrs.get("server", "")

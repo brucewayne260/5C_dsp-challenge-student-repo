@@ -1,7 +1,7 @@
 function text = web_run_sim(jsonText)
 %WEB_RUN_SIM  Một lần chạy cho trang Mô phỏng: chữ JSON vào, chữ JSON ra.
 %   Dữ liệu nằm trong bộ nhớ, không ghi file. Phần tính toán dùng đúng
-%   make_dataset_2d và run_pipeline_2d của ins_gps_2d.
+%   make_dataset_2d và run_pipeline_2d trong src/data_generator/baseline và src/algorithm/baseline.
 %   Yêu cầu: {"request": n, "params": {đủ mọi khoá của sim_parameters.json}}.
 %   Khoảng giá trị đã được máy chủ kiểm tra.
 %   Yêu cầu có thêm "run_dir" thì ghi thêm các file dữ liệu vào đó để tải về.

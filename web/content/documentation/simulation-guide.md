@@ -8,7 +8,7 @@ Trang **Mô phỏng** cho bạn tự chỉnh cảm biến và xem thuật toán 
 
 Mở trang [Mô phỏng](/mo-phong). Tab đầu tiên là **Mặt phẳng (2D)**.
 
-![Tab Mặt phẳng 2D với chín vùng được đánh số](/content/img/huong-dan/01-tong-quan-2d.webp)
+![Tab Mặt phẳng 2D với chín vùng được đánh số](/content/img/guide/01-overview-2d.webp)
 
 1. **Hàng tab**: ba tab **Mặt phẳng (2D)**, **Không gian (3D)** và **Dữ liệu thật (KITTI)**.
    - Làm: bấm tab muốn xem.
@@ -30,7 +30,7 @@ Mở trang [Mô phỏng](/mo-phong). Tab đầu tiên là **Mặt phẳng (2D)**
 
 ## Bước 2. Chỉnh thông số và phát lại
 
-![Các thanh trượt, thanh phát lại và hàng nút](/content/img/huong-dan/02-dieu-khien-va-phat-lai.webp)
+![Các thanh trượt, thanh phát lại và hàng nút](/content/img/guide/02-controls-and-playback.webp)
 
 1. **Về mặc định**: nút đưa mọi thông số về giá trị ban đầu.
 2. **Thanh trượt và ô số**: mỗi thông số có một thanh trượt và một ô để gõ số.
@@ -54,7 +54,7 @@ Mở trang [Mô phỏng](/mo-phong). Tab đầu tiên là **Mặt phẳng (2D)**
 
 Mở nhóm **Tình huống khó**. Mỗi lỗi một khối, ô chọn cách chữa nằm ngay cạnh.
 
-![Nhóm Tình huống khó, bản đồ và ô kết quả](/content/img/huong-dan/03-loi-va-khac-phuc-2d.webp)
+![Nhóm Tình huống khó, bản đồ và ô kết quả](/content/img/guide/03-faults-and-fixes-2d.webp)
 
 1. **Nhóm Tình huống khó**: ba khối lỗi **IMU bị lệch**, **Mất GPS** và **GPS báo sai**. Dòng dưới tên nhóm cho biết lỗi nào đang bật.
    - Làm: kéo thanh trượt của một khối khỏi 0 để bật lỗi đó. Độ lệch có thể âm.
@@ -72,7 +72,7 @@ Mở nhóm **Tình huống khó**. Mỗi lỗi một khối, ô chọn cách ch�
 
 ## Bước 4. Đọc các biểu đồ
 
-![Sáu biểu đồ của tab 2D](/content/img/huong-dan/04-bieu-do-2d.webp)
+![Sáu biểu đồ của tab 2D](/content/img/guide/04-charts-2d.webp)
 
 1. **1. Gia tốc và tốc độ quay (IMU)**: số đo thô của IMU.
    - Nhìn: nhiễu lớn thì đường rung mạnh.
@@ -88,7 +88,7 @@ Mở nhóm **Tình huống khó**. Mỗi lỗi một khối, ô chọn cách ch�
 
 ## Bước 5. Tính đường sai số theo mức nhiễu
 
-![Điều khiển và kết quả của phép tính đường sai số](/content/img/huong-dan/05-quet-nhieu-2d.webp)
+![Điều khiển và kết quả của phép tính đường sai số](/content/img/guide/05-noise-sweep-2d.webp)
 
 1. **Đổi nhiễu GPS / Đổi nhiễu IMU**: chọn nhiễu muốn tăng dần.
 2. **Số lần chạy mỗi mức**: 10, 20 hoặc 50 lần.
@@ -106,7 +106,7 @@ Mở nhóm **Tình huống khó**. Mỗi lỗi một khối, ô chọn cách ch�
 
 Bấm tab **Không gian (3D)**. Tab này dùng dữ liệu ba chiều của tuần 2, có dốc hoặc bay.
 
-![Tab 3D: bảng điều chỉnh, hình 3D và ô kết quả](/content/img/huong-dan/06-tab-3d-tong-quan.webp)
+![Tab 3D: bảng điều chỉnh, hình 3D và ô kết quả](/content/img/guide/06-tab-3d-overview.webp)
 
 1. **Kịch bản tuần 2**: bốn nút S1 đến S4, mỗi nút đặt sẵn cả bộ thông số.
 2. **Bảng điều chỉnh**: các nhóm **Đường đi**, **IMU**, **GPS**, **Thuật toán**.
@@ -119,7 +119,7 @@ Bấm tab **Không gian (3D)**. Tab này dùng dữ liệu ba chiều của tu�
 
 > **Lưu ý:** tab 3D chỉ tính khi bạn **thả** thanh trượt, không tính lúc đang kéo. Số ở tab này không so được với số ở tab 2D.
 
-![Năm biểu đồ của tab 3D](/content/img/huong-dan/07-tab-3d-bieu-do.webp)
+![Năm biểu đồ của tab 3D](/content/img/guide/07-tab-3d-charts.webp)
 
 1. **1. Sai số ngang theo thời gian**: có nút **Tuyến tính** và **Log**.
    - Nhìn: đoạn mất GPS được đánh dấu.
@@ -132,7 +132,7 @@ Bấm tab **Không gian (3D)**. Tab này dùng dữ liệu ba chiều của tu�
 
 Bấm tab **Dữ liệu thật (KITTI)**. Chuyển động của xe và tín hiệu IMU là thật. Nhiễu GPS do nhóm cộng thêm.
 
-![Tab dữ liệu thật](/content/img/huong-dan/08-tab-du-lieu-that.webp)
+![Tab dữ liệu thật](/content/img/guide/08-tab-real-data.webp)
 
 1. **Hộp nguồn**: nói bộ dữ liệu từ đâu, giấy phép gì, cái gì thật và cái gì của nhóm.
    - Làm: mở phần **Xem nguồn, giấy phép và giới hạn** để đọc đủ.
@@ -152,14 +152,14 @@ Bấm tab **Dữ liệu thật (KITTI)**. Chuyển động của xe và tín hi�
 
 ## Bước 8. Dùng trên điện thoại
 
-![Tab 2D trên điện thoại](/content/img/huong-dan/09-dien-thoai-2d.webp)
+![Tab 2D trên điện thoại](/content/img/guide/09-phone-2d.webp)
 
 1. **Hàng tab**: giống trên máy tính.
 2. **Nhóm điều chỉnh đã gập**: bấm tiêu đề nhóm để mở.
 3. **Bản đồ 2D / Hình 3D**: hai thẻ để chuyển qua lại giữa bản đồ và hình 3D.
 4. **Ô kết quả**: nằm dưới bản đồ.
 
-![Tab 3D trên điện thoại](/content/img/huong-dan/10-dien-thoai-3d.webp)
+![Tab 3D trên điện thoại](/content/img/guide/10-phone-3d.webp)
 
 1. **Kịch bản tuần 2**: bốn nút chọn kịch bản.
 2. **Nhóm điều chỉnh đã gập**: bấm để mở.

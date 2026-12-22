@@ -1,4 +1,4 @@
-# Route inventory of web/server.py (public mode, plan-public.md 10.2)
+# Route inventory of web/server.py (public mode)
 
 Every request in public mode passes one gate before anything else. Without a valid session only the four rows marked **open** answer; every other row, and every path not listed, answers 303 to `/dang-nhap?next=...` when the request accepts `text/html`, otherwise 401 JSON. With a session, methods other than GET and POST answer 405. The test `web/tests/python/test_public.py` reads this file and the dispatch tables (`GET_API`, `POST_API`) and checks that both agree.
 

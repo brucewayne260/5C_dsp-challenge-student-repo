@@ -76,7 +76,7 @@ Vì sao là $n/2$: tổng bình phương của $n$ số ngẫu nhiên độc l�
 ## Thử ngay
 
 ```tuong-tac
-bo-giai
+solver
 ```
 
 - Phần một: đổi điểm bắt đầu, đếm số bước để tới đáy.

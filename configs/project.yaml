@@ -1,23 +1,22 @@
 project:
   name: "DSP Challenge"
-  group_id: "TODO"
-  topic: "TODO"
+  group_id: "5C"
+  topic: "Factor-Graph INS/GPS Fusion"
   interface_version: "0.1.0"
 
 runtime:
-  language: "TODO"
-  entrypoint: "TODO"
-  command: "TODO"
+  language: "MATLAB (2D baseline), Python with GTSAM (3D advanced, web server)"
+  entrypoint: "src/algorithm/baseline/run_baseline_2d.m"
+  command: "run_baseline_2d"        # run in MATLAB inside src/algorithm/baseline
   max_runtime_seconds: null
 
 data:
-  sampling_rate_hz: null
-  units: "TODO"
-  baseline_generator_command: "TODO"
-  advanced_generator_command: "TODO"
+  sampling_rate_hz: 50              # IMU rate of the 2D baseline; GPS is 2 Hz (3D advanced: IMU 100 Hz, GPS 1 Hz)
+  units: "t s; position m; velocity m/s; accel m/s^2; gyro rad/s; angle rad"
+  baseline_generator_command: "write_dataset_2d('data/baseline/baseline_seed42', make_dataset_2d(default_config_2d()))"
+  advanced_generator_command: "generate_scenario_suite   % MATLAB, inside src/data_generator/advanced"
 
 evaluation:
-  command: "TODO"
-  primary_metric: "TODO"
-  higher_is_better: null
-
+  command: "run_pipeline_2d(read_dataset_2d(folder)).metrics   % evaluate_2d inside"
+  primary_metric: "RMSE of the position error in metres (metrics.fused.rmse)"
+  higher_is_better: false

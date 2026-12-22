@@ -1,15 +1,15 @@
-"""Build Markdown documents in tai_lieu/ to LaTeX and PDF offline.
+"""Build Markdown documents in docs/ to LaTeX and PDF offline.
 
 Pipeline:
   Markdown -> pandoc (-f markdown -t latex --shift-heading-level-by=-1 --syntax-highlighting=none)
-           -> wrapped with tai_lieu/latex/mau.tex -> tai_lieu/latex/<stem>.tex
+           -> wrapped with docs/latex/template.tex -> docs/latex/<stem>.tex
            -> tectonic -X compile --only-cached (in a temp folder)
-           -> tai_lieu/<stem>.pdf
+           -> docs/<stem>.pdf
 
 Usage:
-  python tai_lieu/latex/build.py                         # build both default docs
-  python tai_lieu/latex/build.py tai_lieu/bo-sinh-du-lieu.md
-  python tai_lieu/latex/build.py path/to/sample.md --out-dir path/to/out --no-keep-tex
+  python docs/latex/build.py                         # build both default docs
+  python docs/latex/build.py docs/data-generator.md
+  python docs/latex/build.py path/to/sample.md --out-dir path/to/out --no-keep-tex
 """
 
 from __future__ import annotations
@@ -26,12 +26,12 @@ import zlib
 from pathlib import Path
 
 LATEX_DIR = Path(__file__).resolve().parent
-TAI_LIEU_DIR = LATEX_DIR.parent
-REPO_ROOT = TAI_LIEU_DIR.parent
-TEMPLATE_PATH = LATEX_DIR / "mau.tex"
+DOCS_DIR = LATEX_DIR.parent
+REPO_ROOT = DOCS_DIR.parent
+TEMPLATE_PATH = LATEX_DIR / "template.tex"
 DEFAULT_DOCS = [
-    TAI_LIEU_DIR / "bo-sinh-du-lieu.md",
-    TAI_LIEU_DIR / "thuat-toan.md",
+    DOCS_DIR / "data-generator.md",
+    DOCS_DIR / "algorithm.md",
 ]
 
 OVERFULL_LIMIT_PT = 10.0
@@ -242,7 +242,7 @@ def build_one(
         .replace("%%BODY%%", tex_body)
     )
 
-    pdf_dest_dir = out_dir.resolve() if out_dir else TAI_LIEU_DIR
+    pdf_dest_dir = out_dir.resolve() if out_dir else DOCS_DIR
     pdf_dest_dir.mkdir(parents=True, exist_ok=True)
     pdf_dest = pdf_dest_dir / f"{stem}.pdf"
 
@@ -306,8 +306,8 @@ def build_one(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Bien dich tai lieu Markdown -> LaTeX -> PDF (offline).")
     parser.add_argument("files", nargs="*", help="Cac file .md can bien dich (mac dinh: ca 2 tai lieu).")
-    parser.add_argument("--out-dir", type=Path, default=None, help="Thu muc luu PDF (mac dinh: tai_lieu/).")
-    parser.add_argument("--no-keep-tex", action="store_true", help="Khong ghi file .tex vao tai_lieu/latex/ (dung cho mau thu).")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Thu muc luu PDF (mac dinh: docs/).")
+    parser.add_argument("--no-keep-tex", action="store_true", help="Khong ghi file .tex vao docs/latex/ (dung cho mau thu).")
     args = parser.parse_args(argv)
 
     pandoc_exe = find_tool("pandoc", "PANDOC")

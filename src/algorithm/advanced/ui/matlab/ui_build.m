@@ -1,7 +1,7 @@
 function [traj, imu, gps, cfg] = ui_build(p)
 % Sinh dữ liệu theo thông số từ giao diện, dùng đúng các hàm của baseline
 % (default_config, imu_params, traj_generate, imu_generate, gps_generate).
-% Không sửa file nào trong ins_gps_project.
+% Không sửa file nào trong src/data_generator/advanced.
 
 cfg = default_config();
 cfg.name     = 'ui';
