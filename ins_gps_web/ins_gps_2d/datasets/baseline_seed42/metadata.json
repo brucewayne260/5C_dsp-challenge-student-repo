@@ -1,0 +1,36 @@
+{
+  "name": "baseline",
+  "seed": 42,
+  "trajectory": {
+    "type": "figure8",
+    "half_width_m": 50,
+    "lap_time_s": 60,
+    "duration_s": 60
+  },
+  "sampling_rate": {
+    "imu_hz": 50,
+    "gps_hz": 2
+  },
+  "noise": {
+    "type": "white",
+    "accel_sigma": 0.027746870093760128,
+    "gyro_sigma": 0.00061706707474421755,
+    "gps_sigma": 2.1233225751656191,
+    "accel_noise_density": 0.003924,
+    "gyro_noise_density": 8.7266462599716482E-5
+  },
+  "frame": {
+    "accel": "vehicle",
+    "x": "forward",
+    "y": "left",
+    "theta": "counter-clockwise from x axis"
+  },
+  "units": {
+    "t": "s",
+    "position": "m",
+    "velocity": "m/s",
+    "accel": "m/s^2",
+    "gyro": "rad/s",
+    "theta": "rad"
+  }
+}
