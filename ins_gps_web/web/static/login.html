@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Đăng nhập</title>
+<link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<main class="login">
+  <h1>Đăng nhập</h1>
+  <p>Trang này dành cho bạn bè của nhóm. Hãy nhập mật khẩu đã được gửi cho bạn.</p>
+  <form id="form" autocomplete="off">
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" maxlength="256" required autofocus autocomplete="current-password" aria-describedby="message">
+    <button id="submit" type="submit">Đăng nhập</button>
+    <p id="message" class="message" role="alert" hidden></p>
+  </form>
+</main>
+<script type="module" src="/static/login.js"></script>
+</body>
+</html>

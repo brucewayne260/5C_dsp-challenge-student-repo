@@ -1,0 +1,7 @@
+# Secrets and generated files stay out of the repository and the zip
+.insgps/
+mat_khau*.txt
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/

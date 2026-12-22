@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 285" width="720" height="285" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>25 bước IMU gộp thành một</title>
+<desc>Hình minh họa: 25 mũi tên nhỏ nối đuôi nhau, bên dưới là một mũi tên lớn đi từ điểm đầu tới điểm cuối.</desc>
+<rect width="720" height="285" fill="#ffffff"/>
+<path d="M70 200 L85.2 199.9" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M93.2 199.808 L81.4 194.3 L81.5 205.6 Z" fill="#7b4fc9"/>
+<path d="M93.2 199.808 L108.4 199.4" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M116.4 199.232 L104.6 193.9 L104.8 205.2 Z" fill="#7b4fc9"/>
+<path d="M116.4 199.232 L131.6 198.6" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M139.6 198.272 L127.7 193.1 L128.1 204.4 Z" fill="#7b4fc9"/>
+<path d="M139.6 198.272 L154.8 197.4" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M162.8 196.928 L150.8 192.0 L151.4 203.3 Z" fill="#7b4fc9"/>
+<path d="M162.8 196.928 L178.0 195.8" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M186 195.2 L173.9 190.4 L174.7 201.7 Z" fill="#7b4fc9"/>
+<path d="M186 195.2 L201.2 193.8" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M209.2 193.088 L197.0 188.5 L198.1 199.8 Z" fill="#7b4fc9"/>
+<path d="M209.2 193.088 L224.4 191.4" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M232.4 190.59199999999998 L220.2 186.2 L221.4 197.5 Z" fill="#7b4fc9"/>
+<path d="M232.4 190.59199999999998 L247.7 188.7" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M255.6 187.712 L243.3 183.5 L244.7 194.8 Z" fill="#7b4fc9"/>
+<path d="M255.6 187.712 L270.9 185.6" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M278.79999999999995 184.448 L266.4 180.5 L268.0 191.7 Z" fill="#7b4fc9"/>
+<path d="M278.79999999999995 184.448 L294.1 182.0" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M302 180.8 L289.6 177.0 L291.3 188.2 Z" fill="#7b4fc9"/>
+<path d="M302 180.8 L317.3 178.1" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M325.2 176.768 L312.7 173.2 L314.6 184.3 Z" fill="#7b4fc9"/>
+<path d="M325.2 176.768 L340.5 173.8" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M348.4 172.352 L335.8 169.0 L338.0 180.1 Z" fill="#7b4fc9"/>
+<path d="M348.4 172.352 L363.8 169.2" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M371.6 167.552 L359.0 164.4 L361.3 175.5 Z" fill="#7b4fc9"/>
+<path d="M371.6 167.552 L387.0 164.1" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M394.8 162.368 L382.1 159.4 L384.6 170.4 Z" fill="#7b4fc9"/>
+<path d="M394.8 162.368 L410.2 158.7" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M418 156.8 L405.3 154.0 L407.9 165.0 Z" fill="#7b4fc9"/>
+<path d="M418 156.8 L433.5 152.8" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M441.2 150.848 L428.5 148.3 L431.3 159.2 Z" fill="#7b4fc9"/>
+<path d="M441.2 150.848 L456.7 146.6" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M464.40000000000003 144.512 L451.6 142.1 L454.6 153.1 Z" fill="#7b4fc9"/>
+<path d="M464.40000000000003 144.512 L479.9 140.0" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M487.59999999999997 137.792 L474.8 135.6 L477.9 146.5 Z" fill="#7b4fc9"/>
+<path d="M487.59999999999997 137.792 L503.2 133.0" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M510.8 130.688 L498.0 128.7 L501.3 139.5 Z" fill="#7b4fc9"/>
+<path d="M510.8 130.688 L526.4 125.7" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M534 123.19999999999999 L521.1 121.4 L524.6 132.2 Z" fill="#7b4fc9"/>
+<path d="M534 123.19999999999999 L549.6 117.9" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M557.2 115.328 L544.3 113.7 L547.9 124.4 Z" fill="#7b4fc9"/>
+<path d="M557.2 115.328 L572.9 109.8" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M580.4 107.072 L567.5 105.7 L571.3 116.3 Z" fill="#7b4fc9"/>
+<path d="M580.4 107.072 L596.1 101.2" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M603.6 98.43199999999999 L590.7 97.2 L594.6 107.8 Z" fill="#7b4fc9"/>
+<path d="M603.6 98.43199999999999 L619.3 92.3" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M626.8 89.40800000000002 L613.8 88.4 L617.9 98.9 Z" fill="#7b4fc9"/>
+<path d="M626.8 89.40800000000002 L642.6 83.0" fill="none" stroke="#7b4fc9" stroke-width="3" /><path d="M650 80 L637.0 79.2 L641.3 89.6 Z" fill="#7b4fc9"/>
+<circle cx="70.0" cy="200.0" r="4" fill="#7b4fc9" />
+<circle cx="93.2" cy="199.8" r="4" fill="#7b4fc9" />
+<circle cx="116.4" cy="199.2" r="4" fill="#7b4fc9" />
+<circle cx="139.6" cy="198.3" r="4" fill="#7b4fc9" />
+<circle cx="162.8" cy="196.9" r="4" fill="#7b4fc9" />
+<circle cx="186.0" cy="195.2" r="4" fill="#7b4fc9" />
+<circle cx="209.2" cy="193.1" r="4" fill="#7b4fc9" />
+<circle cx="232.4" cy="190.6" r="4" fill="#7b4fc9" />
+<circle cx="255.6" cy="187.7" r="4" fill="#7b4fc9" />
+<circle cx="278.8" cy="184.4" r="4" fill="#7b4fc9" />
+<circle cx="302.0" cy="180.8" r="4" fill="#7b4fc9" />
+<circle cx="325.2" cy="176.8" r="4" fill="#7b4fc9" />
+<circle cx="348.4" cy="172.4" r="4" fill="#7b4fc9" />
+<circle cx="371.6" cy="167.6" r="4" fill="#7b4fc9" />
+<circle cx="394.8" cy="162.4" r="4" fill="#7b4fc9" />
+<circle cx="418.0" cy="156.8" r="4" fill="#7b4fc9" />
+<circle cx="441.2" cy="150.8" r="4" fill="#7b4fc9" />
+<circle cx="464.4" cy="144.5" r="4" fill="#7b4fc9" />
+<circle cx="487.6" cy="137.8" r="4" fill="#7b4fc9" />
+<circle cx="510.8" cy="130.7" r="4" fill="#7b4fc9" />
+<circle cx="534.0" cy="123.2" r="4" fill="#7b4fc9" />
+<circle cx="557.2" cy="115.3" r="4" fill="#7b4fc9" />
+<circle cx="580.4" cy="107.1" r="4" fill="#7b4fc9" />
+<circle cx="603.6" cy="98.4" r="4" fill="#7b4fc9" />
+<circle cx="626.8" cy="89.4" r="4" fill="#7b4fc9" />
+<circle cx="650.0" cy="80.0" r="4" fill="#7b4fc9" />
+<text x="330" y="65" font-size="23" fill="#7b4fc9" text-anchor="middle">25 bước nhỏ, mỗi bước 0.02 giây</text>
+<path d="M70 250 L642.2 131.6" fill="none" stroke="#d9660a" stroke-width="8" /><path d="M650 130 L637.4 126.8 L639.7 137.9 Z" fill="#d9660a"/>
+<circle cx="70.0" cy="250.0" r="10" fill="#d9660a" />
+<text x="420" y="260" font-size="23" fill="#d9660a" text-anchor="middle" font-weight="600">gộp thành 1 mũi tên cho 0.5 giây</text>
+</svg>

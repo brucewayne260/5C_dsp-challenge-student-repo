@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>Ba chặng của hệ thống</title>
+<desc>Nguồn tín hiệu, xử lý tín hiệu rồi chấm điểm; đường thật đi vòng thẳng tới chấm điểm.</desc>
+<rect width="720" height="270" fill="#ffffff"/>
+<rect x="10" y="20" width="210" height="150" rx="10" fill="#f6f7fa" stroke="#2f3b4c" stroke-width="2"/>
+<text x="115" y="58" font-size="23" fill="#2f3b4c" text-anchor="middle">Nguồn tín hiệu</text>
+<text x="115" y="106" font-size="23" fill="#1d2433" text-anchor="middle">đường thật</text>
+<text x="115" y="140" font-size="23" fill="#1d2433" text-anchor="middle">IMU, GPS</text>
+<rect x="255" y="20" width="210" height="150" rx="10" fill="#f6f7fa" stroke="#0b6e6e" stroke-width="2"/>
+<text x="360" y="58" font-size="23" fill="#0b6e6e" text-anchor="middle">Xử lý tín hiệu</text>
+<text x="360" y="106" font-size="23" fill="#1d2433" text-anchor="middle">lọc, gộp,</text>
+<text x="360" y="140" font-size="23" fill="#1d2433" text-anchor="middle">factor graph</text>
+<path d="M222 95 L244 95" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M252 95 L240.3 89.3 L240.3 100.7 Z" fill="#5b6577"/>
+<rect x="500" y="20" width="210" height="150" rx="10" fill="#f6f7fa" stroke="#d9660a" stroke-width="2"/>
+<text x="605" y="58" font-size="23" fill="#d9660a" text-anchor="middle">Chấm điểm</text>
+<text x="605" y="106" font-size="23" fill="#1d2433" text-anchor="middle">so với</text>
+<text x="605" y="140" font-size="23" fill="#1d2433" text-anchor="middle">đường thật</text>
+<path d="M467 95 L489 95" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M497 95 L485.3 89.3 L485.3 100.7 Z" fill="#5b6577"/>
+<path d="M115 172 L115 215 L605 215" fill="none" stroke="#2f3b4c" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M605 215 L605 181" fill="none" stroke="#2f3b4c" stroke-width="2" /><path d="M605 173 L599.3 184.7 L610.7 184.7 Z" fill="#2f3b4c"/>
+<text x="360" y="250" font-size="23" fill="#5b6577" text-anchor="middle">đáp án chỉ đi tới phần chấm điểm</text>
+</svg>

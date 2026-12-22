@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>Đường số 8 với vận tốc và gia tốc</title>
+<desc>Tại bốn điểm, mũi tên vận tốc đi dọc theo đường, mũi tên gia tốc chỉ vào phía trong cua.</desc>
+<rect width="720" height="410" fill="#ffffff"/>
+<path d="M360 190 L374.1 175.9 L388.2 161.9 L402.2 148.3 L416.1 135.1 L429.9 122.5 L443.4 110.6 L456.8 99.7 L469.8 89.7 L482.6 80.8 L495 73.1 L507.1 66.7 L518.7 61.6 L529.9 58 L540.7 55.7 L550.9 55 L560.6 55.7 L569.8 58 L578.4 61.6 L586.4 66.7 L593.8 73.1 L600.6 80.8 L606.7 89.7 L612.1 99.7 L616.8 110.6 L620.8 122.5 L624.1 135.1 L626.7 148.3 L628.5 161.9 L629.6 175.9 L630 190 L629.6 204.1 L628.5 218.1 L626.7 231.7 L624.1 244.9 L620.8 257.5 L616.8 269.4 L612.1 280.3 L606.7 290.3 L600.6 299.2 L593.8 306.9 L586.4 313.3 L578.4 318.4 L569.8 322 L560.6 324.3 L550.9 325 L540.7 324.3 L529.9 322 L518.7 318.4 L507.1 313.3 L495 306.9 L482.6 299.2 L469.8 290.3 L456.8 280.3 L443.4 269.4 L429.9 257.5 L416.1 244.9 L402.2 231.7 L388.2 218.1 L374.1 204.1 L360 190 L345.9 175.9 L331.8 161.9 L317.8 148.3 L303.9 135.1 L290.1 122.5 L276.6 110.6 L263.2 99.7 L250.2 89.7 L237.4 80.8 L225 73.1 L212.9 66.7 L201.3 61.6 L190.1 58 L179.3 55.7 L169.1 55 L159.4 55.7 L150.2 58 L141.6 61.6 L133.6 66.7 L126.2 73.1 L119.4 80.8 L113.3 89.7 L107.9 99.7 L103.2 110.6 L99.2 122.5 L95.9 135.1 L93.3 148.3 L91.5 161.9 L90.4 175.9 L90 190 L90.4 204.1 L91.5 218.1 L93.3 231.7 L95.9 244.9 L99.2 257.5 L103.2 269.4 L107.9 280.3 L113.3 290.3 L119.4 299.2 L126.2 306.9 L133.6 313.3 L141.6 318.4 L150.2 322 L159.4 324.3 L169.1 325 L179.3 324.3 L190.1 322 L201.3 318.4 L212.9 313.3 L225 306.9 L237.4 299.2 L250.2 290.3 L263.2 280.3 L276.6 269.4 L290.1 257.5 L303.9 244.9 L317.8 231.7 L331.8 218.1 L345.9 204.1 L360 190" fill="none" stroke="#2f3b4c" stroke-width="4" />
+<path d="M477.4 84.3 L532.1 46.5" fill="none" stroke="#0b6e6e" stroke-width="4" /><path d="M538.7 41.9 L525.9 43.9 L532.3 53.2 Z" fill="#0b6e6e"/>
+<path d="M477.4 84.3 L453.3 171" fill="none" stroke="#d9660a" stroke-width="4" /><path d="M451.2 178.7 L459.8 169 L448.9 166 Z" fill="#d9660a"/>
+<circle cx="477.4" cy="84.3" r="7" fill="#2f3b4c" />
+<path d="M578.3 318.5 L545.3 335.7" fill="none" stroke="#0b6e6e" stroke-width="4" /><path d="M538.2 339.4 L551.2 339 L546 329 Z" fill="#0b6e6e"/>
+<path d="M578.3 318.5 L532.7 211" fill="none" stroke="#d9660a" stroke-width="4" /><path d="M529.5 203.7 L528.9 216.7 L539.3 212.2 Z" fill="#d9660a"/>
+<circle cx="578.3" cy="318.5" r="7" fill="#2f3b4c" />
+<path d="M174.3 55.2 L132.9 52.1" fill="none" stroke="#0b6e6e" stroke-width="4" /><path d="M124.9 51.5 L136.1 58 L137 46.8 Z" fill="#0b6e6e"/>
+<path d="M174.3 55.2 L213.2 168.1" fill="none" stroke="#d9660a" stroke-width="4" /><path d="M215.8 175.6 L217.3 162.7 L206.6 166.4 Z" fill="#d9660a"/>
+<circle cx="174.3" cy="55.2" r="7" fill="#2f3b4c" />
+<path d="M169.5 325 L209.7 324.7" fill="none" stroke="#0b6e6e" stroke-width="4" /><path d="M217.7 324.7 L206 319.1 L206.1 330.4 Z" fill="#0b6e6e"/>
+<path d="M169.5 325 L209.4 211.9" fill="none" stroke="#d9660a" stroke-width="4" /><path d="M212.1 204.4 L202.8 213.5 L213.5 217.3 Z" fill="#d9660a"/>
+<circle cx="169.5" cy="325" r="7" fill="#2f3b4c" />
+<path d="M150 385 L200 385" fill="none" stroke="#0b6e6e" stroke-width="5" />
+<text x="210" y="393" font-size="23" fill="#1d2433" text-anchor="start">vận tốc</text>
+<path d="M400 385 L450 385" fill="none" stroke="#d9660a" stroke-width="5" />
+<text x="460" y="393" font-size="23" fill="#1d2433" text-anchor="start">gia tốc</text>
+</svg>

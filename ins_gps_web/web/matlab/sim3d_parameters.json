@@ -1,0 +1,848 @@
+{
+ "parameters": [
+  {
+   "key": "scenario",
+   "group": "path",
+   "name": "Dạng đường đi",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "figure8",
+     "label": "Hình số 8 (xe)"
+    },
+    {
+     "value": "circle",
+     "label": "Vòng tròn (xe)"
+    },
+    {
+     "value": "drone",
+     "label": "Số 8 trên không (drone)"
+    }
+   ],
+   "default": "drone",
+   "only_when": null,
+   "help": "Hình dạng đường đi.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "size",
+   "group": "path",
+   "name": "Kích thước",
+   "unit": "m",
+   "type": "number",
+   "min": 20,
+   "max": 300,
+   "step": 10,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 100,
+   "only_when": null,
+   "help": "Biên độ A: đường số 8 rộng 2A.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "lapTime",
+   "group": "path",
+   "name": "Thời gian một vòng",
+   "unit": "s",
+   "type": "number",
+   "min": 20,
+   "max": 180,
+   "step": 5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 60,
+   "only_when": null,
+   "help": "Số nhỏ thì chạy nhanh, cua gắt.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "duration",
+   "group": "path",
+   "name": "Tổng thời gian",
+   "unit": "s",
+   "type": "number",
+   "min": 30,
+   "max": 300,
+   "step": 10,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 120,
+   "only_when": null,
+   "help": "Chạy trong bao lâu.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "tStill",
+   "group": "path",
+   "name": "Đứng yên đầu và cuối",
+   "unit": "s",
+   "type": "number",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 5,
+   "only_when": null,
+   "help": "Cần ít nhất 1 s để tự khởi tạo.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "rampTime",
+   "group": "path",
+   "name": "Thời gian tăng và giảm tốc",
+   "unit": "s",
+   "type": "number",
+   "min": 1,
+   "max": 20,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 5,
+   "only_when": null,
+   "help": "Đổi tốc độ nhanh hay chậm.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "hillHeight",
+   "group": "path",
+   "name": "Độ cao dốc",
+   "unit": "m",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": {
+    "key": "scenario",
+    "values": [
+     "figure8",
+     "circle"
+    ]
+   },
+   "help": "0 là đường phẳng.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "carLean",
+   "group": "path",
+   "name": "Độ nghiêng thân xe",
+   "unit": "°/(m/s²)",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": {
+    "key": "scenario",
+    "values": [
+     "figure8",
+     "circle"
+    ]
+   },
+   "help": "Xe nghiêng bao nhiêu khi vào cua.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "altitude",
+   "group": "path",
+   "name": "Độ cao bay",
+   "unit": "m",
+   "type": "number",
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 30,
+   "only_when": {
+    "key": "scenario",
+    "values": [
+     "drone"
+    ]
+   },
+   "help": "Độ cao của drone.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "tTakeoff",
+   "group": "path",
+   "name": "Thời gian cất và hạ cánh",
+   "unit": "s",
+   "type": "number",
+   "min": 2,
+   "max": 30,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 8,
+   "only_when": {
+    "key": "scenario",
+    "values": [
+     "drone"
+    ]
+   },
+   "help": "Drone lên và xuống trong bao lâu.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "seed",
+   "group": "path",
+   "name": "Hạt giống ngẫu nhiên (seed)",
+   "unit": "",
+   "type": "integer",
+   "min": 1,
+   "max": 200,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 42,
+   "only_when": null,
+   "help": "Cùng seed thì cùng nhiễu.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "imuGrade",
+   "group": "imu",
+   "name": "Cấp IMU",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "ideal",
+     "label": "Lý tưởng"
+    },
+    {
+     "value": "consumer",
+     "label": "Loại rẻ"
+    },
+    {
+     "value": "tactical",
+     "label": "Công nghiệp"
+    }
+   ],
+   "default": "consumer",
+   "only_when": null,
+   "help": "Bộ sai số của baseline; các thanh dưới nhân thêm vào.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "biasScale",
+   "group": "imu",
+   "name": "Độ lệch cố định",
+   "unit": "lần",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "0 là không lệch.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "noiseScale",
+   "group": "imu",
+   "name": "Nhiễu trắng",
+   "unit": "lần",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "Nhân mức nhiễu trắng.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "driftScale",
+   "group": "imu",
+   "name": "Độ lệch trôi chậm",
+   "unit": "lần",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "Độ lệch đổi dần theo thời gian.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "sfScale",
+   "group": "imu",
+   "name": "Sai tỉ lệ và lệch trục",
+   "unit": "lần",
+   "type": "number",
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "Sai hệ số và trục đặt lệch.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "gpsSigmaH",
+   "group": "gps",
+   "name": "Nhiễu trắng theo phương ngang",
+   "unit": "m",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1.5,
+   "only_when": null,
+   "help": "Mỗi trục Đông, Bắc.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "gpsSigmaV",
+   "group": "gps",
+   "name": "Nhiễu trắng theo chiều cao",
+   "unit": "m",
+   "type": "number",
+   "min": 0,
+   "max": 15,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 3,
+   "only_when": null,
+   "help": "Trục lên.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "gpsCorrH",
+   "group": "gps",
+   "name": "Nhiễu trôi chậm theo phương ngang",
+   "unit": "m",
+   "type": "number",
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "Lấy trung bình không hết.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "gpsCorrV",
+   "group": "gps",
+   "name": "Nhiễu trôi chậm theo chiều cao",
+   "unit": "m",
+   "type": "number",
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 2,
+   "only_when": null,
+   "help": "Lấy trung bình không hết.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "gpsTau",
+   "group": "gps",
+   "name": "Thời gian trôi chậm",
+   "unit": "s",
+   "type": "number",
+   "min": 1,
+   "max": 120,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 30,
+   "only_when": null,
+   "help": "Số lớn thì trôi càng chậm.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "gpsSigmaVel",
+   "group": "gps",
+   "name": "Nhiễu vận tốc GPS",
+   "unit": "m/s",
+   "type": "number",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0.1,
+   "only_when": null,
+   "help": "Chỉ dùng để đoán hướng lúc đầu.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "outlierProb",
+   "group": "gps",
+   "name": "Tỉ lệ GPS báo sai (0.1 là 10 %)",
+   "unit": "",
+   "type": "number",
+   "min": 0,
+   "max": 0.3,
+   "step": 0.01,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0.03,
+   "only_when": null,
+   "help": "Xác suất mỗi lần đo bị lệch hẳn.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "outlierMin",
+   "group": "gps",
+   "name": "Lệch ít nhất khi báo sai",
+   "unit": "m",
+   "type": "number",
+   "min": 5,
+   "max": 60,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 15,
+   "only_when": null,
+   "help": "Quãng lệch nhỏ nhất.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "outlierMax",
+   "group": "gps",
+   "name": "Lệch nhiều nhất khi báo sai",
+   "unit": "m",
+   "type": "number",
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 40,
+   "only_when": null,
+   "help": "Quãng lệch lớn nhất.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "outageStart",
+   "group": "gps",
+   "name": "Mất GPS từ giây",
+   "unit": "s",
+   "type": "number",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 40,
+   "only_when": null,
+   "help": "Bắt đầu mất tín hiệu.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "outageEnd",
+   "group": "gps",
+   "name": "Mất GPS đến giây",
+   "unit": "s",
+   "type": "number",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 55,
+   "only_when": null,
+   "help": "Bằng hoặc nhỏ hơn giây bắt đầu là không mất.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "leverX",
+   "group": "gps",
+   "name": "Ăng-ten lệch về trước",
+   "unit": "m",
+   "type": "number",
+   "min": -1,
+   "max": 1,
+   "step": 0.05,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0.3,
+   "only_when": null,
+   "help": "So với IMU.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "leverY",
+   "group": "gps",
+   "name": "Ăng-ten lệch sang trái",
+   "unit": "m",
+   "type": "number",
+   "min": -1,
+   "max": 1,
+   "step": 0.05,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "So với IMU.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "leverZ",
+   "group": "gps",
+   "name": "Ăng-ten lệch lên trên",
+   "unit": "m",
+   "type": "number",
+   "min": -1,
+   "max": 1,
+   "step": 0.05,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0.5,
+   "only_when": null,
+   "help": "So với IMU.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  }
+ ],
+ "options": [
+  {
+   "key": "bias",
+   "group": "solver",
+   "name": "Ước lượng độ lệch IMU",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "off",
+     "label": "Tắt"
+    },
+    {
+     "value": "on",
+     "label": "Bật"
+    }
+   ],
+   "default": "on",
+   "only_when": null,
+   "help": "Tìm độ lệch cùng với đường đi.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "lever",
+   "group": "solver",
+   "name": "Bù vị trí ăng-ten",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "off",
+     "label": "Tắt"
+    },
+    {
+     "value": "on",
+     "label": "Bật"
+    }
+   ],
+   "default": "on",
+   "only_when": null,
+   "help": "Tính cả khoảng lệch ăng-ten.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "robust",
+   "group": "solver",
+   "name": "Chống GPS báo sai",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "none",
+     "label": "Không"
+    },
+    {
+     "value": "huber",
+     "label": "Huber"
+    },
+    {
+     "value": "cauchy",
+     "label": "Cauchy"
+    }
+   ],
+   "default": "huber",
+   "only_when": null,
+   "help": "Giảm sức kéo của số đọc ở quá xa.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "robust_k",
+   "group": "solver",
+   "name": "Ngưỡng",
+   "unit": "sigma",
+   "type": "number",
+   "min": 0.5,
+   "max": 5,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 2.5,
+   "only_when": {
+    "key": "robust",
+    "values": [
+     "huber",
+     "cauchy"
+    ]
+   },
+   "help": "Xa hơn mức này thì bị giảm.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "init",
+   "group": "solver",
+   "name": "Trạng thái ban đầu",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "self",
+     "label": "Tự khởi tạo"
+    },
+    {
+     "value": "truth",
+     "label": "Lấy từ đáp án (chỉ để so)"
+    }
+   ],
+   "default": "self",
+   "only_when": null,
+   "help": "Tự khởi tạo không nhìn đáp án.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "solver",
+   "group": "solver",
+   "name": "Cách giải",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "batch",
+     "label": "Cả quãng đường"
+    },
+    {
+     "value": "fixedlag",
+     "label": "Cửa sổ trượt"
+    }
+   ],
+   "default": "batch",
+   "only_when": null,
+   "help": "Cửa sổ trượt chỉ dùng số đo đã tới.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  },
+  {
+   "key": "lag",
+   "group": "solver",
+   "name": "Độ dài cửa sổ",
+   "unit": "s",
+   "type": "number",
+   "min": 2,
+   "max": 30,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 10,
+   "only_when": {
+    "key": "solver",
+    "values": [
+     "fixedlag"
+    ]
+   },
+   "help": "Số giây được giải lại.",
+   "doc": "/documentation/mo-rong-3d",
+   "source": null
+  }
+ ],
+ "groups": [
+  {
+   "key": "path",
+   "title": "Đường đi"
+  },
+  {
+   "key": "imu",
+   "title": "IMU"
+  },
+  {
+   "key": "gps",
+   "title": "GPS"
+  },
+  {
+   "key": "solver",
+   "title": "Thuật toán"
+  }
+ ],
+ "sets": [
+  {
+   "key": "S1",
+   "title": "S1: IMU lý tưởng",
+   "values": {
+    "scenario": "figure8",
+    "imuGrade": "ideal",
+    "outlierProb": 0,
+    "outageStart": 0,
+    "outageEnd": 0
+   },
+   "source": null
+  },
+  {
+   "key": "S2",
+   "title": "S2: IMU rẻ",
+   "values": {
+    "scenario": "figure8",
+    "imuGrade": "consumer",
+    "outlierProb": 0.03,
+    "outageStart": 40,
+    "outageEnd": 55
+   },
+   "source": null
+  },
+  {
+   "key": "S3",
+   "title": "S3: đường hầm 30 giây",
+   "values": {
+    "scenario": "figure8",
+    "imuGrade": "consumer",
+    "outlierProb": 0.03,
+    "outageStart": 40,
+    "outageEnd": 70
+   },
+   "source": null
+  },
+  {
+   "key": "S4",
+   "title": "S4: GPS hay báo sai",
+   "values": {
+    "scenario": "figure8",
+    "imuGrade": "consumer",
+    "outlierProb": 0.1,
+    "outageStart": 0,
+    "outageEnd": 0
+   },
+   "source": null
+  }
+ ]
+}

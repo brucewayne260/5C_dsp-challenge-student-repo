@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>Bộ giải kéo các chấm</title>
+<desc>Hình minh họa: các chấm ban đầu nằm lệch được kéo theo mũi tên về một đường trơn.</desc>
+<rect width="720" height="320" fill="#ffffff"/>
+<path d="M60.0 220.0 L160.0 84.8 L260.0 155.5 L360.0 50.0 L460.0 149.2 L560.0 78.9 L660.0 209.3" fill="none" stroke="#aab3c2" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M60.0 170.0 L160.0 129.8 L260.0 100.5 L360.0 90.0 L460.0 101.2 L560.0 130.9 L660.0 171.3" fill="none" stroke="#d9660a" stroke-width="5" />
+<path d="M60 220 L60.0 187.0" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M60 179 L54.3 190.7 L65.7 190.7 Z" fill="#0b6e6e"/>
+<circle cx="60.0" cy="220.0" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="60.0" cy="170.0" r="9" fill="#d9660a" />
+<path d="M160 84.8 L160.0 112.8" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M160 120.8 L165.7 109.1 L154.3 109.1 Z" fill="#0b6e6e"/>
+<circle cx="160.0" cy="84.8" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="160.0" cy="129.8" r="9" fill="#d9660a" />
+<path d="M260 155.5 L260.0 117.5" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M260 109.5 L254.3 121.2 L265.7 121.2 Z" fill="#0b6e6e"/>
+<circle cx="260.0" cy="155.5" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="260.0" cy="100.5" r="9" fill="#d9660a" />
+<path d="M360 50 L360.0 73.0" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M360 81 L365.7 69.3 L354.3 69.3 Z" fill="#0b6e6e"/>
+<circle cx="360.0" cy="50.0" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="360.0" cy="90.0" r="9" fill="#d9660a" />
+<path d="M460 149.2 L460.0 118.2" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M460 110.2 L454.3 121.9 L465.7 121.9 Z" fill="#0b6e6e"/>
+<circle cx="460.0" cy="149.2" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="460.0" cy="101.2" r="9" fill="#d9660a" />
+<path d="M560 78.9 L560.0 113.9" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M560 121.9 L565.7 110.2 L554.3 110.2 Z" fill="#0b6e6e"/>
+<circle cx="560.0" cy="78.9" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="560.0" cy="130.9" r="9" fill="#d9660a" />
+<path d="M660 209.3 L660.0 188.3" fill="none" stroke="#0b6e6e" stroke-width="3" /><path d="M660 180.3 L654.3 192.0 L665.7 192.0 Z" fill="#0b6e6e"/>
+<circle cx="660.0" cy="209.3" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<circle cx="660.0" cy="171.3" r="9" fill="#d9660a" />
+<circle cx="50.0" cy="292.0" r="9" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+<text x="68" y="300" font-size="23" fill="#1d2433" text-anchor="start">chấm lúc đầu</text>
+<circle cx="300.0" cy="292.0" r="9" fill="#d9660a" />
+<text x="318" y="300" font-size="23" fill="#1d2433" text-anchor="start">chấm sau khi giải</text>
+</svg>

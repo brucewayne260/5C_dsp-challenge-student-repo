@@ -1,0 +1,275 @@
+{
+ "parameters": [
+  {
+   "key": "start_s",
+   "group": "window",
+   "name": "Bắt đầu đoạn 60 giây",
+   "unit": "giây",
+   "type": "integer",
+   "min": 0,
+   "max": 400,
+   "step": 20,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "Đoạn 60 giây lấy từ bản ghi, tính từ giây đầu tiên có số đo IMU liên tục.",
+   "doc": null,
+   "source": null
+  },
+  {
+   "key": "seed",
+   "group": "window",
+   "name": "Hạt giống ngẫu nhiên (seed)",
+   "unit": "",
+   "type": "integer",
+   "min": 0,
+   "max": 4294967294,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "Cùng seed thì nhiễu GPS giống hệt; đổi seed là một lần thử khác.",
+   "doc": "/documentation/du-lieu-va-tham-so",
+   "source": null
+  },
+  {
+   "key": "gps_sigma",
+   "group": "gps",
+   "name": "Nhiễu GPS do ta cộng thêm (sigma, mỗi trục)",
+   "unit": "m",
+   "type": "number",
+   "min": 0.5,
+   "max": 10,
+   "step": 0.05,
+   "scale": "log",
+   "log_min": null,
+   "choices": null,
+   "default": 2.12,
+   "only_when": null,
+   "help": "Số đọc GPS của thuật toán là đường tham chiếu cộng nhiễu Gauss do ta thêm vào; thuật toán tin đúng mức nhiễu này.",
+   "doc": null,
+   "source": null
+  },
+  {
+   "key": "filter_type",
+   "group": "filter",
+   "name": "Loại bộ lọc",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "none",
+     "label": "Không lọc"
+    },
+    {
+     "value": "moving_average",
+     "label": "Trung bình trượt"
+    },
+    {
+     "value": "fir",
+     "label": "FIR"
+    },
+    {
+     "value": "butterworth",
+     "label": "Butterworth"
+    }
+   ],
+   "default": "butterworth",
+   "only_when": null,
+   "help": "Cách làm mượt số đo IMU trước khi dùng.",
+   "doc": "/documentation/loc-nhieu",
+   "source": null
+  },
+  {
+   "key": "filter_cutoff_hz",
+   "group": "filter",
+   "name": "Tần số cắt",
+   "unit": "Hz",
+   "type": "number",
+   "min": 0.5,
+   "max": 20,
+   "step": 0.5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 5,
+   "only_when": {
+    "key": "filter_type",
+    "values": [
+     "fir",
+     "butterworth"
+    ]
+   },
+   "help": "Bỏ bớt dao động nhanh hơn mức này (dùng cho FIR và Butterworth).",
+   "doc": "/documentation/loc-nhieu",
+   "source": null
+  },
+  {
+   "key": "filter_window",
+   "group": "filter",
+   "name": "Cửa sổ trung bình trượt",
+   "unit": "mẫu",
+   "type": "integer",
+   "min": 1,
+   "max": 51,
+   "step": 2,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 5,
+   "only_when": {
+    "key": "filter_type",
+    "values": [
+     "moving_average"
+    ]
+   },
+   "help": "Số mẫu lấy trung bình, là số lẻ (chỉ dùng cho trung bình trượt).",
+   "doc": "/documentation/loc-nhieu",
+   "source": null
+  },
+  {
+   "key": "max_iterations",
+   "group": "solver",
+   "name": "Số vòng lặp tối đa",
+   "unit": "vòng",
+   "type": "integer",
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 30,
+   "only_when": null,
+   "help": "Bộ giải được sửa nhiều nhất bấy nhiêu lần.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "imu_noise_scale",
+   "group": "solver",
+   "name": "Hệ số k cho nhiễu IMU mà thuật toán tin",
+   "unit": "lần",
+   "type": "number",
+   "min": 1,
+   "max": 50,
+   "step": 0.5,
+   "scale": "log",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "1 là các giá trị nhiễu trong file metadata của GTSAM (giả định, chưa kiểm cho cảm biến này); lớn hơn là thuật toán tin IMU ít đi.",
+   "doc": null,
+   "source": null
+  },
+  {
+   "key": "estimate_offset",
+   "group": "hard",
+   "name": "Chữa: ước lượng độ lệch IMU",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "off",
+     "label": "Tắt"
+    },
+    {
+     "value": "on",
+     "label": "Bật"
+    }
+   ],
+   "default": "off",
+   "only_when": null,
+   "help": "Thuật toán tìm luôn ba độ lệch cùng với đường đi.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "huber",
+   "group": "hard",
+   "name": "Chữa: Huber",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "off",
+     "label": "Tắt"
+    },
+    {
+     "value": "on",
+     "label": "Bật"
+    }
+   ],
+   "default": "off",
+   "only_when": null,
+   "help": "Số đọc GPS ở quá xa chỉ kéo đường đi với một lực không đổi.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "huber_limit",
+   "group": "hard",
+   "name": "Ngưỡng Huber",
+   "unit": "sigma",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 2.5,
+   "only_when": {
+    "key": "huber",
+    "values": [
+     "on"
+    ]
+   },
+   "help": "Xa hơn bấy nhiêu lần nhiễu GPS thì bị coi là đáng ngờ.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  }
+ ],
+ "groups": [
+  {
+   "key": "window",
+   "title": "Đoạn dữ liệu"
+  },
+  {
+   "key": "gps",
+   "title": "GPS"
+  },
+  {
+   "key": "filter",
+   "title": "Bộ lọc"
+  },
+  {
+   "key": "solver",
+   "title": "Bộ giải"
+  },
+  {
+   "key": "hard",
+   "title": "Chữa"
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+{
+ "lines": [
+  {
+   "id": null,
+   "indent": 0,
+   "kind": "code",
+   "text": "Function FuseImuGps(imuFile, gpsFile)"
+  },
+  {
+   "id": "doc-du-lieu",
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Đọc số đo: IMU 50 lần/giây, GPS 2 lần/giây"
+  },
+  {
+   "id": "doc-du-lieu",
+   "indent": 1,
+   "kind": "code",
+   "text": "Read t, ax, ay, gyro From imuFile"
+  },
+  {
+   "id": "doc-du-lieu",
+   "indent": 1,
+   "kind": "code",
+   "text": "Read tGps, xGps, yGps From gpsFile"
+  },
+  {
+   "id": "loc-nhieu",
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Bớt rung nhanh, giữ lại chuyển động của xe"
+  },
+  {
+   "id": "loc-nhieu",
+   "indent": 1,
+   "kind": "code",
+   "text": "For Each signal In (ax, ay, gyro)"
+  },
+  {
+   "id": "loc-nhieu",
+   "indent": 2,
+   "kind": "code",
+   "text": "signal = LowPassFilter(signal, cutoffHz)"
+  },
+  {
+   "id": "loc-nhieu",
+   "indent": 1,
+   "kind": "code",
+   "text": "End For"
+  },
+  {
+   "id": "khoi-tao",
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Đoán lúc xuất phát từ 9 điểm GPS đầu, không xem đáp án"
+  },
+  {
+   "id": "khoi-tao",
+   "indent": 1,
+   "kind": "code",
+   "text": "curve = FitParabola(tGps[1..9], xGps[1..9], yGps[1..9])"
+  },
+  {
+   "id": "khoi-tao",
+   "indent": 1,
+   "kind": "code",
+   "text": "velocity0 = SlopeAtStart(curve)"
+  },
+  {
+   "id": "khoi-tao",
+   "indent": 1,
+   "kind": "code",
+   "text": "heading0 = Atan2(velocity0.y, velocity0.x)"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Với mỗi cặp điểm GPS liền nhau",
+   "loopSteps": [
+    "gop-imu"
+   ]
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "For k = 1 To K - 1",
+   "loopSteps": [
+    "gop-imu"
+   ]
+  },
+  {
+   "id": "gop-imu",
+   "indent": 2,
+   "kind": "comment",
+   "text": "// Cộng dồn 25 bước IMU: quay, đổi vận tốc, lệch vị trí"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 2,
+   "kind": "code",
+   "text": "turn = 0,  dv = 0,  dp = 0"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 2,
+   "kind": "code",
+   "text": "For Each imuStep Between tGps[k] And tGps[k+1]"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 3,
+   "kind": "code",
+   "text": "a = Rotate(acceleration, turn)"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 3,
+   "kind": "code",
+   "text": "dp = dp + dv * dt + 0.5 * a * dt^2"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 3,
+   "kind": "code",
+   "text": "dv = dv + a * dt"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 3,
+   "kind": "code",
+   "text": "turn = turn + gyro * dt"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 2,
+   "kind": "code",
+   "text": "End For"
+  },
+  {
+   "id": "gop-imu",
+   "indent": 2,
+   "kind": "code",
+   "text": "imuLink[k] = (turn, dv, dp, uncertainty)"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "End For",
+   "loopSteps": [
+    "gop-imu"
+   ]
+  },
+  {
+   "id": "dat-cham",
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Đặt chấm: vị trí theo GPS, hướng và vận tốc theo IMU"
+  },
+  {
+   "id": "dat-cham",
+   "indent": 1,
+   "kind": "code",
+   "text": "node[1] = (heading0, velocity0, xGps[1], yGps[1])"
+  },
+  {
+   "id": "dat-cham",
+   "indent": 1,
+   "kind": "code",
+   "text": "For k = 2 To K"
+  },
+  {
+   "id": "dat-cham",
+   "indent": 2,
+   "kind": "code",
+   "text": "node[k] = CarryOn(node[k-1], imuLink[k-1])"
+  },
+  {
+   "id": "dat-cham",
+   "indent": 2,
+   "kind": "code",
+   "text": "node[k].position = (xGps[k], yGps[k])"
+  },
+  {
+   "id": "dat-cham",
+   "indent": 1,
+   "kind": "code",
+   "text": "End For"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Lặp tới khi hội tụ, hết số vòng, hoặc không sửa tốt hơn được",
+   "loopSteps": [
+    "tinh-do-lech",
+    "giai-he",
+    "cap-nhat"
+   ]
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "damping = 0,  rounds = 0",
+   "loopSteps": [
+    "tinh-do-lech",
+    "giai-he",
+    "cap-nhat"
+   ]
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "Do",
+   "loopSteps": [
+    "tinh-do-lech",
+    "giai-he",
+    "cap-nhat"
+   ]
+  },
+  {
+   "id": "tinh-do-lech",
+   "indent": 2,
+   "kind": "comment",
+   "text": "// Mỗi dây lệch bao nhiêu, chia cho độ nhiễu của nó"
+  },
+  {
+   "id": "tinh-do-lech",
+   "indent": 2,
+   "kind": "code",
+   "text": "r = WeightedDifferences(node, imuLink, gps)"
+  },
+  {
+   "id": "tinh-do-lech",
+   "indent": 2,
+   "kind": "code",
+   "text": "J = Derivative(r, node)"
+  },
+  {
+   "id": "giai-he",
+   "indent": 2,
+   "kind": "comment",
+   "text": "// Tìm lượng sửa làm tổng độ lệch giảm nhiều nhất"
+  },
+  {
+   "id": "giai-he",
+   "indent": 2,
+   "kind": "code",
+   "text": "H = Transpose(J) * J"
+  },
+  {
+   "id": "giai-he",
+   "indent": 2,
+   "kind": "code",
+   "text": "step = Solve(H + damping * Diagonal(H), -Transpose(J) * r)"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 2,
+   "kind": "comment",
+   "text": "// Chỉ nhận bước sửa nếu tổng độ lệch không tăng"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 2,
+   "kind": "code",
+   "text": "converged = Max(Abs(step)) < 0.000001 AND damping <= 0.001"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 2,
+   "kind": "code",
+   "text": "If Total(node + step) <= Total(node) Then"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 3,
+   "kind": "code",
+   "text": "node = node + step"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 3,
+   "kind": "code",
+   "text": "rounds = rounds + 1"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 3,
+   "kind": "code",
+   "text": "damping = damping / 10"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 2,
+   "kind": "code",
+   "text": "Else"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 3,
+   "kind": "code",
+   "text": "damping = Max(0.001, 10 * damping)"
+  },
+  {
+   "id": "cap-nhat",
+   "indent": 2,
+   "kind": "code",
+   "text": "End If"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "Until converged OR rounds == maxRounds OR damping > maxDamping",
+   "loopSteps": [
+    "tinh-do-lech",
+    "giai-he",
+    "cap-nhat"
+   ]
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Chưa hội tụ hoặc tổng còn quá lớn: thử hướng đầu khác",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "If NOT converged OR Total(node) > expectedLimit Then",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 2,
+   "kind": "code",
+   "text": "For Each angle In (90, -90, 180)",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 3,
+   "kind": "code",
+   "text": "other = SolveAgain(heading0 + angle)",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 3,
+   "kind": "code",
+   "text": "If Total(other) < Total(node) Then",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 4,
+   "kind": "code",
+   "text": "node = other",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 3,
+   "kind": "code",
+   "text": "End If",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 2,
+   "kind": "code",
+   "text": "End For",
+   "when": "restart"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "End If",
+   "when": "restart"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 1,
+   "kind": "comment",
+   "text": "// Có đường thật thì chấm điểm; thuật toán không dùng nó"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 1,
+   "kind": "code",
+   "text": "If truth Is Available Then"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 2,
+   "kind": "code",
+   "text": "error = Distance(node.position, truth.position)"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 2,
+   "kind": "code",
+   "text": "rmse = Sqrt(Mean(error^2))"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 2,
+   "kind": "code",
+   "text": "meanError = Mean(error)"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 2,
+   "kind": "code",
+   "text": "Display rmse, meanError"
+  },
+  {
+   "id": "cham-diem",
+   "indent": 1,
+   "kind": "code",
+   "text": "End If"
+  },
+  {
+   "id": null,
+   "indent": 1,
+   "kind": "code",
+   "text": "Return node"
+  },
+  {
+   "id": null,
+   "indent": 0,
+   "kind": "code",
+   "text": "End Function"
+  }
+ ],
+ "steps": [
+  {
+   "id": "doc-du-lieu",
+   "title": "Đọc dữ liệu cảm biến",
+   "explanation": "Đọc toàn bộ số đo gia tốc kế và con quay hồi chuyển từ imu.csv cùng các tọa độ rời rạc từ gps.csv."
+  },
+  {
+   "id": "loc-nhieu",
+   "title": "Lọc nhiễu tín hiệu IMU",
+   "explanation": "Dùng bộ lọc thông thấp (low-pass filter) để làm mượt các dao động nhiễu nhanh trên ba kênh đo của IMU trước khi tích phân."
+  },
+  {
+   "id": "khoi-tao",
+   "title": "Ước lượng trạng thái ban đầu",
+   "explanation": "Dựa vào vài điểm GPS đầu tiên để đoán vị trí, vận tốc và hướng chuyển động lúc bắt đầu mà không dùng đường thật."
+  },
+  {
+   "id": "gop-imu",
+   "title": "Gộp các mẫu IMU giữa hai mốc GPS",
+   "explanation": "IMU chỉ đo sự thay đổi (gia tốc và tốc độ quay), nên gộp các mẫu IMU cho ra góc quay, độ đổi vận tốc và phần lệch thêm so với chạy thẳng đều; để ra quãng đường thật cần cộng thêm phần đi từ vận tốc đầu đoạn."
+  },
+  {
+   "id": "dat-cham",
+   "title": "Đặt chấm và nối dây (factor graph)",
+   "explanation": "Đặt mỗi chấm trạng thái tại thời điểm GPS, nối các chấm liền kề bằng dây IMU và nối mỗi chấm với điểm đo GPS tương ứng."
+  },
+  {
+   "id": "tinh-do-lech",
+   "title": "Tính độ lệch của từng dây",
+   "explanation": "Đo độ chênh lệch (residual) của từng dây GPS và từng dây IMU hiện tại, có trọng số theo độ tin cậy của mỗi cảm biến."
+  },
+  {
+   "id": "giai-he",
+   "title": "Giải hệ phương trình tìm bước sửa",
+   "explanation": "Tuyến tính hóa bài toán quanh vị trí hiện tại và giải hệ Gauss-Newton (có giảm chấn Levenberg-Marquardt khi cần) để tìm hướng dịch chuyển cho mọi chấm."
+  },
+  {
+   "id": "cap-nhat",
+   "title": "Cập nhật vị trí và kiểm tra hội tụ",
+   "explanation": "Dịch chuyển toàn bộ các chấm theo lượng sửa vừa tìm được và tính lại tổng độ lệch xem đã giảm đủ nhỏ hay chưa."
+  },
+  {
+   "id": "cham-diem",
+   "title": "Chấm điểm kết quả",
+   "explanation": "So sánh quỹ đạo ước lượng với đường thật (nếu có) bằng sai số căn bậc hai trung bình (RMSE) và sai số trung bình theo đơn vị mét."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 245" width="720" height="245" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>Đoán trạng thái ban đầu từ GPS</title>
+<desc>Hình minh họa: một đường cong trơn đi giữa vài điểm GPS đầu tiên, mũi tên tại điểm đầu chỉ hướng và tốc độ đoán được.</desc>
+<rect width="720" height="245" fill="#ffffff"/>
+<g transform='translate(0 -60)'>
+<path d="M90 240 C 230 200, 360 140, 540 90" fill="none" stroke="#0b6e6e" stroke-width="4" />
+<circle cx="90.0" cy="232.0" r="9" fill="#2a78d6" />
+<circle cx="170.0" cy="225.0" r="9" fill="#2a78d6" />
+<circle cx="235.0" cy="180.0" r="9" fill="#2a78d6" />
+<circle cx="320.0" cy="178.0" r="9" fill="#2a78d6" />
+<circle cx="385.0" cy="128.0" r="9" fill="#2a78d6" />
+<circle cx="470.0" cy="122.0" r="9" fill="#2a78d6" />
+<circle cx="540.0" cy="85.0" r="9" fill="#2a78d6" />
+<circle cx="90.0" cy="240.0" r="13" fill="#ffffff" stroke="#d9660a" stroke-width="5"/>
+<path d="M90 240 L192.6 199.0" fill="none" stroke="#d9660a" stroke-width="6" /><path d="M200 196 L187.0 195.1 L191.2 205.6 Z" fill="#d9660a"/>
+<text x="40" y="288" font-size="23" fill="#d9660a" text-anchor="start" font-weight="600">vị trí đầu</text>
+<text x="40" y="100" font-size="23" fill="#d9660a" text-anchor="start" font-weight="600">hướng và tốc độ đoán được</text>
+<text x="690" y="190" font-size="23" fill="#2a78d6" text-anchor="end">vài điểm GPS đầu</text>
+<text x="690" y="224" font-size="23" fill="#0b6e6e" text-anchor="end">và đường cong khớp chúng</text>
+</g>
+</svg>

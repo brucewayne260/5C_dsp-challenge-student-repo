@@ -1,0 +1,95 @@
+/* Trang Mô phỏng: bảng điều chỉnh. */
+.sim-controls { display: flex; flex-direction: column; gap: 10px; font-size: 14px; min-width: 0; }
+.sim-controls button, .sim-side > .sim-sets button { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: var(--radius); padding: 4px 10px; min-height: 32px; cursor: pointer; }
+.sim-controls button:disabled { cursor: default; color: var(--muted); background: var(--panel); }
+.sim-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 10px; }
+.sim-group summary { font-weight: 700; cursor: pointer; min-height: 32px; line-height: 32px; }
+.sim-param { padding: 8px 0; border-top: 1px solid var(--line); }
+.sim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sim-head label { flex: 1 1 auto; }
+.sim-head .sim-ask { min-width: 32px; padding: 0; border-radius: 99px; }
+.sim-mark { color: var(--accent); font-weight: 600; }
+.sim-inputs { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.sim-inputs input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.sim-inputs input[type="number"] { width: 6.5em; font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: var(--radius); }
+.sim-inputs select { flex: 1; font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.sim-inputs [aria-invalid="true"] { border-color: #a12622; }
+.sim-help { background: var(--panel); border-radius: var(--radius); padding: 2px 10px; margin-top: 6px; }
+.sim-help p { margin: 6px 0; }
+.sim-error { color: #a12622; margin: 4px 0 0; }
+.sim-sets { border: 0; padding: 4px 0 8px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-sets legend { padding: 0; color: var(--muted); }
+
+/* Bố cục trang */
+.sim-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start; }
+.sim-side { position: sticky; top: var(--top-h); max-height: calc(100vh - var(--top-h)); overflow-y: auto; padding-bottom: 12px; }
+.sim-main { min-width: 0; }
+.sim-views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sim-tabs { display: none; }
+.sim-tabs button, .sim-playback button, .sim-actions button, .sim-pin button, .sim-experiments button, .sim-sweep button, .sim-dialog button { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; }
+.sim-main button:disabled { cursor: default; color: var(--muted); background: var(--panel); }
+.sim-playback { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.sim-playback input { flex: 1; min-width: 140px; accent-color: var(--accent); }
+.sim-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+/* Tab 3D có sáu thẻ: ba thẻ một hàng trên màn hình rộng. */
+@media (min-width: 901px) { .sim-cards3d { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sim-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+.sim-card h3 { margin: 0; font-size: 14px; }
+.sim-card p { margin: 2px 0; font-size: 13px; }
+.sim-card .sim-number { font-size: 24px; font-weight: 700; }
+.sim-change.better { color: var(--accent); }
+.sim-change.worse { color: #a12622; }
+.sim-actions, .sim-experiments, .sim-sweep { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+.sim-experiments h2, .sim-story, .sim-sweep p { flex-basis: 100%; margin: 4px 0; }
+.sim-pin { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 4px 0; font-size: 14px; }
+.sim-notice { background: var(--panel); border-left: 3px solid var(--accent); padding: 8px 12px; }
+.sim-failure { border-left-color: #a12622; }
+/* Dấu "đang cập nhật" chỉ hiện sau 300 ms. */
+[data-pending="true"]::before { content: 'đang cập nhật'; display: block; grid-column: 1 / -1; color: var(--muted); font-size: 13px; visibility: hidden; animation: sim-late 0s 0.3s forwards; }
+[data-failed="true"]::before { content: 'giá trị cũ'; color: #a12622; }
+@keyframes sim-late { to { visibility: visible; } }
+/* Hai tab của trang: mặt phẳng và không gian. */
+.sim-mode { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.sim-mode a { padding: 8px 14px; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; }
+.sim-mode a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+.sim-busy { min-height: 1.5em; margin: 6px 0; color: var(--muted); }
+/* Kết quả đã cũ so với bảng điều chỉnh: nhạt đi, kèm chữ. */
+.sim-views[data-pending="true"], .sim-cards[data-pending="true"] { opacity: 0.6; }
+.sim-dialog { border: 1px solid var(--line); border-radius: var(--radius); max-width: min(900px, 95vw); }
+.sim-dialog img, .sim-dialog input { width: 100%; }
+
+@media (max-width: 900px) {
+  .sim-layout { grid-template-columns: minmax(0, 1fr); }
+  .sim-side { position: static; max-height: none; }
+  .sim-views { grid-template-columns: minmax(0, 1fr); }
+  .sim-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .sim-tabs [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+}
+.sim-side > select { width: 100%; font: inherit; padding: 6px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.sim-sweep select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+/* Tiêu đề trong khung không dùng khoảng cách của bài viết. */
+.sim-main h3 { margin: 0; }
+.sim-experiments h2 { margin-top: 8px; }
+.sim-since { margin: 6px 0; font-size: 14px; color: var(--muted); }
+.sim-card .sim-metric { margin: 4px 0 0; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.sim-card .sim-number { margin: 0 0 2px; line-height: 1.2; }
+
+/* Điện thoại: mọi chỗ bấm cao ít nhất 40 px. */
+@media (max-width: 900px) {
+  .sim-layout button, .sim-layout select, .sim-layout summary, .sim-layout input[type="range"], .sim-layout input[type="number"], .sim-dialog button { min-height: 40px; }
+  .sim-layout .sim-head .sim-ask { min-width: 40px; }
+  .sim-group summary { line-height: 40px; }
+}
+
+/* Tình huống khó */
+.sim-group summary .sim-status { font-weight: 400; font-size: 13px; color: var(--muted); }
+.sim-fault { border-top: 2px solid var(--line); padding-top: 8px; margin-top: 4px; }
+.sim-fault h3 { font-size: 14px; }
+.sim-fault-note { margin: 4px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.sim-offsets { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+.sim-offsets th, .sim-offsets td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.sim-group summary .sim-status { display: block; line-height: 1.4; padding-bottom: 4px; }
+.sim-side .sim-fault h3 { margin: 4px 0 0; }
+.sim-real-box { margin: 0 0 10px; }
+.sim-real-box p { margin: 4px 0; }
+.sim-real-box summary { cursor: pointer; padding: 4px 0; font-weight: 600; }

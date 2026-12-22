@@ -1,0 +1,7042 @@
+{
+ "synthetic": false,
+ "methods": [
+  "gps",
+  "plain",
+  "offset",
+  "huber"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "groups": {
+  "looked": [
+   "B1",
+   "B3",
+   "B5",
+   "B7"
+  ],
+  "clean": [
+   "B4",
+   "B6"
+  ],
+  "partly_seen": [
+   "B2"
+  ]
+ },
+ "sets": {
+  "k1": {
+   "imu_noise_scale": 1,
+   "looked": {
+    "blocks": [
+     "B1",
+     "B3",
+     "B5",
+     "B7"
+    ],
+    "runs": 80,
+    "rows": [
+     {
+      "block": "B1",
+      "seed": 1,
+      "gps": 2.700918214150646,
+      "plain": 7.013044774357465,
+      "offset": 2.2293564407819115,
+      "huber": 2.2098582286442485,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.168511692700257,
+       "offset": 1.3346119633466347,
+       "huber": 1.3217558440383776
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 2,
+      "gps": 2.9983572697891496,
+      "plain": 6.975837103822841,
+      "offset": 2.2795132198996444,
+      "huber": 2.3033509580110616,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.761170489509258,
+       "offset": 1.3793643186358158,
+       "huber": 1.3659293973315239
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 3,
+      "gps": 3.37915503340781,
+      "plain": 6.935665070405317,
+      "offset": 2.322491279557172,
+      "huber": 2.329550018387726,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 10.130105340822727,
+       "offset": 1.4811235584300368,
+       "huber": 1.4803013865988346
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 4,
+      "gps": 2.9045856011596696,
+      "plain": 7.215745087776476,
+      "offset": 2.235992626429459,
+      "huber": 2.253516842988741,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 8.38606859856875,
+       "offset": 1.4005619083931886,
+       "huber": 1.380629305839676
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 5,
+      "gps": 2.664205477036406,
+      "plain": 7.0206576565340795,
+      "offset": 2.135580356768098,
+      "huber": 2.1402520652199755,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.093792864774235,
+       "offset": 1.2928291177733238,
+       "huber": 1.2710005430169888
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 6,
+      "gps": 2.5634111896342384,
+      "plain": 6.988189963052236,
+      "offset": 2.1370913993011844,
+      "huber": 2.145745197261759,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.358856807911222,
+       "offset": 1.2014860089544106,
+       "huber": 1.1970915225523062
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 7,
+      "gps": 3.0756985564810755,
+      "plain": 7.429772494803201,
+      "offset": 2.445632109498165,
+      "huber": 2.4046012912169945,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 7.893874976512211,
+       "offset": 1.3611478851681305,
+       "huber": 1.3435905109485886
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 8,
+      "gps": 2.616694445788807,
+      "plain": 7.0326956676229715,
+      "offset": 2.1750559985250817,
+      "huber": 2.1573933695233674,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.19640351891785,
+       "offset": 1.237398579967222,
+       "huber": 1.2154829796917033
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 9,
+      "gps": 3.0268543734095195,
+      "plain": 7.11359869701158,
+      "offset": 2.2387547504958962,
+      "huber": 2.239092493255919,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.071480347545382,
+       "offset": 1.5501545017742884,
+       "huber": 1.5235702079759277
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 10,
+      "gps": 2.8471868726093486,
+      "plain": 7.043696823949481,
+      "offset": 2.208464940668494,
+      "huber": 2.209075969027103,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.328858264509918,
+       "offset": 1.4381188955646973,
+       "huber": 1.4234988173668193
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 11,
+      "gps": 3.2867386021971816,
+      "plain": 7.038850443091856,
+      "offset": 2.2146705357973047,
+      "huber": 2.2404781432967305,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.627401416930217,
+       "offset": 1.7338074701567225,
+       "huber": 1.6384815833343849
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 12,
+      "gps": 3.0184433596952864,
+      "plain": 7.0259122110514625,
+      "offset": 2.1984488839525014,
+      "huber": 2.2000967911019598,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.569614394088912,
+       "offset": 1.4682530035889272,
+       "huber": 1.448039312281448
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 13,
+      "gps": 2.971599641117137,
+      "plain": 7.105207170734556,
+      "offset": 2.2356958091455765,
+      "huber": 2.285599960882172,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.533873171549235,
+       "offset": 1.6424246196412013,
+       "huber": 1.565952544600425
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 14,
+      "gps": 3.047911715277172,
+      "plain": 7.056452136053422,
+      "offset": 2.239258932761303,
+      "huber": 2.2792826656186262,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.280036327201492,
+       "offset": 1.3924384373828211,
+       "huber": 1.3082265126951165
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 15,
+      "gps": 2.9958536468285737,
+      "plain": 7.098411633328071,
+      "offset": 2.16842747247972,
+      "huber": 2.1810161032746556,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.113267671861568,
+       "offset": 1.4989855748414433,
+       "huber": 1.471875240906743
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 16,
+      "gps": 2.872060414349421,
+      "plain": 7.063360348405997,
+      "offset": 2.157221451062496,
+      "huber": 2.1638246832173555,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.182779379532915,
+       "offset": 1.43949904913153,
+       "huber": 1.4214041376517221
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 17,
+      "gps": 3.0701041732309036,
+      "plain": 7.121033222546975,
+      "offset": 2.2921413400859425,
+      "huber": 2.319434321553552,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.05271873464284,
+       "offset": 1.3741565012131653,
+       "huber": 1.3588597600000756
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 18,
+      "gps": 3.195444987751723,
+      "plain": 7.0282709694959795,
+      "offset": 2.2565988119612133,
+      "huber": 2.3032609346529993,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 10.014079993947288,
+       "offset": 1.9796376130743287,
+       "huber": 1.844259440213394
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 19,
+      "gps": 2.8390865347757113,
+      "plain": 7.287094978757801,
+      "offset": 2.2964434594687058,
+      "huber": 2.2911612844442724,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 8.198012128287992,
+       "offset": 1.242528407124057,
+       "huber": 1.2339414787284961
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 20,
+      "gps": 3.0594460590991504,
+      "plain": 7.104176441412884,
+      "offset": 2.2159154823742457,
+      "huber": 2.220054861235356,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 9.446919497461543,
+       "offset": 1.6128461159022136,
+       "huber": 1.5897014413192831
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 1,
+      "gps": 3.0821558064841685,
+      "plain": 17.37939772975372,
+      "offset": 3.5551564936153612,
+      "huber": 3.64854598937812,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.52152366731473,
+       "offset": 2.932589754984009,
+       "huber": 2.7006583298700098
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 2,
+      "gps": 2.9131776726357677,
+      "plain": 17.494645038019875,
+      "offset": 3.4965186798354386,
+      "huber": 3.5592201683386637,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.555203861346236,
+       "offset": 2.731302786456054,
+       "huber": 2.538856177271059
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 3,
+      "gps": 3.1459512259317224,
+      "plain": 17.434928343881978,
+      "offset": 3.480858388864529,
+      "huber": 3.5181399009127547,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 50.77780329640139,
+       "offset": 2.802658043879308,
+       "huber": 2.6831578147396327
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 4,
+      "gps": 3.181937396506258,
+      "plain": 17.388518273258438,
+      "offset": 3.5476212882975835,
+      "huber": 3.5932725836228836,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.10613501403349,
+       "offset": 2.656925938263751,
+       "huber": 2.488707675681827
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 5,
+      "gps": 2.765211598336916,
+      "plain": 17.364399973344142,
+      "offset": 3.5148255108120234,
+      "huber": 3.6101515840805316,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.74560992620568,
+       "offset": 2.6328831764794782,
+       "huber": 2.455147673105601
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 6,
+      "gps": 2.5760329818723178,
+      "plain": 17.360463627025336,
+      "offset": 3.5654790309361464,
+      "huber": 3.5823932980509525,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.97605853620228,
+       "offset": 2.198252383940598,
+       "huber": 2.1512189816486202
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 7,
+      "gps": 3.071764880207524,
+      "plain": 17.432529115678033,
+      "offset": 3.561800714909352,
+      "huber": 3.576527282835396,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 49.923868098079765,
+       "offset": 2.36015846157354,
+       "huber": 2.2131866235921747
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 8,
+      "gps": 3.233843657899441,
+      "plain": 17.394755301161734,
+      "offset": 3.5289812051325384,
+      "huber": 3.6031040824138936,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.547011083656635,
+       "offset": 2.8348780140848704,
+       "huber": 2.614174264454351
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 9,
+      "gps": 3.1210032512474575,
+      "plain": 17.37727266668713,
+      "offset": 3.570912251804496,
+      "huber": 3.693262108436843,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.59254337065573,
+       "offset": 2.5057476833952554,
+       "huber": 2.3015951026541392
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 10,
+      "gps": 3.2054805160935813,
+      "plain": 17.568046696629626,
+      "offset": 3.622792012662293,
+      "huber": 3.638006174179362,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 49.10805249516733,
+       "offset": 2.1393467604979395,
+       "huber": 2.071320718389854
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 11,
+      "gps": 3.1262973672001246,
+      "plain": 17.46079616513001,
+      "offset": 3.5836098191676338,
+      "huber": 3.6101017171572076,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.79763223399474,
+       "offset": 2.633710719370315,
+       "huber": 2.4976487066338424
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 12,
+      "gps": 2.9538440471190524,
+      "plain": 17.51614081699919,
+      "offset": 3.562128983393851,
+      "huber": 3.5624124015049903,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 49.510198207308,
+       "offset": 2.0559152964592524,
+       "huber": 2.0017262059763747
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 13,
+      "gps": 2.8712118535972597,
+      "plain": 17.40545637187585,
+      "offset": 3.5270610140336394,
+      "huber": 3.566311491870256,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.17703257361335,
+       "offset": 2.2788588957733293,
+       "huber": 2.14493742198282
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 14,
+      "gps": 3.2701936422011695,
+      "plain": 17.214288531963494,
+      "offset": 3.6171957991125265,
+      "huber": 3.6515319370429697,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 53.91316699311409,
+       "offset": 2.975805850044978,
+       "huber": 2.7686983490769466
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 15,
+      "gps": 2.8261813582804467,
+      "plain": 17.45376175618171,
+      "offset": 3.5503799401329244,
+      "huber": 3.5863826413396036,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.769858490938255,
+       "offset": 2.486472536940282,
+       "huber": 2.3335392270959114
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 16,
+      "gps": 3.3012402767619027,
+      "plain": 17.448916278202216,
+      "offset": 3.5440112488314512,
+      "huber": 3.571958514026825,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.26175403900204,
+       "offset": 2.689284786669842,
+       "huber": 2.5325075785940943
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 17,
+      "gps": 3.2059324184817055,
+      "plain": 17.466207581600884,
+      "offset": 3.4833716366724388,
+      "huber": 3.5145823506722156,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.766671248336785,
+       "offset": 2.6176078747095888,
+       "huber": 2.505721234398819
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 18,
+      "gps": 2.834220361251528,
+      "plain": 17.33995030269831,
+      "offset": 3.542449890159405,
+      "huber": 3.587061805602274,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.33594112163406,
+       "offset": 2.468337027852778,
+       "huber": 2.32334688058911
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 19,
+      "gps": 3.13790609159208,
+      "plain": 17.358595226051865,
+      "offset": 3.5876095989003756,
+      "huber": 3.654157739363446,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 52.09122199832865,
+       "offset": 2.563479324144753,
+       "huber": 2.462512452208736
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 20,
+      "gps": 3.2742984628552714,
+      "plain": 17.467028198006105,
+      "offset": 3.5594220172782323,
+      "huber": 3.594553245983762,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.797495257845924,
+       "offset": 2.8026078276647017,
+       "huber": 2.665609286700019
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 1,
+      "gps": 2.8457060797396143,
+      "plain": 18.317495380110095,
+      "offset": 5.069968667902839,
+      "huber": 5.186797628718131,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 49.7005124025557,
+       "offset": 3.6576492729365,
+       "huber": 3.3330116229432787
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 2,
+      "gps": 3.1058314014018333,
+      "plain": 18.211269820844418,
+      "offset": 5.03108160444755,
+      "huber": 5.222044934145593,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 51.00100438405865,
+       "offset": 4.348977495288389,
+       "huber": 3.763223263707676
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 3,
+      "gps": 3.0363503693356377,
+      "plain": 18.24764376184204,
+      "offset": 5.0333325765292685,
+      "huber": 5.140874379644256,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 50.32042345848678,
+       "offset": 3.973136720978329,
+       "huber": 3.4001242056635452
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 4,
+      "gps": 2.8675006790622892,
+      "plain": 18.154862986649466,
+      "offset": 5.024010413206544,
+      "huber": 5.126733431429471,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.82607853718176,
+       "offset": 3.482787965363508,
+       "huber": 3.0969859225253327
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 5,
+      "gps": 2.9839568244334886,
+      "plain": 18.310995802221182,
+      "offset": 5.063556032080743,
+      "huber": 5.354742883881754,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 49.15217295305644,
+       "offset": 3.766052037186093,
+       "huber": 3.2217812566220583
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 6,
+      "gps": 3.1883962748821966,
+      "plain": 18.11587605255943,
+      "offset": 5.026911228452424,
+      "huber": 5.2766056686358995,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 52.33720082395022,
+       "offset": 4.152840819139838,
+       "huber": 3.5435167262408616
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 7,
+      "gps": 2.9248118402194336,
+      "plain": 18.202500900471687,
+      "offset": 5.009261554288848,
+      "huber": 5.14673712115462,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 51.72810966230413,
+       "offset": 4.054409811248505,
+       "huber": 3.5018822984138613
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 8,
+      "gps": 3.1380184302067002,
+      "plain": 18.22743619690066,
+      "offset": 4.995706969643492,
+      "huber": 5.213965152868477,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 51.08280783620995,
+       "offset": 4.51943771133272,
+       "huber": 3.7386626338872024
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 9,
+      "gps": 2.5941673632837565,
+      "plain": 18.21498843563803,
+      "offset": 5.01667068820255,
+      "huber": 5.255925789835078,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.01833538067795,
+       "offset": 3.5412394059789243,
+       "huber": 3.127720251686743
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 10,
+      "gps": 2.6360850515620706,
+      "plain": 18.2035273643036,
+      "offset": 5.06794508361464,
+      "huber": 5.2645671240636,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 50.5830730263963,
+       "offset": 3.452294525583232,
+       "huber": 2.964270798234293
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 11,
+      "gps": 3.2673399978287954,
+      "plain": 18.33723701400328,
+      "offset": 5.040112546928133,
+      "huber": 5.196989122463412,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 49.4631320740445,
+       "offset": 4.0684123157226075,
+       "huber": 3.5014203747536774
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 12,
+      "gps": 2.9845185702817796,
+      "plain": 18.114092792380617,
+      "offset": 5.024538757449915,
+      "huber": 5.2124262560360615,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 52.416498307601536,
+       "offset": 3.5964226765282237,
+       "huber": 3.252908428972286
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 13,
+      "gps": 2.845613292050064,
+      "plain": 18.263946532686443,
+      "offset": 5.013198775727773,
+      "huber": 5.290503068359608,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 49.24281330451094,
+       "offset": 3.9742290886532032,
+       "huber": 3.351376918856141
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 14,
+      "gps": 3.1309147465492857,
+      "plain": 18.32535974221902,
+      "offset": 5.083799790808295,
+      "huber": 5.281869994870302,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 49.10069837727224,
+       "offset": 3.6140443044387465,
+       "huber": 3.247792529599866
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 15,
+      "gps": 2.98207975020656,
+      "plain": 18.213980095696105,
+      "offset": 5.080681702846188,
+      "huber": 5.254487840853919,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 51.8120037967793,
+       "offset": 3.9037325609303593,
+       "huber": 3.379273740500889
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 16,
+      "gps": 2.9200360558594123,
+      "plain": 18.105221299209216,
+      "offset": 5.020602136148773,
+      "huber": 5.251645621393102,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 52.80253072914,
+       "offset": 4.149661591450668,
+       "huber": 3.5923272430063062
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 17,
+      "gps": 2.994642469436028,
+      "plain": 18.294079835276104,
+      "offset": 5.106278899894685,
+      "huber": 5.325798751513126,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 49.44142699184956,
+       "offset": 3.863332347252031,
+       "huber": 3.323636366569755
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 18,
+      "gps": 3.132621979223309,
+      "plain": 18.25897546678054,
+      "offset": 5.09245921959114,
+      "huber": 5.181505766290578,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 51.31119651930529,
+       "offset": 4.318094249026422,
+       "huber": 3.729886193086607
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 19,
+      "gps": 3.1861211084057754,
+      "plain": 18.21034434048104,
+      "offset": 5.09453771441275,
+      "huber": 5.404594548291988,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 51.455079678458425,
+       "offset": 4.017692063335087,
+       "huber": 3.5033162853618487
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 20,
+      "gps": 2.4916205090958843,
+      "plain": 18.216117571418923,
+      "offset": 5.033821426587273,
+      "huber": 5.156379435861191,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 50.68869247888105,
+       "offset": 3.527754844519109,
+       "huber": 3.169427345560007
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 1,
+      "gps": 3.028179549605354,
+      "plain": 14.794531828173643,
+      "offset": 3.954087726402744,
+      "huber": 4.188375270844193,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.582041031617194,
+       "offset": 2.4965391652904105,
+       "huber": 2.290244135679019
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 2,
+      "gps": 2.9731379875501367,
+      "plain": 14.836086160126847,
+      "offset": 3.861892392171572,
+      "huber": 4.059060256875799,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.94034687379774,
+       "offset": 3.152250059510579,
+       "huber": 2.7548083266605867
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 3,
+      "gps": 2.861014901044877,
+      "plain": 14.722687367419976,
+      "offset": 3.973775794122258,
+      "huber": 4.18202199262843,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.9797654451592,
+       "offset": 2.8733433955434657,
+       "huber": 2.577100410223881
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 4,
+      "gps": 3.0092681412930395,
+      "plain": 14.725739304654315,
+      "offset": 3.903138456931843,
+      "huber": 3.967698971662063,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.70231879946536,
+       "offset": 2.875612773738521,
+       "huber": 2.6432403461015195
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 5,
+      "gps": 3.1113778049602243,
+      "plain": 14.800850257880407,
+      "offset": 3.9001043852879205,
+      "huber": 4.104389226788681,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.10109982814095,
+       "offset": 3.082085019611435,
+       "huber": 2.779047072218584
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 6,
+      "gps": 3.0006943293392054,
+      "plain": 14.693989398595305,
+      "offset": 3.946959430811092,
+      "huber": 4.015573618171483,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 37.48940831533406,
+       "offset": 3.008724779341967,
+       "huber": 2.714205476022241
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 7,
+      "gps": 2.7977588794500092,
+      "plain": 14.83622418085701,
+      "offset": 3.9752576072565007,
+      "huber": 4.064804987880562,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.12310822983529,
+       "offset": 2.166304568903789,
+       "huber": 2.055415243044505
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 8,
+      "gps": 2.7985359951937703,
+      "plain": 14.8243368605279,
+      "offset": 3.91649076883304,
+      "huber": 3.9479039355130623,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 34.767041540037866,
+       "offset": 2.3139574881214093,
+       "huber": 2.175030548703621
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 9,
+      "gps": 2.6186187831809824,
+      "plain": 14.78007552475091,
+      "offset": 3.928235336780845,
+      "huber": 3.9410980510274682,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 34.65893968446738,
+       "offset": 1.7506412439213515,
+       "huber": 1.7255578448837048
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 10,
+      "gps": 3.184264981184581,
+      "plain": 14.657503545359326,
+      "offset": 3.919817375612512,
+      "huber": 3.978319611722361,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.83951973454123,
+       "offset": 2.7236323101279876,
+       "huber": 2.4971485299638427
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 11,
+      "gps": 2.838773988681162,
+      "plain": 14.864374027563445,
+      "offset": 3.934363435543712,
+      "huber": 3.9718270133630837,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.27288873004414,
+       "offset": 2.718811950803303,
+       "huber": 2.539441293772051
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 12,
+      "gps": 3.1303911270679334,
+      "plain": 14.727644889038759,
+      "offset": 3.8920043213721387,
+      "huber": 3.9596952245183257,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.036672729736374,
+       "offset": 2.4458834816939414,
+       "huber": 2.190307354815776
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 13,
+      "gps": 3.4678294353415042,
+      "plain": 14.704434685048918,
+      "offset": 4.0604847577514125,
+      "huber": 4.148627980311499,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.97482125255341,
+       "offset": 2.5438984640835796,
+       "huber": 2.285180064740298
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 14,
+      "gps": 2.995205895072681,
+      "plain": 14.682567658016023,
+      "offset": 3.9442722522919182,
+      "huber": 3.9964693732047056,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 36.83378916016854,
+       "offset": 2.432186615668273,
+       "huber": 2.258952936773348
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 15,
+      "gps": 2.8126995516938136,
+      "plain": 14.856616203155053,
+      "offset": 3.906781079842009,
+      "huber": 3.959151808428384,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 34.66830078219835,
+       "offset": 2.641249130709155,
+       "huber": 2.4411060824110304
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 16,
+      "gps": 3.1917106420042725,
+      "plain": 14.81380192091093,
+      "offset": 3.9464316104941504,
+      "huber": 3.974099164138332,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.78847704774355,
+       "offset": 2.71425904992706,
+       "huber": 2.4607809606450197
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 17,
+      "gps": 3.1208345390338215,
+      "plain": 14.865352446995349,
+      "offset": 3.9287954230373576,
+      "huber": 4.028172831080102,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.32568487874209,
+       "offset": 3.16513459395928,
+       "huber": 2.8127490961271535
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 18,
+      "gps": 3.1913734961933926,
+      "plain": 14.810308978543883,
+      "offset": 3.9274175545627625,
+      "huber": 4.107931444838939,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.98412147407731,
+       "offset": 3.1809393138224302,
+       "huber": 2.7712564878555224
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 19,
+      "gps": 2.910953803955922,
+      "plain": 14.796629303645465,
+      "offset": 3.913889784266268,
+      "huber": 4.0947707046034125,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.58422406685941,
+       "offset": 2.665355407647166,
+       "huber": 2.4357350234727364
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 20,
+      "gps": 2.959439386357443,
+      "plain": 14.822348710269733,
+      "offset": 3.928673009596183,
+      "huber": 3.9813155891482417,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 35.66441553291864,
+       "offset": 2.6562575905554553,
+       "huber": 2.469274027185567
+      }
+     }
+    ],
+    "summary": {
+     "runs": 80,
+     "mean_rmse": {
+      "gps": 2.9936254630701584,
+      "plain": 14.377322819144865,
+      "offset": 3.6909536139662307,
+      "huber": 3.7776853097085854
+     },
+     "per_block_mean_rmse": {
+      "B1": {
+       "gps": 2.9566878083894466,
+       "plain": 7.0848836447107315,
+       "offset": 2.2341377650507055,
+       "huber": 2.243832309140729
+      },
+      "B3": {
+       "gps": 3.0548942433277846,
+       "plain": 17.416304899707484,
+       "offset": 3.5501092762276123,
+       "huber": 3.596083850840647
+      },
+      "B5": {
+       "gps": 2.962816639653196,
+       "plain": 18.227297569584593,
+       "offset": 5.046423789438191,
+       "huber": 5.237259726015508
+      },
+      "B7": {
+       "gps": 3.0001031609102062,
+       "plain": 14.780805162576664,
+       "offset": 3.933143625148412,
+       "huber": 4.033565352837456
+      }
+     },
+     "ratios": {
+      "plain_over_gps": 4.8026458207634235,
+      "offset_over_plain": 0.2567205077325906,
+      "huber_over_plain": 0.2627530422199475,
+      "huber_over_offset": 1.0234984518402426,
+      "offset_over_gps": 1.2329376735661903,
+      "huber_over_gps": 1.2619098001105062
+     },
+     "worst_rmse": {
+      "gps": 3.4678294353415042,
+      "plain": 18.33723701400328,
+      "offset": 5.106278899894685,
+      "huber": 5.404594548291988
+     },
+     "better_than_gps_count": {
+      "plain": 0,
+      "offset": 20,
+      "huber": 20
+     },
+     "not_converged": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "restarted": {
+      "plain": 80,
+      "offset": 62,
+      "huber": 16
+     }
+    }
+   },
+   "clean": {
+    "blocks": [
+     "B4",
+     "B6"
+    ],
+    "runs": 40,
+    "rows": [
+     {
+      "block": "B4",
+      "seed": 1,
+      "gps": 2.9657426887879277,
+      "plain": 9.528385147280328,
+      "offset": 8.623336878560405,
+      "huber": 9.593628780305458,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.58986743576972,
+       "offset": 10.417405461869716,
+       "huber": 6.8369192869289295
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 2,
+      "gps": 2.8045937622599424,
+      "plain": 9.536497661631397,
+      "offset": 8.64085454962116,
+      "huber": 9.732331011186158,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.003770601288794,
+       "offset": 9.695136300055855,
+       "huber": 6.5171748764929225
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 3,
+      "gps": 2.8368054761993458,
+      "plain": 9.541579973097697,
+      "offset": 8.621368287441348,
+      "huber": 10.06221343343246,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.663764688516629,
+       "offset": 10.390213696551509,
+       "huber": 6.690790304325439
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 4,
+      "gps": 3.1139097026470397,
+      "plain": 9.53886698996622,
+      "offset": 8.663505284976965,
+      "huber": 9.95680625094071,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.107984495590205,
+       "offset": 9.578747771307981,
+       "huber": 6.274633661750294
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 5,
+      "gps": 3.255661833709346,
+      "plain": 9.56981733197601,
+      "offset": 8.639313833785154,
+      "huber": 9.803835222767365,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.181305601600025,
+       "offset": 10.110962023069614,
+       "huber": 6.452778567221161
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 6,
+      "gps": 3.0269680133412344,
+      "plain": 9.614259661212486,
+      "offset": 8.68833573130519,
+      "huber": 9.987816813418128,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.556225553038036,
+       "offset": 9.899079736156754,
+       "huber": 6.700576867201725
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 7,
+      "gps": 3.225505097271238,
+      "plain": 9.512612512337853,
+      "offset": 8.658999359475306,
+      "huber": 9.635193200614482,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.844426556376693,
+       "offset": 10.0664484859696,
+       "huber": 6.578745814067076
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 8,
+      "gps": 2.881732410117785,
+      "plain": 9.530061649527113,
+      "offset": 8.61627453579893,
+      "huber": 9.930750836394454,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.515178710913329,
+       "offset": 10.173281620437937,
+       "huber": 6.766213086303325
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 9,
+      "gps": 3.3399978899024494,
+      "plain": 9.476885810773732,
+      "offset": 8.574112225065091,
+      "huber": 10.10611783402435,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 13.896343742691794,
+       "offset": 11.580281001814528,
+       "huber": 7.1915807162599314
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 10,
+      "gps": 2.994544128994881,
+      "plain": 9.5359203325626,
+      "offset": 8.61689245336965,
+      "huber": 10.078156295147785,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.166095308374185,
+       "offset": 10.149151909300212,
+       "huber": 6.617048897979266
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 11,
+      "gps": 3.0601362261750995,
+      "plain": 9.546711615344439,
+      "offset": 8.660004874094527,
+      "huber": 9.666793590047128,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.67567162481182,
+       "offset": 10.26195261965938,
+       "huber": 6.746166066680504
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 12,
+      "gps": 3.209825463797314,
+      "plain": 9.496998148147432,
+      "offset": 8.610071467876116,
+      "huber": 9.527786893615298,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 13.343912115862437,
+       "offset": 10.813340224444895,
+       "huber": 7.026397906704352
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 13,
+      "gps": 2.855801359158501,
+      "plain": 9.562757724187781,
+      "offset": 8.628896882458813,
+      "huber": 9.877745883971851,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.768366025450522,
+       "offset": 9.675191412323068,
+       "huber": 6.247454380606133
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 14,
+      "gps": 2.9699107670682205,
+      "plain": 9.48606756132166,
+      "offset": 8.6072420502407,
+      "huber": 9.540088038643479,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.940469506132763,
+       "offset": 10.361813134934845,
+       "huber": 6.685771964205307
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 15,
+      "gps": 2.6959454855677296,
+      "plain": 9.542615884442155,
+      "offset": 8.62000078811913,
+      "huber": 10.21525227828439,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.592137911277474,
+       "offset": 10.505726801238222,
+       "huber": 6.548337941264674
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 16,
+      "gps": 3.449240953367396,
+      "plain": 9.55106029370568,
+      "offset": 8.619192537344558,
+      "huber": 9.65603570907607,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.347706031918582,
+       "offset": 10.153792202996012,
+       "huber": 6.869125346979215
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 17,
+      "gps": 2.7947264814215376,
+      "plain": 9.524691661169015,
+      "offset": 8.599360801422458,
+      "huber": 10.230908985548185,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.92462678584502,
+       "offset": 10.776138389117037,
+       "huber": 7.086462534126675
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 18,
+      "gps": 3.0346610720830154,
+      "plain": 9.511376332584053,
+      "offset": 8.575001900879695,
+      "huber": 10.427520257787927,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 13.15028993022702,
+       "offset": 10.99733125416693,
+       "huber": 7.118064622345364
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 19,
+      "gps": 2.863806394297269,
+      "plain": 9.500517214380626,
+      "offset": 8.625026771678787,
+      "huber": 9.925091025337155,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.483403515065213,
+       "offset": 9.866516939300114,
+       "huber": 6.627789811233092
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 20,
+      "gps": 3.4035286589556777,
+      "plain": 9.533339972984473,
+      "offset": 8.62288212525993,
+      "huber": 9.787313663506808,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 13.537025594216967,
+       "offset": 11.151831549418262,
+       "huber": 7.223016534451819
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 1,
+      "gps": 3.1515971774482314,
+      "plain": 15.845037921492038,
+      "offset": 3.750460294768404,
+      "huber": 3.8213057552505507,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 40.78566063541885,
+       "offset": 2.581313800032477,
+       "huber": 2.321389649898103
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 2,
+      "gps": 3.0075830196757973,
+      "plain": 15.878932047261632,
+      "offset": 3.7905542862688426,
+      "huber": 3.925195607246189,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 40.698231264712014,
+       "offset": 2.3887869232044388,
+       "huber": 2.183625751937053
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 3,
+      "gps": 2.707435080073649,
+      "plain": 15.881381294176775,
+      "offset": 3.7106589174872404,
+      "huber": 3.8013075290020075,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.01965523074305,
+       "offset": 2.554086371350099,
+       "huber": 2.326757226334336
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 4,
+      "gps": 3.159615677679865,
+      "plain": 15.889211061998587,
+      "offset": 3.7627108981279194,
+      "huber": 3.792510078338005,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 40.8048501964894,
+       "offset": 2.553513765480995,
+       "huber": 2.403280253371086
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 5,
+      "gps": 3.158268180629304,
+      "plain": 15.792237548450558,
+      "offset": 3.715883751546265,
+      "huber": 3.7561214075236276,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.7054952685287,
+       "offset": 2.469829574821351,
+       "huber": 2.3123387187844093
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 6,
+      "gps": 2.8073673605895344,
+      "plain": 15.74777551420021,
+      "offset": 3.742595724435957,
+      "huber": 3.8506380849993502,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 42.43481951502833,
+       "offset": 2.5559712420122755,
+       "huber": 2.284247374486712
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 7,
+      "gps": 2.947357485912402,
+      "plain": 15.798344461374251,
+      "offset": 3.721194584507903,
+      "huber": 3.7919787479138627,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 40.97476796550452,
+       "offset": 2.172789325614605,
+       "huber": 2.0595814424816883
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 8,
+      "gps": 2.7664305299723173,
+      "plain": 15.728103316379883,
+      "offset": 3.6755602892052406,
+      "huber": 3.7010496083859117,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 42.01169226805798,
+       "offset": 2.2668544908034165,
+       "huber": 2.1265971969242545
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 9,
+      "gps": 3.0082723463042256,
+      "plain": 15.858953306712959,
+      "offset": 3.7033154873883483,
+      "huber": 3.7290382419140475,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.0494324976615,
+       "offset": 2.3445995479355357,
+       "huber": 2.216661089447358
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 10,
+      "gps": 3.1517756751973796,
+      "plain": 15.821101699142215,
+      "offset": 3.7279037639019945,
+      "huber": 3.799298612870299,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.87512027987207,
+       "offset": 2.5674546578353103,
+       "huber": 2.3718233966859628
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 11,
+      "gps": 2.699905892098551,
+      "plain": 15.712601833637972,
+      "offset": 3.695130907087969,
+      "huber": 3.77202611779921,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 42.755157741911034,
+       "offset": 2.4027870689422324,
+       "huber": 2.229369248595862
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 12,
+      "gps": 3.0764271536912413,
+      "plain": 15.760228195883768,
+      "offset": 3.6394015755596496,
+      "huber": 3.675801645694886,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.883748670926714,
+       "offset": 2.7834762511249758,
+       "huber": 2.560490785468782
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 13,
+      "gps": 2.8913396651444088,
+      "plain": 15.637389201169738,
+      "offset": 3.667971911806613,
+      "huber": 3.796482139128906,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 43.40645670473205,
+       "offset": 2.7794013933581265,
+       "huber": 2.5623835398514183
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 14,
+      "gps": 2.883247710396165,
+      "plain": 15.825509612535267,
+      "offset": 3.755755568817292,
+      "huber": 3.848905002195316,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.33638238498315,
+       "offset": 2.5493981108773824,
+       "huber": 2.3709091799380957
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 15,
+      "gps": 2.8816744343633034,
+      "plain": 15.760877287944266,
+      "offset": 3.631205193499338,
+      "huber": 3.672382795834876,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.976397735177564,
+       "offset": 2.6049437052119373,
+       "huber": 2.439215346927601
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 16,
+      "gps": 2.762998546186068,
+      "plain": 15.75989698735105,
+      "offset": 3.6672633011326643,
+      "huber": 3.6971035303632505,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 41.66003604077399,
+       "offset": 2.2390240765696316,
+       "huber": 2.0607773380678287
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 17,
+      "gps": 2.7794246334913724,
+      "plain": 15.690987034150865,
+      "offset": 3.6654501787955818,
+      "huber": 3.6974589266971702,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 43.07163318852614,
+       "offset": 2.6965207502006203,
+       "huber": 2.5290062912586597
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 18,
+      "gps": 3.177371819578111,
+      "plain": 15.91546354096636,
+      "offset": 3.749104254520903,
+      "huber": 3.7417377004170054,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 39.950774796274054,
+       "offset": 2.528882477389474,
+       "huber": 2.3954404596165957
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 19,
+      "gps": 2.9951325153737365,
+      "plain": 15.735793308829724,
+      "offset": 3.6862830642042503,
+      "huber": 3.7747860892504854,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 42.290267378731706,
+       "offset": 2.6904421703271653,
+       "huber": 2.500688770603934
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 20,
+      "gps": 2.9394771669309128,
+      "plain": 15.655479648023595,
+      "offset": 3.6986522582471997,
+      "huber": 3.7220462544575477,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 43.692118867359255,
+       "offset": 2.9618592268352124,
+       "huber": 2.7555454438700355
+      }
+     }
+    ],
+    "summary": {
+     "runs": 40,
+     "mean_rmse": {
+      "gps": 2.993393648396488,
+      "plain": 12.658408207507861,
+      "offset": 6.166693238752087,
+      "huber": 6.827713996983303
+     },
+     "per_block_mean_rmse": {
+      "B4": {
+       "gps": 3.0391521932561476,
+       "plain": 9.532051173931638,
+       "offset": 8.625533666938695,
+       "huber": 9.887069300202482
+      },
+      "B6": {
+       "gps": 2.947635103536829,
+       "plain": 15.784765241084084,
+       "offset": 3.707852810565478,
+       "huber": 3.7683586937641254
+      }
+     },
+     "ratios": {
+      "plain_over_gps": 4.228781675369948,
+      "offset_over_plain": 0.4871618245882246,
+      "huber_over_plain": 0.5393817204388859,
+      "huber_over_offset": 1.1071920934995272,
+      "offset_over_gps": 2.060100996758473,
+      "huber_over_gps": 2.2809275354214766
+     },
+     "worst_rmse": {
+      "gps": 3.449240953367396,
+      "plain": 15.91546354096636,
+      "offset": 8.68833573130519,
+      "huber": 10.427520257787927
+     },
+     "better_than_gps_count": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "not_converged": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "restarted": {
+      "plain": 40,
+      "offset": 40,
+      "huber": 20
+     }
+    }
+   },
+   "partly_seen": {
+    "blocks": [
+     "B2"
+    ],
+    "runs": 20,
+    "rows": [
+     {
+      "block": "B2",
+      "seed": 1,
+      "gps": 3.272633175381076,
+      "plain": 8.343321815631647,
+      "offset": 5.5829044797675085,
+      "huber": 5.844521679750269,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.543233023231398,
+       "offset": 4.510652496749143,
+       "huber": 3.6867099239141683
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 2,
+      "gps": 3.058178052659769,
+      "plain": 8.304548585651935,
+      "offset": 5.506753943527843,
+      "huber": 5.9532362578823665,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.547575654420923,
+       "offset": 4.955708422473454,
+       "huber": 3.960532775413107
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 3,
+      "gps": 2.9800887787552424,
+      "plain": 8.389414243617082,
+      "offset": 5.562680525357682,
+      "huber": 5.95632272299114,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.135717221368157,
+       "offset": 4.329916328908904,
+       "huber": 3.7757519886325706
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 4,
+      "gps": 2.519803515554969,
+      "plain": 8.331707617648185,
+      "offset": 5.539794936483212,
+      "huber": 6.040837889537649,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.816164277793094,
+       "offset": 4.667522705533374,
+       "huber": 3.869701860338679
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 5,
+      "gps": 3.2273698515100864,
+      "plain": 8.37878065818813,
+      "offset": 5.640256140050906,
+      "huber": 5.990923993050478,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.722943961498729,
+       "offset": 4.492269989671776,
+       "huber": 3.770412052584148
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 6,
+      "gps": 2.8986687268047806,
+      "plain": 8.265432417007428,
+      "offset": 5.527972634562609,
+      "huber": 5.776613555995329,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.045016962598584,
+       "offset": 4.580263179379766,
+       "huber": 3.805984196099406
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 7,
+      "gps": 3.134811254379011,
+      "plain": 8.198463016219263,
+      "offset": 5.479440709731049,
+      "huber": 6.0241731108775,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 12.214535352484184,
+       "offset": 5.450802015421692,
+       "huber": 4.18447516391757
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 8,
+      "gps": 2.5972055983346416,
+      "plain": 8.303637350879153,
+      "offset": 5.5539020586149315,
+      "huber": 5.750049541957621,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.626692325666928,
+       "offset": 4.261871558992073,
+       "huber": 3.640134949768403
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 9,
+      "gps": 3.3719813444804023,
+      "plain": 8.311001114070041,
+      "offset": 5.642265838631235,
+      "huber": 5.867237768192624,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.315147881324629,
+       "offset": 4.757402281248514,
+       "huber": 3.8751963189156404
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 10,
+      "gps": 2.7471592461878576,
+      "plain": 8.235672044735288,
+      "offset": 5.505304538008853,
+      "huber": 5.843178593862013,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.717045157025785,
+       "offset": 5.086132048234282,
+       "huber": 4.046816759076451
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 11,
+      "gps": 2.8069977135713664,
+      "plain": 8.291526256870114,
+      "offset": 5.467580122928291,
+      "huber": 6.159012650065134,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.652958562186276,
+       "offset": 5.547337340010288,
+       "huber": 4.458581377632543
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 12,
+      "gps": 3.031033111028294,
+      "plain": 8.307479439198959,
+      "offset": 5.544508301530982,
+      "huber": 5.782919766329656,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.894799126603063,
+       "offset": 4.636330393630598,
+       "huber": 3.851898099305792
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 13,
+      "gps": 3.2706322216620722,
+      "plain": 8.340980923350827,
+      "offset": 5.591201294487874,
+      "huber": 5.772710727058711,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.809246667610678,
+       "offset": 4.571678290037053,
+       "huber": 3.696682383267393
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 14,
+      "gps": 2.726456206959101,
+      "plain": 8.32510716409818,
+      "offset": 5.5389417055197505,
+      "huber": 5.841502966148941,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 10.689160742422018,
+       "offset": 4.476511409763358,
+       "huber": 3.610835143374419
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 15,
+      "gps": 2.9053628410607573,
+      "plain": 8.366669131948973,
+      "offset": 5.551066041248874,
+      "huber": 5.895344590735198,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.573581141180268,
+       "offset": 4.24463382542427,
+       "huber": 3.6260441240123154
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 16,
+      "gps": 3.297665073537445,
+      "plain": 8.296897516991704,
+      "offset": 5.549404077845493,
+      "huber": 6.0718983835493905,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.384754794874311,
+       "offset": 5.236631030780291,
+       "huber": 4.0743685641191805
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 17,
+      "gps": 3.014433883428136,
+      "plain": 8.293774720038497,
+      "offset": 5.511878298785894,
+      "huber": 6.119140870127262,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.581040527178324,
+       "offset": 5.642913352314408,
+       "huber": 4.4739319907182535
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 18,
+      "gps": 2.973699970428612,
+      "plain": 8.373418660544635,
+      "offset": 5.565324367117318,
+      "huber": 5.798639587413361,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 10.728394470352404,
+       "offset": 4.684848490815221,
+       "huber": 3.849284968620598
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 19,
+      "gps": 2.3716148395597374,
+      "plain": 8.270216370744128,
+      "offset": 5.5131666771502585,
+      "huber": 5.798677246249101,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 11.05797411113192,
+       "offset": 4.635569885396907,
+       "huber": 3.878783706072056
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 20,
+      "gps": 3.6748397254915006,
+      "plain": 8.439554554432446,
+      "offset": 5.616927110958659,
+      "huber": 6.06135499825142,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 10.597395242506707,
+       "offset": 4.719702037238469,
+       "huber": 3.799226862793173
+      }
+     }
+    ],
+    "summary": {
+     "runs": 20,
+     "mean_rmse": {
+      "gps": 2.994031756538743,
+      "plain": 8.318380180093332,
+      "offset": 5.549563690115461,
+      "huber": 5.917414845001258
+     },
+     "per_block_mean_rmse": {
+      "B2": {
+       "gps": 2.994031756538743,
+       "plain": 8.318380180093332,
+       "offset": 5.549563690115461,
+       "huber": 5.917414845001258
+      }
+     },
+     "ratios": {
+      "plain_over_gps": 2.7783206246649215,
+      "offset_over_plain": 0.6671447529407336,
+      "huber_over_plain": 0.7113662416106191,
+      "huber_over_offset": 1.0662846982981726,
+      "offset_over_gps": 1.8535420267322236,
+      "huber_over_gps": 1.9764035007571525
+     },
+     "worst_rmse": {
+      "gps": 3.6748397254915006,
+      "plain": 8.439554554432446,
+      "offset": 5.642265838631235,
+      "huber": 6.159012650065134
+     },
+     "better_than_gps_count": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "not_converged": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "restarted": {
+      "plain": 20,
+      "offset": 20,
+      "huber": 18
+     }
+    }
+   }
+  },
+  "k20": {
+   "imu_noise_scale": 20,
+   "looked": {
+    "blocks": [
+     "B1",
+     "B3",
+     "B5",
+     "B7"
+    ],
+    "runs": 80,
+    "rows": [
+     {
+      "block": "B1",
+      "seed": 1,
+      "gps": 2.700918214150646,
+      "plain": 1.5350146774236268,
+      "offset": 1.403490687873637,
+      "huber": 1.4034906905854931,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 0.8832509109805728,
+       "offset": 0.785890214043814,
+       "huber": 0.7858902140438859
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 2,
+      "gps": 2.9983572697891496,
+      "plain": 1.292916252397335,
+      "offset": 1.285593987420008,
+      "huber": 1.2846699276857196,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.157098098727912,
+       "offset": 1.0047042538739765,
+       "huber": 1.004579148453222
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 3,
+      "gps": 3.37915503340781,
+      "plain": 1.5293867239425532,
+      "offset": 1.506050013836449,
+      "huber": 1.5060484490964121,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2760855721791198,
+       "offset": 1.1351304910856677,
+       "huber": 1.1351361439200516
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 4,
+      "gps": 2.9045856011596696,
+      "plain": 1.376613722706368,
+      "offset": 1.3370310892406008,
+      "huber": 1.3535649214157945,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1578157971177778,
+       "offset": 0.9805867581180154,
+       "huber": 0.9790739347989741
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 5,
+      "gps": 2.664205477036406,
+      "plain": 1.226985607133499,
+      "offset": 1.0917497195294514,
+      "huber": 1.0946061421912021,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 0.9363740955083998,
+       "offset": 0.8312735849755057,
+       "huber": 0.8299763721159586
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 6,
+      "gps": 2.5634111896342384,
+      "plain": 1.1350221889768082,
+      "offset": 1.0400892545087261,
+      "huber": 1.0400892529624655,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 0.9527951336075542,
+       "offset": 0.8134635586394957,
+       "huber": 0.81346355863951
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 7,
+      "gps": 3.0756985564810755,
+      "plain": 1.5841043773034291,
+      "offset": 1.5023207596862125,
+      "huber": 1.4896148955393995,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.153291032306188,
+       "offset": 1.0108758870625494,
+       "huber": 1.009854703967984
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 8,
+      "gps": 2.616694445788807,
+      "plain": 1.071857264945688,
+      "offset": 0.9623172057090803,
+      "huber": 0.9623905115558298,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 0.9979334542219366,
+       "offset": 0.864449308793765,
+       "huber": 0.8644420857351045
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 9,
+      "gps": 3.0268543734095195,
+      "plain": 1.3018784101600354,
+      "offset": 1.161322949480277,
+      "huber": 1.1600492693861668,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1895922497177707,
+       "offset": 1.0804471613172661,
+       "huber": 1.0780676420509594
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 10,
+      "gps": 2.8471868726093486,
+      "plain": 1.2332986331563478,
+      "offset": 1.1431559746194362,
+      "huber": 1.1408418952579515,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1156104523241435,
+       "offset": 0.9787013142121876,
+       "huber": 0.9777299449550652
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 11,
+      "gps": 3.2867386021971816,
+      "plain": 1.374658724772946,
+      "offset": 1.2661166304893356,
+      "huber": 1.269614959264233,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.3205717343133583,
+       "offset": 1.2258933816269746,
+       "huber": 1.2174900525899028
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 12,
+      "gps": 3.0184433596952864,
+      "plain": 1.158000533138836,
+      "offset": 1.1189198794025124,
+      "huber": 1.1161812609604862,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2335561389200957,
+       "offset": 1.0688025956698293,
+       "huber": 1.063120348722356
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 13,
+      "gps": 2.971599641117137,
+      "plain": 1.0936534993913087,
+      "offset": 0.9880886939640904,
+      "huber": 1.0250874732670356,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2926153701972272,
+       "offset": 1.1418795194804774,
+       "huber": 1.1218062198258283
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 14,
+      "gps": 3.047911715277172,
+      "plain": 1.3985522774318104,
+      "offset": 1.2689177119180477,
+      "huber": 1.3615361755543274,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1516301115849423,
+       "offset": 1.056525519378862,
+       "huber": 1.0407944452152014
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 15,
+      "gps": 2.9958536468285737,
+      "plain": 1.2293479990280451,
+      "offset": 1.140572234246092,
+      "huber": 1.1401922697888607,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1691200828950632,
+       "offset": 1.0155131915352105,
+       "huber": 1.0155042854412124
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 16,
+      "gps": 2.872060414349421,
+      "plain": 1.2525314724409917,
+      "offset": 1.1123628646506725,
+      "huber": 1.1081361584331977,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.0798474727602891,
+       "offset": 0.9715666937536317,
+       "huber": 0.9710973093412059
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 17,
+      "gps": 3.0701041732309036,
+      "plain": 1.4223925222588794,
+      "offset": 1.4306597217086683,
+      "huber": 1.429213891139708,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.0937280320054064,
+       "offset": 0.984238069032665,
+       "huber": 0.980923128868294
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 18,
+      "gps": 3.195444987751723,
+      "plain": 1.069928135734262,
+      "offset": 1.0589275357525643,
+      "huber": 1.0448954718349515,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4228985565660066,
+       "offset": 1.2581904662708898,
+       "huber": 1.2543551686912215
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 19,
+      "gps": 2.8390865347757113,
+      "plain": 1.4617804152003955,
+      "offset": 1.3967853517364728,
+      "huber": 1.3981052658314024,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.0330081726461047,
+       "offset": 0.88939402986055,
+       "huber": 0.8892277379332402
+      }
+     },
+     {
+      "block": "B1",
+      "seed": 20,
+      "gps": 3.0594460590991504,
+      "plain": 1.1839286127741666,
+      "offset": 1.1056799953633503,
+      "huber": 1.10716465609759,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.286074745566459,
+       "offset": 1.1324492218906141,
+       "huber": 1.1316449656570233
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 1,
+      "gps": 3.0821558064841685,
+      "plain": 1.2394916269428722,
+      "offset": 1.1468129389119597,
+      "huber": 1.1659199150472586,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6192288165228215,
+       "offset": 1.078493113181845,
+       "huber": 1.075344558853911
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 2,
+      "gps": 2.9131776726357677,
+      "plain": 1.0829104864263457,
+      "offset": 1.2191343552845286,
+      "huber": 1.2193749854526073,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5769265990243484,
+       "offset": 0.9570554265992477,
+       "huber": 0.9570549739672846
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 3,
+      "gps": 3.1459512259317224,
+      "plain": 1.082185084453447,
+      "offset": 0.8546577344325965,
+      "huber": 0.8555711345828283,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6944306604719253,
+       "offset": 1.1713700278479142,
+       "huber": 1.1709514114302688
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 4,
+      "gps": 3.181937396506258,
+      "plain": 1.1281675049777076,
+      "offset": 1.0290114976423386,
+      "huber": 1.0473633530312796,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7533698996024758,
+       "offset": 1.2102580301766728,
+       "huber": 1.2034397041806528
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 5,
+      "gps": 2.765211598336916,
+      "plain": 1.0169069799536197,
+      "offset": 0.9692730930409095,
+      "huber": 0.9623611058548824,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4856384130871025,
+       "offset": 0.9385988447147456,
+       "huber": 0.9383650926183764
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 6,
+      "gps": 2.5760329818723178,
+      "plain": 1.250238176463555,
+      "offset": 1.1881841053903857,
+      "huber": 1.1881841073185058,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.289916121556673,
+       "offset": 0.7485020686347615,
+       "huber": 0.7485020686347126
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 7,
+      "gps": 3.071764880207524,
+      "plain": 1.4681763199834588,
+      "offset": 1.3725431127841385,
+      "huber": 1.372543115780348,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.515724796787267,
+       "offset": 0.9872602991138131,
+       "huber": 0.9872602991144374
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 8,
+      "gps": 3.233843657899441,
+      "plain": 1.1134742051770397,
+      "offset": 0.9961923726536442,
+      "huber": 0.9738216692240782,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7747054654027388,
+       "offset": 1.2503892777396093,
+       "huber": 1.2427439077012348
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 9,
+      "gps": 3.1210032512474575,
+      "plain": 1.3322291507052253,
+      "offset": 1.34302619531506,
+      "huber": 1.3432738370087587,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.636636261328716,
+       "offset": 1.062736057240408,
+       "huber": 1.0627257352054618
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 10,
+      "gps": 3.2054805160935813,
+      "plain": 1.2746024390549326,
+      "offset": 1.3084937677060777,
+      "huber": 1.3152829661417036,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.724524200417695,
+       "offset": 1.1617689639826807,
+       "huber": 1.161273731542323
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 11,
+      "gps": 3.1262973672001246,
+      "plain": 1.1619044183645713,
+      "offset": 1.1100847854070026,
+      "huber": 1.107287847873951,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7145607891632162,
+       "offset": 1.1429700568650616,
+       "huber": 1.1422839566446632
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 12,
+      "gps": 2.9538440471190524,
+      "plain": 1.1637792012333068,
+      "offset": 1.153267894659891,
+      "huber": 1.1550308904401092,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5410982786135305,
+       "offset": 0.9810228558467021,
+       "huber": 0.9804382017038432
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 13,
+      "gps": 2.8712118535972597,
+      "plain": 0.8980166926513959,
+      "offset": 0.9854074628507691,
+      "huber": 1.0006276330552248,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5851796926660195,
+       "offset": 0.9942080049432198,
+       "huber": 0.9930069848854473
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 14,
+      "gps": 3.2701936422011695,
+      "plain": 1.2802443755184316,
+      "offset": 1.2449051711209735,
+      "huber": 1.234547796677326,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7520239394905863,
+       "offset": 1.2234402862632754,
+       "huber": 1.215430193352254
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 15,
+      "gps": 2.8261813582804467,
+      "plain": 1.0259802036506065,
+      "offset": 0.9099309116663016,
+      "huber": 0.8808980975964011,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5398454882201158,
+       "offset": 1.014256525826022,
+       "huber": 1.0066317149889314
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 16,
+      "gps": 3.3012402767619027,
+      "plain": 1.3176575970200401,
+      "offset": 1.1022532220237937,
+      "huber": 1.0954952735621823,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7430404779232864,
+       "offset": 1.269107969940399,
+       "huber": 1.2676011805314735
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 17,
+      "gps": 3.2059324184817055,
+      "plain": 0.8716771669555048,
+      "offset": 0.8583641491428694,
+      "huber": 0.8637068504867855,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8164461752410386,
+       "offset": 1.2181067074330207,
+       "huber": 1.216139638439319
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 18,
+      "gps": 2.834220361251528,
+      "plain": 1.1923139554579096,
+      "offset": 1.0537143712578698,
+      "huber": 1.047943035675621,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4772308770077005,
+       "offset": 0.9591636423897394,
+       "huber": 0.9573581733551699
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 19,
+      "gps": 3.13790609159208,
+      "plain": 1.2922948500805678,
+      "offset": 1.2866426226969818,
+      "huber": 1.2878321723117698,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6574727299024707,
+       "offset": 1.0898992200308706,
+       "huber": 1.0897964530128854
+      }
+     },
+     {
+      "block": "B3",
+      "seed": 20,
+      "gps": 3.2742984628552714,
+      "plain": 1.1686711191254129,
+      "offset": 1.0886137628622057,
+      "huber": 1.102769613753694,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7614797490559675,
+       "offset": 1.2443722964123887,
+       "huber": 1.2385638824175866
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 1,
+      "gps": 2.8457060797396143,
+      "plain": 1.7165839821792344,
+      "offset": 1.3605148113645058,
+      "huber": 1.3701552164655648,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8910072145555374,
+       "offset": 1.1670427377366772,
+       "huber": 1.1645882239358054
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 2,
+      "gps": 3.1058314014018333,
+      "plain": 1.4949885418384612,
+      "offset": 1.1777107578229085,
+      "huber": 1.1845224618780246,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.1529451534925665,
+       "offset": 1.3599500603947476,
+       "huber": 1.3314059035538963
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 3,
+      "gps": 3.0363503693356377,
+      "plain": 1.6679734373553672,
+      "offset": 1.2930317894659784,
+      "huber": 1.2930236728065543,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.956647541628365,
+       "offset": 1.2223559036216762,
+       "huber": 1.2222865040159756
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 4,
+      "gps": 2.8675006790622892,
+      "plain": 1.6188291767946434,
+      "offset": 1.3824830814130606,
+      "huber": 1.4132865242062678,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.9525605458926472,
+       "offset": 1.1492150271412498,
+       "huber": 1.143165973163668
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 5,
+      "gps": 2.9839568244334886,
+      "plain": 1.7545235429293056,
+      "offset": 1.3709773584104648,
+      "huber": 1.3549178128669381,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.9064524781492955,
+       "offset": 1.245215291542905,
+       "huber": 1.2330359172827954
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 6,
+      "gps": 3.1883962748821966,
+      "plain": 1.8058848163237735,
+      "offset": 1.4522841210247976,
+      "huber": 1.4644176013840988,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.9607160677101916,
+       "offset": 1.2808512425612564,
+       "huber": 1.2791486023909036
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 7,
+      "gps": 2.9248118402194336,
+      "plain": 1.4492884259339107,
+      "offset": 1.1514937124407052,
+      "huber": 1.1376283368392497,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.063709023673696,
+       "offset": 1.254403417120609,
+       "huber": 1.2484570503972383
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 8,
+      "gps": 3.1380184302067002,
+      "plain": 1.4927253956575692,
+      "offset": 1.1433913120108914,
+      "huber": 1.1373570321634303,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.1326106252738253,
+       "offset": 1.350885398600727,
+       "huber": 1.3496945460368703
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 9,
+      "gps": 2.5941673632837565,
+      "plain": 1.7200453156280684,
+      "offset": 1.3210965774375598,
+      "huber": 1.3210966037068954,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.666914174759439,
+       "offset": 0.9356989511368929,
+       "huber": 0.9356989511410146
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 10,
+      "gps": 2.6360850515620706,
+      "plain": 1.8761745234267666,
+      "offset": 1.4937982684521773,
+      "huber": 1.500640010127837,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6167902581905582,
+       "offset": 0.9560210367781427,
+       "huber": 0.9548444408249105
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 11,
+      "gps": 3.2673399978287954,
+      "plain": 1.6293976503936571,
+      "offset": 1.1937552104854696,
+      "huber": 1.1884400519902425,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.248316252228499,
+       "offset": 1.512770477690339,
+       "huber": 1.5098745592889742
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 12,
+      "gps": 2.9845185702817796,
+      "plain": 1.6063312014993896,
+      "offset": 1.3147169096404767,
+      "huber": 1.319855865211639,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.930319953371378,
+       "offset": 1.1703340681950238,
+       "huber": 1.169874763210296
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 13,
+      "gps": 2.845613292050064,
+      "plain": 1.8627910332815225,
+      "offset": 1.427024685530124,
+      "huber": 1.4501818162042899,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8521068365263766,
+       "offset": 1.1619616686028549,
+       "huber": 1.1614468398640452
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 14,
+      "gps": 3.1309147465492857,
+      "plain": 1.8859777805885947,
+      "offset": 1.5399788261764147,
+      "huber": 1.542721259005306,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.9007446294700463,
+       "offset": 1.2088122618772672,
+       "huber": 1.2065687618614247
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 15,
+      "gps": 2.98207975020656,
+      "plain": 1.5412829467084275,
+      "offset": 1.2965961471522724,
+      "huber": 1.2942723304957835,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.1286887894233937,
+       "offset": 1.322048641758369,
+       "huber": 1.3218700306061448
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 16,
+      "gps": 2.9200360558594123,
+      "plain": 1.68559334463656,
+      "offset": 1.3242367862848465,
+      "huber": 1.33304096414645,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.9811626655709087,
+       "offset": 1.2266494409939803,
+       "huber": 1.2252373177406968
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 17,
+      "gps": 2.994642469436028,
+      "plain": 1.9935388876453903,
+      "offset": 1.6215036031725027,
+      "huber": 1.6435383359045739,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7757615982153665,
+       "offset": 1.098149488257151,
+       "huber": 1.0949472302328138
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 18,
+      "gps": 3.132621979223309,
+      "plain": 1.7390163808594263,
+      "offset": 1.4804375494998638,
+      "huber": 1.4775372430275846,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.065978223841736,
+       "offset": 1.3063746858763519,
+       "huber": 1.3025484454531242
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 19,
+      "gps": 3.1861211084057754,
+      "plain": 1.7637783668371478,
+      "offset": 1.5585022316429633,
+      "huber": 1.5602558877761812,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 2.0601148177767192,
+       "offset": 1.2395183201865754,
+       "huber": 1.2391539774617994
+      }
+     },
+     {
+      "block": "B5",
+      "seed": 20,
+      "gps": 2.4916205090958843,
+      "plain": 1.7049496646073081,
+      "offset": 1.364067772349786,
+      "huber": 1.3679484969896272,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6064339532849938,
+       "offset": 0.8746017701085409,
+       "huber": 0.8742113538391385
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 1,
+      "gps": 3.028179549605354,
+      "plain": 1.698663517404281,
+      "offset": 1.462735536564208,
+      "huber": 1.4703176659751698,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4951485057446474,
+       "offset": 1.0089167431271595,
+       "huber": 1.0056922708342861
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 2,
+      "gps": 2.9731379875501367,
+      "plain": 1.068387814634955,
+      "offset": 0.8411493392107486,
+      "huber": 0.8190613101113233,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6346202927271412,
+       "offset": 1.0839329822001387,
+       "huber": 1.0772344240125036
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 3,
+      "gps": 2.861014901044877,
+      "plain": 1.3207858205640206,
+      "offset": 1.149821198782519,
+      "huber": 1.1679771622088697,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6072263028094393,
+       "offset": 1.0415529801462302,
+       "huber": 1.0339528681373071
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 4,
+      "gps": 3.0092681412930395,
+      "plain": 1.197408780652362,
+      "offset": 0.9843213284856094,
+      "huber": 0.9752119928647021,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6861068382830566,
+       "offset": 1.142005973304362,
+       "huber": 1.1402454024072333
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 5,
+      "gps": 3.1113778049602243,
+      "plain": 1.2356941512094266,
+      "offset": 1.011085149973577,
+      "huber": 1.031443677625397,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7199799987584123,
+       "offset": 1.1999022764813478,
+       "huber": 1.19505711335771
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 6,
+      "gps": 3.0006943293392054,
+      "plain": 1.2371935529331648,
+      "offset": 1.1626150549382912,
+      "huber": 1.1626150575434386,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.62742280353434,
+       "offset": 1.074235951923675,
+       "huber": 1.0742359519253737
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 7,
+      "gps": 2.7977588794500092,
+      "plain": 1.719206955000823,
+      "offset": 1.4738509669883495,
+      "huber": 1.4738509636036083,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.3372012719734763,
+       "offset": 0.8545135959027031,
+       "huber": 0.8545135959033001
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 8,
+      "gps": 2.7985359951937703,
+      "plain": 1.5161064074046826,
+      "offset": 1.3355847143105106,
+      "huber": 1.3349177432823605,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.443343063072565,
+       "offset": 0.8999832032610133,
+       "huber": 0.899155816531204
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 9,
+      "gps": 2.6186187831809824,
+      "plain": 1.5953118169363691,
+      "offset": 1.3820671313957136,
+      "huber": 1.3815363117970274,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.3069961753309107,
+       "offset": 0.7711811627840263,
+       "huber": 0.7711237876877228
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 10,
+      "gps": 3.184264981184581,
+      "plain": 1.386939756786867,
+      "offset": 1.4004699274509518,
+      "huber": 1.4068122435471502,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7946532937541406,
+       "offset": 1.1431510037062256,
+       "huber": 1.1373261782384037
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 11,
+      "gps": 2.838773988681162,
+      "plain": 1.2806402397417116,
+      "offset": 1.0787906346719454,
+      "huber": 1.0787906407387804,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5416824515364453,
+       "offset": 1.0046331150501382,
+       "huber": 1.0046331150515384
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 12,
+      "gps": 3.1303911270679334,
+      "plain": 1.3729240271870984,
+      "offset": 1.1314618194604313,
+      "huber": 1.1334454155681044,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6455668395292449,
+       "offset": 1.140763115176605,
+       "huber": 1.1365045454476925
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 13,
+      "gps": 3.4678294353415042,
+      "plain": 1.6278835063685468,
+      "offset": 1.603336331204253,
+      "huber": 1.604147697679889,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8993692107903548,
+       "offset": 1.2759938770673016,
+       "huber": 1.2676409526177583
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 14,
+      "gps": 2.995205895072681,
+      "plain": 1.4055621779599174,
+      "offset": 1.2521868157424823,
+      "huber": 1.2521868210076967,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5943469928293963,
+       "offset": 1.0484171757201628,
+       "huber": 1.0484171757213812
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 15,
+      "gps": 2.8126995516938136,
+      "plain": 1.3081283580359677,
+      "offset": 0.9873143101556605,
+      "huber": 0.9870697476221163,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5705239063345813,
+       "offset": 1.0605584721610901,
+       "huber": 1.057788784578536
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 16,
+      "gps": 3.1917106420042725,
+      "plain": 1.4984638622918818,
+      "offset": 1.3485154036347298,
+      "huber": 1.3507046429660265,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7136663901459621,
+       "offset": 1.151915201996123,
+       "huber": 1.1413985001730127
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 17,
+      "gps": 3.1208345390338215,
+      "plain": 1.3321213478146148,
+      "offset": 1.1631500753347963,
+      "huber": 1.162960467052877,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7761452839083693,
+       "offset": 1.1807923156855507,
+       "huber": 1.1788121732521386
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 18,
+      "gps": 3.1913734961933926,
+      "plain": 1.34623508255103,
+      "offset": 1.1882991493309802,
+      "huber": 1.2179726260830503,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7245906247934342,
+       "offset": 1.185211847641697,
+       "huber": 1.1760101919728725
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 19,
+      "gps": 2.910953803955922,
+      "plain": 1.2822978730450403,
+      "offset": 1.1382497226833346,
+      "huber": 1.1382497243480085,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.596485626571685,
+       "offset": 1.0277870639434772,
+       "huber": 1.027787063944921
+      }
+     },
+     {
+      "block": "B7",
+      "seed": 20,
+      "gps": 2.959439386357443,
+      "plain": 1.102940329209757,
+      "offset": 0.9955470623125053,
+      "huber": 0.9918379823010037,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7297492142380755,
+       "offset": 1.1540660120292054,
+       "huber": 1.1455872660104172
+      }
+     }
+    ],
+    "summary": {
+     "runs": 80,
+     "mean_rmse": {
+      "gps": 2.9936254630701584,
+      "plain": 1.385441792467129,
+      "offset": 1.223735237154942,
+      "huber": 1.2268909544480835
+     },
+     "per_block_mean_rmse": {
+      "B1": {
+       "gps": 2.9566878083894466,
+       "plain": 1.2965926025158665,
+       "offset": 1.216007613056784,
+       "huber": 1.2217746768924114
+      },
+      "B3": {
+       "gps": 3.0548942433277846,
+       "plain": 1.1680460777097974,
+       "offset": 1.1110256763425148,
+       "huber": 1.110991770043766
+      },
+      "B5": {
+       "gps": 2.962816639653196,
+       "plain": 1.700483720756226,
+       "offset": 1.3633800755888885,
+       "huber": 1.3677418761598268
+      },
+      "B7": {
+       "gps": 3.0001031609102062,
+       "plain": 1.3766447688866257,
+       "offset": 1.2045275836315799,
+       "huber": 1.20705549469633
+      }
+     },
+     "ratios": {
+      "plain_over_gps": 0.4627973036567734,
+      "offset_over_plain": 0.8832815956675973,
+      "huber_over_plain": 0.8855593653366659,
+      "huber_over_offset": 1.002578758212829,
+      "offset_over_gps": 0.4087803408446164,
+      "huber_over_gps": 0.4098344865058125
+     },
+     "worst_rmse": {
+      "gps": 3.4678294353415042,
+      "plain": 1.9935388876453903,
+      "offset": 1.6215036031725027,
+      "huber": 1.6435383359045739
+     },
+     "better_than_gps_count": {
+      "plain": 80,
+      "offset": 80,
+      "huber": 80
+     },
+     "not_converged": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "restarted": {
+      "plain": 36,
+      "offset": 0,
+      "huber": 0
+     }
+    }
+   },
+   "clean": {
+    "blocks": [
+     "B4",
+     "B6"
+    ],
+    "runs": 40,
+    "rows": [
+     {
+      "block": "B4",
+      "seed": 1,
+      "gps": 2.9657426887879277,
+      "plain": 1.6019063455743305,
+      "offset": 1.5075624482002064,
+      "huber": 1.5073235923282946,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5732763412997834,
+       "offset": 1.4991497884504221,
+       "huber": 1.4987934872116053
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 2,
+      "gps": 2.8045937622599424,
+      "plain": 1.4139086434443617,
+      "offset": 1.3126408317427654,
+      "huber": 1.3126410486920796,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.540390406836437,
+       "offset": 1.4624307494921396,
+       "huber": 1.462430749512688
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 3,
+      "gps": 2.8368054761993458,
+      "plain": 1.4605854609436497,
+      "offset": 1.3812865852697955,
+      "huber": 1.3816577959725966,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5351704077143666,
+       "offset": 1.4457462111938266,
+       "huber": 1.4429496812161164
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 4,
+      "gps": 3.1139097026470397,
+      "plain": 1.7161789927143252,
+      "offset": 1.6900538746187488,
+      "huber": 1.697100186142496,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7107585596357928,
+       "offset": 1.588425284561319,
+       "huber": 1.5861790878193063
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 5,
+      "gps": 3.255661833709346,
+      "plain": 1.3228776972311207,
+      "offset": 1.2494937089126754,
+      "huber": 1.42296520824906,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.91047961197168,
+       "offset": 1.807492199658933,
+       "huber": 1.7786726508258748
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 6,
+      "gps": 3.0269680133412344,
+      "plain": 1.6075507680010708,
+      "offset": 1.5048229041298753,
+      "huber": 1.5252998309568042,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6249516815307576,
+       "offset": 1.5377498131739316,
+       "huber": 1.5322135408857533
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 7,
+      "gps": 3.225505097271238,
+      "plain": 1.5518454316252066,
+      "offset": 1.5192748239406189,
+      "huber": 1.5146214063090444,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7662762357916688,
+       "offset": 1.6690753350919634,
+       "huber": 1.6631461514658785
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 8,
+      "gps": 2.881732410117785,
+      "plain": 1.4867095251436453,
+      "offset": 1.4419939374296349,
+      "huber": 1.4424106921923132,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.531451645153438,
+       "offset": 1.4034523635951721,
+       "huber": 1.4034326957900378
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 9,
+      "gps": 3.3399978899024494,
+      "plain": 1.3049971440156989,
+      "offset": 1.2365211709319501,
+      "huber": 1.2718947882955314,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.9323127900789347,
+       "offset": 1.848586108429699,
+       "huber": 1.842892141201135
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 10,
+      "gps": 2.994544128994881,
+      "plain": 1.4243689198554796,
+      "offset": 1.3385424006837354,
+      "huber": 1.3424352415235177,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.59770461871738,
+       "offset": 1.5402882406939382,
+       "huber": 1.5363796936105063
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 11,
+      "gps": 3.0601362261750995,
+      "plain": 1.3043668450178751,
+      "offset": 1.2300960947067268,
+      "huber": 1.2301077846612325,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 1.7789700047899009,
+       "offset": 1.6791286652224071,
+       "huber": 1.6791485611453454
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 12,
+      "gps": 3.209825463797314,
+      "plain": 1.279418869620363,
+      "offset": 1.2014975163864097,
+      "huber": 1.2141509371524777,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8744820315252586,
+       "offset": 1.7728282805531679,
+       "huber": 1.7656746846573736
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 13,
+      "gps": 2.855801359158501,
+      "plain": 1.6826178137000551,
+      "offset": 1.6764104253086989,
+      "huber": 1.6752538524397105,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.477012133026586,
+       "offset": 1.3602447724009499,
+       "huber": 1.3588913319882079
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 14,
+      "gps": 2.9699107670682205,
+      "plain": 1.5262823369379348,
+      "offset": 1.465382300490571,
+      "huber": 1.5012365333244249,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6394066224338266,
+       "offset": 1.5193843430895684,
+       "huber": 1.5129539465869137
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 15,
+      "gps": 2.6959454855677296,
+      "plain": 1.06507575858494,
+      "offset": 0.9187147681849867,
+      "huber": 1.0058218038914517,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5955129407652366,
+       "offset": 1.5172507978113736,
+       "huber": 1.5118974539116083
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 16,
+      "gps": 3.449240953367396,
+      "plain": 1.7183008513071087,
+      "offset": 1.69436635988916,
+      "huber": 1.7083341801442866,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7928684264790662,
+       "offset": 1.6814357335157617,
+       "huber": 1.6703849399818953
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 17,
+      "gps": 2.7947264814215376,
+      "plain": 1.1485665316167915,
+      "offset": 1.0616439501710713,
+      "huber": 1.0616437602594777,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.608014093229723,
+       "offset": 1.5119771743210835,
+       "huber": 1.5119771743401218
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 18,
+      "gps": 3.0346610720830154,
+      "plain": 1.2558037455492117,
+      "offset": 1.1768967779235093,
+      "huber": 1.207767165934999,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6821008209311004,
+       "offset": 1.5939217356974154,
+       "huber": 1.58680817755271
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 19,
+      "gps": 2.863806394297269,
+      "plain": 1.4522665259847494,
+      "offset": 1.4517877971690205,
+      "huber": 1.4527957035986956,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6205109750464226,
+       "offset": 1.4744319648013904,
+       "huber": 1.4737867903351136
+      }
+     },
+     {
+      "block": "B4",
+      "seed": 20,
+      "gps": 3.4035286589556777,
+      "plain": 1.4215973208702484,
+      "offset": 1.4045363875725394,
+      "huber": 1.379440063453903,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "cost_ratio": {
+       "plain": 1.99367234420521,
+       "offset": 1.8811058559009652,
+       "huber": 1.8748422530816606
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 1,
+      "gps": 3.1515971774482314,
+      "plain": 1.5974514184667792,
+      "offset": 1.4128277965566443,
+      "huber": 1.4041025289420956,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7804534484996706,
+       "offset": 1.2371485756063552,
+       "huber": 1.2357860905036027
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 2,
+      "gps": 3.0075830196757973,
+      "plain": 1.6326598249630562,
+      "offset": 1.5245399543079625,
+      "huber": 1.5249252526387496,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.672599484589961,
+       "offset": 1.1021989811428279,
+       "huber": 1.0969128311279095
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 3,
+      "gps": 2.707435080073649,
+      "plain": 1.3301256010345488,
+      "offset": 1.2745200927397142,
+      "huber": 1.2728816176778934,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5737553826283723,
+       "offset": 1.0132949567064065,
+       "huber": 1.0130083327177604
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 4,
+      "gps": 3.159615677679865,
+      "plain": 1.5358372818698574,
+      "offset": 1.4774104259576843,
+      "huber": 1.454134803439225,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8195065034578262,
+       "offset": 1.2230588079653961,
+       "huber": 1.2073473183191659
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 5,
+      "gps": 3.158268180629304,
+      "plain": 1.445613898086601,
+      "offset": 1.311116735016391,
+      "huber": 1.3151146292038434,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8110890180060486,
+       "offset": 1.2590788853041208,
+       "huber": 1.2575426802152836
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 6,
+      "gps": 2.8073673605895344,
+      "plain": 1.4455453946271943,
+      "offset": 1.4231462912621493,
+      "huber": 1.4230419287125027,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.584589877467767,
+       "offset": 0.9930226854975125,
+       "huber": 0.9930219874634753
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 7,
+      "gps": 2.947357485912402,
+      "plain": 1.5889569044995302,
+      "offset": 1.3689012158371348,
+      "huber": 1.3990009057317485,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5924679593796895,
+       "offset": 1.085236879464578,
+       "huber": 1.0804580745532588
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 8,
+      "gps": 2.7664305299723173,
+      "plain": 1.3107931399008173,
+      "offset": 1.2962095848123762,
+      "huber": 1.2962095863788374,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6177901407818978,
+       "offset": 1.0188922916058267,
+       "huber": 1.0188922916047303
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 9,
+      "gps": 3.0082723463042256,
+      "plain": 1.3715525344033141,
+      "offset": 1.3140601316808498,
+      "huber": 1.3205125905366277,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7024165094664174,
+       "offset": 1.1652898789727177,
+       "huber": 1.1560619036967092
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 10,
+      "gps": 3.1517756751973796,
+      "plain": 1.3977760520162317,
+      "offset": 1.4355503415117385,
+      "huber": 1.4484510791237073,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7874119667308628,
+       "offset": 1.1534572549245057,
+       "huber": 1.1450389843406352
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 11,
+      "gps": 2.699905892098551,
+      "plain": 1.1312140043070762,
+      "offset": 1.208194955883266,
+      "huber": 1.2081949513480224,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6107179240128764,
+       "offset": 0.9752389150043903,
+       "huber": 0.9752389150008252
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 12,
+      "gps": 3.0764271536912413,
+      "plain": 1.301066039627887,
+      "offset": 1.0992366208905044,
+      "huber": 1.143104600646663,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.8321006918307559,
+       "offset": 1.3416353314068,
+       "huber": 1.3239186922478916
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 13,
+      "gps": 2.8913396651444088,
+      "plain": 1.2491332450339077,
+      "offset": 1.1664311120525575,
+      "huber": 1.167017117058422,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.672859418592116,
+       "offset": 1.0654703495777686,
+       "huber": 1.0651986081222442
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 14,
+      "gps": 2.883247710396165,
+      "plain": 1.5993287631571207,
+      "offset": 1.541490111295807,
+      "huber": 1.5463993742066555,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5900248446299892,
+       "offset": 0.983586881894422,
+       "huber": 0.9832100380406695
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 15,
+      "gps": 2.8816744343633034,
+      "plain": 1.109859801473672,
+      "offset": 1.0351429840618371,
+      "huber": 1.030534649306083,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7274125867455556,
+       "offset": 1.1473930755122146,
+       "huber": 1.1460898404051865
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 16,
+      "gps": 2.762998546186068,
+      "plain": 1.1975295588604011,
+      "offset": 1.1240445741095137,
+      "huber": 1.1305140359364243,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6370443254093188,
+       "offset": 1.064330540127649,
+       "huber": 1.0636752477356801
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 17,
+      "gps": 2.7794246334913724,
+      "plain": 1.0855406611003133,
+      "offset": 1.01448173597095,
+      "huber": 1.0144754656961616,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6620780811295053,
+       "offset": 1.0954274607352374,
+       "huber": 1.0943328430213235
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 18,
+      "gps": 3.177371819578111,
+      "plain": 1.7642206542977845,
+      "offset": 1.5057985717956808,
+      "huber": 1.5074468944464356,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6740719228309748,
+       "offset": 1.1851514946092598,
+       "huber": 1.1851178176978157
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 19,
+      "gps": 2.9951325153737365,
+      "plain": 1.2836432609386106,
+      "offset": 1.1624809092453718,
+      "huber": 1.2114955618613468,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7408278217658397,
+       "offset": 1.1982645091090147,
+       "huber": 1.188725169371528
+      }
+     },
+     {
+      "block": "B6",
+      "seed": 20,
+      "gps": 2.9394771669309128,
+      "plain": 1.3077201029969507,
+      "offset": 1.3420456266812533,
+      "huber": 1.34204561598689,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.7098018191871196,
+       "offset": 1.1290920856373854,
+       "huber": 1.1290920856343294
+      }
+     }
+    ],
+    "summary": {
+     "runs": 40,
+     "mean_rmse": {
+      "gps": 2.993393648396488,
+      "plain": 1.4107698417349954,
+      "offset": 1.3375288708833022,
+      "huber": 1.3503626191100182
+     },
+     "per_block_mean_rmse": {
+      "B4": {
+       "gps": 3.0391521932561476,
+       "plain": 1.4372612763869084,
+       "offset": 1.373176253183135,
+       "huber": 1.39274507877612
+      },
+      "B6": {
+       "gps": 2.947635103536829,
+       "plain": 1.3842784070830827,
+       "offset": 1.3018814885834693,
+       "huber": 1.3079801594439169
+      }
+     },
+     "ratios": {
+      "plain_over_gps": 0.47129445954785193,
+      "offset_over_plain": 0.9480843942895605,
+      "huber_over_plain": 0.9571813765520483,
+      "huber_over_offset": 1.0095951186595626,
+      "offset_over_gps": 0.44682692221245096,
+      "huber_over_gps": 0.4511142795513665
+     },
+     "worst_rmse": {
+      "gps": 3.449240953367396,
+      "plain": 1.7642206542977845,
+      "offset": 1.69436635988916,
+      "huber": 1.7083341801442866
+     },
+     "better_than_gps_count": {
+      "plain": 40,
+      "offset": 40,
+      "huber": 40
+     },
+     "not_converged": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "restarted": {
+      "plain": 22,
+      "offset": 7,
+      "huber": 2
+     }
+    }
+   },
+   "partly_seen": {
+    "blocks": [
+     "B2"
+    ],
+    "runs": 20,
+    "rows": [
+     {
+      "block": "B2",
+      "seed": 1,
+      "gps": 3.272633175381076,
+      "plain": 1.5880543350817626,
+      "offset": 1.4608594452170236,
+      "huber": 1.484090231863117,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4347058640055177,
+       "offset": 1.3100899189816173,
+       "huber": 1.3029125470867573
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 2,
+      "gps": 3.058178052659769,
+      "plain": 1.1552650540640632,
+      "offset": 1.2407681155900583,
+      "huber": 1.2474978615529138,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.371470379553433,
+       "offset": 1.1491506877582256,
+       "huber": 1.1481673584354142
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 3,
+      "gps": 2.9800887787552424,
+      "plain": 1.4494214005407593,
+      "offset": 1.3967879613317524,
+      "huber": 1.3972528602313399,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1527537739401201,
+       "offset": 0.996746087441901,
+       "huber": 0.9967252113721409
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 4,
+      "gps": 2.519803515554969,
+      "plain": 1.2332584884836593,
+      "offset": 1.229652171723457,
+      "huber": 1.2296521878794928,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.0140306775757666,
+       "offset": 0.8459085527106402,
+       "huber": 0.8459085527116749
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 5,
+      "gps": 3.2273698515100864,
+      "plain": 1.642385061057855,
+      "offset": 1.548082886032795,
+      "huber": 1.5430203694830082,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.3426262292670945,
+       "offset": 1.2042366470887589,
+       "huber": 1.202718986010985
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 6,
+      "gps": 2.8986687268047806,
+      "plain": 1.3007557860551802,
+      "offset": 1.1452147531117898,
+      "huber": 1.1451826963039777,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2605737253222964,
+       "offset": 1.1430600747278727,
+       "huber": 1.1410756045604524
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 7,
+      "gps": 3.134811254379011,
+      "plain": 0.8201816926383453,
+      "offset": 0.9055059435099283,
+      "huber": 0.9039619928806084,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5300080009238253,
+       "offset": 1.3157679990658762,
+       "huber": 1.3141914651265851
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 8,
+      "gps": 2.5972055983346416,
+      "plain": 1.2421810459251952,
+      "offset": 1.1111942802652681,
+      "huber": 1.1111942742091643,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1042803040344098,
+       "offset": 0.9660962128661181,
+       "huber": 0.9660962128664259
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 9,
+      "gps": 3.3719813444804023,
+      "plain": 1.5431767700240355,
+      "offset": 1.5557342281287359,
+      "huber": 1.5580030973948755,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.5195678031582247,
+       "offset": 1.3199582825845186,
+       "huber": 1.3009912709186915
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 10,
+      "gps": 2.7471592461878576,
+      "plain": 1.098825828248954,
+      "offset": 1.1539781211215039,
+      "huber": 1.1519980972663801,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2149307012671389,
+       "offset": 1.0283463791115428,
+       "huber": 1.02746297478991
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 11,
+      "gps": 2.8069977135713664,
+      "plain": 1.2810035923365426,
+      "offset": 1.324137009903135,
+      "huber": 1.326055671327188,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2063306381151746,
+       "offset": 1.0127653107992964,
+       "huber": 1.0122891054408962
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 12,
+      "gps": 3.031033111028294,
+      "plain": 1.2474096125351066,
+      "offset": 1.2332335239530916,
+      "huber": 1.233381426991264,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.345771117368272,
+       "offset": 1.1764686667193547,
+       "huber": 1.1764120119646455
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 13,
+      "gps": 3.2706322216620722,
+      "plain": 1.4638056607668943,
+      "offset": 1.3758916154398686,
+      "huber": 1.3924029405284652,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4415545778379026,
+       "offset": 1.2882694526948082,
+       "huber": 1.2838546138785203
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 14,
+      "gps": 2.726456206959101,
+      "plain": 1.1225730415363844,
+      "offset": 1.1480978556631647,
+      "huber": 1.1684906302000688,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.1592053900899422,
+       "offset": 0.9720558215798405,
+       "huber": 0.9692891281993435
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 15,
+      "gps": 2.9053628410607573,
+      "plain": 1.3238142184123465,
+      "offset": 1.2823938718455996,
+      "huber": 1.29563526971685,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2554020969619013,
+       "offset": 1.0947239310016592,
+       "huber": 1.0907689438914308
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 16,
+      "gps": 3.297665073537445,
+      "plain": 1.4529230973350946,
+      "offset": 1.4494621613061032,
+      "huber": 1.4943530843903141,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4460033349946462,
+       "offset": 1.2660307660231003,
+       "huber": 1.2583951896136165
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 17,
+      "gps": 3.014433883428136,
+      "plain": 1.1897638926312977,
+      "offset": 1.1184189007915404,
+      "huber": 1.1184189586660989,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.4083386393249127,
+       "offset": 1.2600639127355504,
+       "huber": 1.2600639127341002
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 18,
+      "gps": 2.973699970428612,
+      "plain": 1.3187734393092614,
+      "offset": 1.2733784652416351,
+      "huber": 1.273564291465852,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.2858690771738939,
+       "offset": 1.1191675827852587,
+       "huber": 1.11916670572847
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 19,
+      "gps": 2.3716148395597374,
+      "plain": 1.088818631838459,
+      "offset": 1.1022199235931223,
+      "huber": 1.1022199592096171,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": false,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 0.9989153228328278,
+       "offset": 0.8169906610733865,
+       "huber": 0.816990661073538
+      }
+     },
+     {
+      "block": "B2",
+      "seed": 20,
+      "gps": 3.6748397254915006,
+      "plain": 1.601582730763706,
+      "offset": 1.590580306168635,
+      "huber": 1.6236535341788294,
+      "converged": {
+       "plain": true,
+       "offset": true,
+       "huber": true
+      },
+      "restarted": {
+       "plain": true,
+       "offset": false,
+       "huber": false
+      },
+      "cost_ratio": {
+       "plain": 1.6732301731626935,
+       "offset": 1.5000816222625202,
+       "huber": 1.4835036375777293
+      }
+     }
+    ],
+    "summary": {
+     "runs": 20,
+     "mean_rmse": {
+      "gps": 2.994031756538743,
+      "plain": 1.308198668979245,
+      "offset": 1.2822795769969104,
+      "huber": 1.290001471786971
+     },
+     "per_block_mean_rmse": {
+      "B2": {
+       "gps": 2.994031756538743,
+       "plain": 1.308198668979245,
+       "offset": 1.2822795769969104,
+       "huber": 1.290001471786971
+      }
+     },
+     "ratios": {
+      "plain_over_gps": 0.43693546874452366,
+      "offset_over_plain": 0.980187189761813,
+      "huber_over_plain": 0.9860898825050228,
+      "huber_over_offset": 1.0060220055973637,
+      "offset_over_gps": 0.4282785492159551,
+      "huber_over_gps": 0.4308576450365644
+     },
+     "worst_rmse": {
+      "gps": 3.6748397254915006,
+      "plain": 1.642385061057855,
+      "offset": 1.590580306168635,
+      "huber": 1.6236535341788294
+     },
+     "better_than_gps_count": {
+      "plain": 20,
+      "offset": 20,
+      "huber": 20
+     },
+     "not_converged": {
+      "plain": 0,
+      "offset": 0,
+      "huber": 0
+     },
+     "restarted": {
+      "plain": 1,
+      "offset": 0,
+      "huber": 0
+     }
+    }
+   }
+  }
+ },
+ "grid": {
+  "chosen_k": 20,
+  "rule": "looked-at blocks only",
+  "per_k": {
+   "1": {
+    "median_cost_ratio": 2.648753360632305,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 14.377322819144865,
+     "offset": 3.6909536139662307,
+     "huber": 3.7776853097085854
+    }
+   },
+   "1.5": {
+    "median_cost_ratio": 2.5745542964642962,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 11.08568472353483,
+     "offset": 3.528655304708353,
+     "huber": 3.6386147645414133
+    }
+   },
+   "2": {
+    "median_cost_ratio": 2.4812408790712173,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 8.736753197380176,
+     "offset": 3.337284037230206,
+     "huber": 3.4644695250934974
+    }
+   },
+   "3": {
+    "median_cost_ratio": 2.256201458667449,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 5.984876163722602,
+     "offset": 2.9403413190465493,
+     "huber": 3.0711790092779263
+    }
+   },
+   "5": {
+    "median_cost_ratio": 1.894167117547504,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 3.703193271543351,
+     "offset": 2.304848441906279,
+     "huber": 2.3809768275321432
+    }
+   },
+   "10": {
+    "median_cost_ratio": 1.389609236416104,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 2.078812975702286,
+     "offset": 1.572873321531034,
+     "huber": 1.5936932043177805
+    }
+   },
+   "20": {
+    "median_cost_ratio": 1.0940243541440107,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 1.385441792467129,
+     "offset": 1.223735237154942,
+     "huber": 1.2268909544480835
+    }
+   },
+   "50": {
+    "median_cost_ratio": 0.8890771739514315,
+    "mean_rmse": {
+     "gps": 2.9936254630701584,
+     "plain": 1.2262133234424755,
+     "offset": 1.2161262513253315,
+     "huber": 1.215472580418392
+    }
+   }
+  }
+ },
+ "provenance": {
+  "package": "gtsam",
+  "package_version": "4.3.0",
+  "data_files_sha256": {
+   "KittiEquivBiasedImu.txt": "90264418a69979eccd6d84eb69560225dff544bf6affe353ea37bb70d4ecf38a",
+   "KittiEquivBiasedImu_metadata.txt": "70f51ea40a05f1097484634d60064f16bc1622abcaa872458e555442afa44580",
+   "KittiGps_converted.txt": "aa6f2a1332a40e8cbcd071de650f6b62fc58253e8bef83c8efeb51548dc9102c"
+  },
+  "computing_files_sha256": {
+   "web/kitti.py": "0227be4b7973c1be450f67113c275cad2c308124442f6a26e36e63d595566b8a",
+   "web/matlab/web_real_data.m": "3a79d8191ca0bd5fbd778755dbea7b5fb9cdc6c01402a0f4604aa14fd910982d",
+   "web/matlab/web_run_real.m": "6b7d3be18cb8320f1203462c10f9b24cac17c462410b72971fa3fa827e2cb1d4",
+   "web/matlab/web_real_study_block.m": "b22f007c0a184e8253e89536919bbfa5e683042a47b0381a7fcbdd344e7110c6",
+   "web/matlab/make_real_study.py": "8633f728bc14f69770ed4292e2a5a69c59daaa3a5152a1cd7d4da1876aafae19"
+  },
+  "core_files_sha256": {
+   "README.md": "0c83cf40697118b30f96b14d5821cae3f7065757f8a05aa3caba0c8cfe0f9cc0",
+   "default_config_2d.m": "9abf4fb759d29140b9e032318415b9b494a987ecb2caae335c2607001480699e",
+   "evaluate_2d.m": "d1eff40f4f0db9c3a7d4f23110ec02402c596382bac8d4963e867a4918ada0f0",
+   "filter_imu_2d.m": "e39bf00d502144ad1ef207924bff762c26cd9544461ac8e6755b3e79c86630c8",
+   "fuse_2d.m": "34810924873383864da51ec9fdb7b417a721b9f4a5e4420bb0828bb4c903f9eb",
+   "generate_gps_2d.m": "6049769fb6ed99752df3455c79ad8c623c771b60f9733dfdd8755e81024f9960",
+   "generate_imu_2d.m": "3b434005c0adc0a98e064cc04475726f168b6e383afb6ea6caca0bf79bab81da",
+   "generate_trajectory_2d.m": "e31900ffe21b6e843de91e5171db9d8045878700af5420842b31d8f5ca79573f",
+   "imu_only_2d.m": "dcefa06301407d77a3b3fa497f228fe0a88f8b962ebfd3229504244e52499349",
+   "initial_state_2d.m": "8d53eae98a993e88899934901ee9fbb6f960e82c0c96982813e70fccb6e12a18",
+   "initial_state_robust_2d.m": "7393c68d2165604ebe1d4cbd45a15277cbc1dd1fb711ea252bb0dc56a53e5f0a",
+   "linearize_2d.m": "03bd0e10e3835d59fb8d84ac175fd50ce94f382e03b00396048e421e4783a1d9",
+   "linearize_extra_2d.m": "eb098ea8c4481228dc8b8cee0b94316484c04672a2d60423afc2143d78d5df0c",
+   "linearize_fast_2d.m": "75214f1787687cb79b0763e6ac2ffb30527de21e7a54b7b8d246d7790cb72e94",
+   "make_dataset_2d.m": "b2a811f49c8bb1318301ba75a853511f631515c3afc766456cf5a4a80eb813a1",
+   "plot_result_2d.m": "ddf21178380695a4559ee340b1d2ee163ef8c0e251c76b482eeae0ec2da44a9d",
+   "preintegrate_2d.m": "54caf6617f37d8fe1f7d1623fb70cd88fc2080ee9cd38c55c369cd8e851470f1",
+   "read_csv_2d.m": "aaeacebdc751a421cfda43f9f1a423f53cdc21a1ea8ace99284620d900f88f05",
+   "read_dataset_2d.m": "434d11e9be0882dd01a50c185923f3343c1ccabfdcabd8c3ab08a7221d4153f9",
+   "run_baseline_2d.m": "9b2b223bc1a06232c26703817dc3ae0eb8635913c151a1b202e435a25ba1ec6c",
+   "run_pipeline_2d.m": "62dcd5dd7fdaa9a2fe4ac5badb4ea5a49339df1e6324507b87553ee7526258ff",
+   "sweep_noise_2d.m": "a7c34a14986d867519d3f88997c1b694b6f73e517f7839fab07c7d12dd71ae90",
+   "write_csv_2d.m": "308fa087351d792de4853243d1efb4c0d77762895cc3cf63f6c426abd7858035",
+   "write_dataset_2d.m": "ea5b1040945426a3597feaeb9e23338055c97b2441f870b866606843657516b1"
+  },
+  "settings": {
+   "gps_sigma": 2.12,
+   "filter_type": "butterworth",
+   "filter_cutoff_hz": 5,
+   "max_iterations": 30,
+   "huber_limit": 2.5,
+   "imu_noise_scale": 1
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "noise_stream": "RandStream twister, Seed = mod(seed + 2 + 1e6*start_s, 2^32), randn(M, 2) * gps_sigma",
+  "k_rule": "median of final cost / (n/2) of the offset method without Huber on the looked-at blocks, nearest to 1 on a log scale; the reference is not used",
+  "time_origin": "t0 = first IMU row after the hole of 1.92 s"
+ },
+ "axis_checks": {
+  "seconds_used": 448,
+  "ax_against_speed_change": {
+   "correlation": 0.9901783249283009,
+   "slope": 1.0304212508445258
+  },
+  "ay_against_speed_times_turn_rate": {
+   "correlation": 0.9591223246980022,
+   "slope": 1.045734929332227
+  },
+  "turn_rate_against_course_change": {
+   "correlation": 0.9866942897681715,
+   "slope": 0.9890614569978714
+  }
+ }
+}

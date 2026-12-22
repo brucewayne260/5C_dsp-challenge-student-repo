@@ -1,0 +1,698 @@
+{
+ "parameters": [
+  {
+   "key": "path_type",
+   "group": "path",
+   "name": "Hình đường đi",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "figure8",
+     "label": "Hình số 8"
+    },
+    {
+     "value": "circle",
+     "label": "Hình tròn"
+    },
+    {
+     "value": "line",
+     "label": "Đường thẳng"
+    }
+   ],
+   "default": "figure8",
+   "only_when": null,
+   "help": "Xe chạy theo hình nào.",
+   "doc": "/documentation/quy-dao-chuan",
+   "source": null
+  },
+  {
+   "key": "half_width_m",
+   "group": "path",
+   "name": "Nửa bề rộng đường đi",
+   "unit": "m",
+   "type": "number",
+   "min": 10,
+   "max": 200,
+   "step": 5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 50,
+   "only_when": null,
+   "help": "Số lớn thì đường rộng hơn và xe chạy nhanh hơn.",
+   "doc": "/documentation/quy-dao-chuan",
+   "source": null
+  },
+  {
+   "key": "lap_time_s",
+   "group": "path",
+   "name": "Thời gian một vòng",
+   "unit": "s",
+   "type": "number",
+   "min": 20,
+   "max": 180,
+   "step": 5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 60,
+   "only_when": null,
+   "help": "Số nhỏ thì xe chạy nhanh và cua gắt hơn.",
+   "doc": "/documentation/quy-dao-chuan",
+   "source": null
+  },
+  {
+   "key": "duration_s",
+   "group": "path",
+   "name": "Thời gian chạy",
+   "unit": "s",
+   "type": "number",
+   "min": 20,
+   "max": 180,
+   "step": 5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 60,
+   "only_when": null,
+   "help": "Xe chạy trong bao lâu.",
+   "doc": "/documentation/quy-dao-chuan",
+   "source": null
+  },
+  {
+   "key": "seed",
+   "group": "path",
+   "name": "Hạt giống ngẫu nhiên (seed)",
+   "unit": "",
+   "type": "integer",
+   "min": 0,
+   "max": 4294967294,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 42,
+   "only_when": null,
+   "help": "Cùng seed thì nhiễu giống hệt; đổi seed là một lần thử khác.",
+   "doc": "/documentation/du-lieu-va-tham-so",
+   "source": null
+  },
+  {
+   "key": "imu_hz",
+   "group": "imu",
+   "name": "Tần số đọc IMU",
+   "unit": "Hz",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": 25,
+     "label": "25"
+    },
+    {
+     "value": 50,
+     "label": "50"
+    },
+    {
+     "value": 100,
+     "label": "100"
+    },
+    {
+     "value": 200,
+     "label": "200"
+    }
+   ],
+   "default": 50,
+   "only_when": null,
+   "help": "IMU đo bao nhiêu lần mỗi giây.",
+   "doc": "/documentation/imu-va-nhieu-trang",
+   "source": {
+    "label": "Đề bài (baseline.txt)",
+    "url": null,
+    "page": null
+   }
+  },
+  {
+   "key": "accel_density",
+   "group": "imu",
+   "name": "Mật độ nhiễu gia tốc kế",
+   "unit": "µg/√Hz",
+   "type": "number",
+   "min": 0,
+   "max": 40000,
+   "step": 1,
+   "scale": "log",
+   "log_min": 10,
+   "choices": null,
+   "default": 400,
+   "only_when": null,
+   "help": "Số lớn thì gia tốc đo được rung nhiều hơn.",
+   "doc": "/documentation/imu-va-nhieu-trang",
+   "source": {
+    "label": "Datasheet MPU-6000/6050 bản 3.2",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "page": "trang 12 và 13"
+   }
+  },
+  {
+   "key": "gyro_density",
+   "group": "imu",
+   "name": "Mật độ nhiễu con quay",
+   "unit": "°/s/√Hz",
+   "type": "number",
+   "min": 0,
+   "max": 0.5,
+   "step": 0.0001,
+   "scale": "log",
+   "log_min": 0.0001,
+   "choices": null,
+   "default": 0.005,
+   "only_when": null,
+   "help": "Số lớn thì tốc độ quay đo được rung nhiều hơn.",
+   "doc": "/documentation/imu-va-nhieu-trang",
+   "source": {
+    "label": "Datasheet MPU-6000/6050 bản 3.2",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "page": "trang 12 và 13"
+   }
+  },
+  {
+   "key": "gps_hz",
+   "group": "gps",
+   "name": "Tần số đọc GPS",
+   "unit": "Hz",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 5,
+     "label": "5"
+    },
+    {
+     "value": 10,
+     "label": "10"
+    }
+   ],
+   "default": 2,
+   "only_when": null,
+   "help": "GPS đo bao nhiêu lần mỗi giây.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": {
+    "label": "Đề bài (baseline.txt)",
+    "url": null,
+    "page": null
+   }
+  },
+  {
+   "key": "gps_sigma",
+   "group": "gps",
+   "name": "Nhiễu GPS mỗi trục (sigma)",
+   "unit": "m",
+   "type": "number",
+   "min": 0.05,
+   "max": 30,
+   "step": 0.05,
+   "scale": "log",
+   "log_min": null,
+   "choices": null,
+   "default": 2.123322575165619,
+   "only_when": null,
+   "help": "Số lớn thì điểm GPS văng xa vị trí thật hơn.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": {
+    "label": "u-blox NEO-M8 product summary (CEP 2.5 m, đổi ra sigma)",
+    "url": "https://cdn.shopify.com/s/files/1/1560/1473/files/NEO-M8_ProductSummary_UBX-16000345.pdf",
+    "page": "trang 2"
+   }
+  },
+  {
+   "key": "filter_type",
+   "group": "filter",
+   "name": "Loại bộ lọc",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "none",
+     "label": "Không lọc"
+    },
+    {
+     "value": "moving_average",
+     "label": "Trung bình trượt"
+    },
+    {
+     "value": "fir",
+     "label": "FIR"
+    },
+    {
+     "value": "butterworth",
+     "label": "Butterworth"
+    }
+   ],
+   "default": "butterworth",
+   "only_when": null,
+   "help": "Cách làm mượt số đo IMU trước khi dùng.",
+   "doc": "/documentation/loc-nhieu",
+   "source": null
+  },
+  {
+   "key": "filter_cutoff_hz",
+   "group": "filter",
+   "name": "Tần số cắt",
+   "unit": "Hz",
+   "type": "number",
+   "min": 0.5,
+   "max": 20,
+   "step": 0.5,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 5,
+   "only_when": {
+    "key": "filter_type",
+    "values": [
+     "fir",
+     "butterworth"
+    ]
+   },
+   "help": "Bỏ bớt dao động nhanh hơn mức này (dùng cho FIR và Butterworth).",
+   "doc": "/documentation/loc-nhieu",
+   "source": null
+  },
+  {
+   "key": "filter_window",
+   "group": "filter",
+   "name": "Cửa sổ trung bình trượt",
+   "unit": "mẫu",
+   "type": "integer",
+   "min": 1,
+   "max": 51,
+   "step": 2,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 5,
+   "only_when": {
+    "key": "filter_type",
+    "values": [
+     "moving_average"
+    ]
+   },
+   "help": "Số mẫu lấy trung bình, là số lẻ (chỉ dùng cho trung bình trượt).",
+   "doc": "/documentation/loc-nhieu",
+   "source": null
+  },
+  {
+   "key": "believed_imu_noise",
+   "group": "solver",
+   "name": "Nhiễu IMU mà thuật toán tin",
+   "unit": "lần",
+   "type": "number",
+   "min": 0.1,
+   "max": 10,
+   "step": 0.1,
+   "scale": "log",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "So với nhiễu thật: 1 là biết đúng; 0.1 là tưởng IMU tốt gấp mười lần.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "believed_gps_noise",
+   "group": "solver",
+   "name": "Nhiễu GPS mà thuật toán tin",
+   "unit": "lần",
+   "type": "number",
+   "min": 0.1,
+   "max": 10,
+   "step": 0.1,
+   "scale": "log",
+   "log_min": null,
+   "choices": null,
+   "default": 1,
+   "only_when": null,
+   "help": "So với nhiễu thật: 1 là biết đúng; 0.1 là tưởng GPS tốt gấp mười lần.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "max_iterations",
+   "group": "solver",
+   "name": "Số vòng lặp tối đa",
+   "unit": "vòng",
+   "type": "integer",
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 30,
+   "only_when": null,
+   "help": "Bộ giải được sửa nhiều nhất bấy nhiêu lần.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "offset_ax",
+   "group": "hard",
+   "name": "Độ lệch gia tốc kế, trục x (tới)",
+   "unit": "mg",
+   "type": "number",
+   "min": -50,
+   "max": 50,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "Số đo gia tốc dọc xe luôn lệch đi chừng này. 1 mg là một phần nghìn gia tốc trọng trường.",
+   "doc": "/documentation/imu-va-nhieu-trang",
+   "source": {
+    "label": "Datasheet MPU-6000/6050 bản 3.2",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "page": "trang 13"
+   }
+  },
+  {
+   "key": "offset_ay",
+   "group": "hard",
+   "name": "Độ lệch gia tốc kế, trục y (trái)",
+   "unit": "mg",
+   "type": "number",
+   "min": -50,
+   "max": 50,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "Số đo gia tốc ngang xe luôn lệch đi chừng này.",
+   "doc": "/documentation/imu-va-nhieu-trang",
+   "source": {
+    "label": "Datasheet MPU-6000/6050 bản 3.2",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "page": "trang 13"
+   }
+  },
+  {
+   "key": "offset_gyro",
+   "group": "hard",
+   "name": "Độ lệch con quay",
+   "unit": "°/s",
+   "type": "number",
+   "min": -5,
+   "max": 5,
+   "step": 0.05,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "Số đo tốc độ quay luôn lệch đi chừng này.",
+   "doc": "/documentation/imu-va-nhieu-trang",
+   "source": {
+    "label": "Datasheet MPU-6000/6050 bản 3.2",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "page": "trang 12"
+   }
+  },
+  {
+   "key": "estimate_offset",
+   "group": "hard",
+   "name": "Chữa: ước lượng độ lệch IMU",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "off",
+     "label": "Tắt"
+    },
+    {
+     "value": "on",
+     "label": "Bật"
+    }
+   ],
+   "default": "off",
+   "only_when": null,
+   "help": "Thuật toán tìm luôn ba độ lệch cùng với đường đi.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "gap_start_s",
+   "group": "hard",
+   "name": "Mất GPS từ giây",
+   "unit": "s",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 20,
+   "only_when": null,
+   "help": "Lúc GPS bắt đầu mất tín hiệu.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": null
+  },
+  {
+   "key": "gap_length_s",
+   "group": "hard",
+   "name": "Mất GPS trong",
+   "unit": "s",
+   "type": "number",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "GPS mất bao lâu; 0 là không mất.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": null
+  },
+  {
+   "key": "wrong_share",
+   "group": "hard",
+   "name": "Tỉ lệ số đọc GPS sai",
+   "unit": "%",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 0,
+   "only_when": null,
+   "help": "Bao nhiêu phần trăm số đọc GPS bị đẩy đi rất xa.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": null
+  },
+  {
+   "key": "wrong_min_m",
+   "group": "hard",
+   "name": "Số đọc sai lệch ít nhất",
+   "unit": "m",
+   "type": "number",
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 15,
+   "only_when": null,
+   "help": "Quãng lệch nhỏ nhất của một số đọc sai.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": null
+  },
+  {
+   "key": "wrong_max_m",
+   "group": "hard",
+   "name": "Số đọc sai lệch nhiều nhất",
+   "unit": "m",
+   "type": "number",
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 40,
+   "only_when": null,
+   "help": "Quãng lệch lớn nhất của một số đọc sai.",
+   "doc": "/documentation/gps-va-nhieu",
+   "source": null
+  },
+  {
+   "key": "huber",
+   "group": "hard",
+   "name": "Chữa: Huber",
+   "unit": "",
+   "type": "choice",
+   "min": null,
+   "max": null,
+   "step": null,
+   "scale": "linear",
+   "log_min": null,
+   "choices": [
+    {
+     "value": "off",
+     "label": "Tắt"
+    },
+    {
+     "value": "on",
+     "label": "Bật"
+    }
+   ],
+   "default": "off",
+   "only_when": null,
+   "help": "Số đọc GPS ở quá xa chỉ kéo đường đi với một lực không đổi.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  },
+  {
+   "key": "huber_limit",
+   "group": "hard",
+   "name": "Ngưỡng Huber",
+   "unit": "sigma",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "scale": "linear",
+   "log_min": null,
+   "choices": null,
+   "default": 2.5,
+   "only_when": {
+    "key": "huber",
+    "values": [
+     "on"
+    ]
+   },
+   "help": "Xa hơn bấy nhiêu lần nhiễu GPS thì bị coi là đáng ngờ.",
+   "doc": "/documentation/bo-giai",
+   "source": null
+  }
+ ],
+ "groups": [
+  {
+   "key": "path",
+   "title": "Đường đi"
+  },
+  {
+   "key": "imu",
+   "title": "IMU"
+  },
+  {
+   "key": "gps",
+   "title": "GPS"
+  },
+  {
+   "key": "filter",
+   "title": "Bộ lọc"
+  },
+  {
+   "key": "solver",
+   "title": "Bộ giải"
+  },
+  {
+   "key": "hard",
+   "title": "Tình huống khó"
+  }
+ ],
+ "sets": [
+  {
+   "key": "mpu6050",
+   "title": "MPU-6050",
+   "values": {
+    "accel_density": 400,
+    "gyro_density": 0.005
+   },
+   "source": {
+    "label": "Datasheet MPU-6000/6050 bản 3.2",
+    "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+    "page": "trang 12 và 13"
+   }
+  },
+  {
+   "key": "bmi088",
+   "title": "Bosch BMI088",
+   "values": {
+    "accel_density": 175,
+    "gyro_density": 0.014
+   },
+   "source": {
+    "label": "Datasheet Bosch BMI088",
+    "url": "https://cdn.sparkfun.com/assets/c/c/e/4/7/BMI088_Datasheet.pdf",
+    "page": "trang 8 và 9"
+   }
+  },
+  {
+   "key": "adis16448",
+   "title": "EuRoC (ADIS16448)",
+   "values": {
+    "accel_density": 203.9,
+    "gyro_density": 0.00974
+   },
+   "source": {
+    "label": "EuRoC, file thông số IMU ADIS16448 (bản sao)",
+    "url": "https://docs.rs/crate/euroc/latest/source/test_data/imu0/sensor.yaml",
+    "page": "sensor.yaml"
+   }
+  },
+  {
+   "key": "imu_re_tuan2",
+   "group": "hard",
+   "title": "IMU rẻ như tuần 2",
+   "values": {
+    "offset_ax": 15,
+    "offset_ay": -10,
+    "offset_gyro": 0.25
+   },
+   "source": null
+  }
+ ]
+}

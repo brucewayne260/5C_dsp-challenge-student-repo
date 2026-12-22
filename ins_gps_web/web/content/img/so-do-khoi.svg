@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 754" width="720" height="754" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>Sơ đồ khối của hệ thống</title>
+<desc>Nguồn tín hiệu tạo đường thật, số đo IMU và GPS. Phần xử lý lọc nhiễu, đoán trạng thái ban đầu, gộp số đo IMU, lập factor graph và giải. Phần chấm điểm so kết quả với đường thật.</desc>
+<rect width="720" height="754" fill="#ffffff"/>
+<rect x="10" y="10" width="700" height="190" rx="10" fill="#f6f7fa" stroke="#e2e6ee" stroke-width="2"/>
+<text x="30" y="44" font-size="23" fill="#0b6e6e" text-anchor="start" font-weight="600">Nguồn tín hiệu</text>
+<rect x="210" y="56" width="300" height="56" rx="10" fill="#ffffff" stroke="#2f3b4c" stroke-width="2"/>
+<text x="360" y="92" font-size="22" fill="#1d2433" text-anchor="middle">1. Tạo đường thật</text>
+<rect x="60" y="130" width="260" height="56" rx="10" fill="#ffffff" stroke="#7b4fc9" stroke-width="2"/>
+<text x="190" y="166" font-size="22" fill="#1d2433" text-anchor="middle">2. IMU + nhiễu</text>
+<rect x="400" y="130" width="260" height="56" rx="10" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+<text x="530" y="166" font-size="22" fill="#1d2433" text-anchor="middle">3. GPS + nhiễu</text>
+<path d="M270 112 L217.7 127.7" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M210 130 L222.8 132.1 L219.6 121.2 Z" fill="#5b6577"/>
+<path d="M450 112 L502.3 127.7" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M510 130 L500.4 121.2 L497.2 132.1 Z" fill="#5b6577"/>
+<rect x="10" y="230" width="700" height="362" rx="10" fill="#f6f7fa" stroke="#e2e6ee" stroke-width="2"/>
+<text x="30" y="264" font-size="23" fill="#0b6e6e" text-anchor="start" font-weight="600">Xử lý tín hiệu</text>
+<rect x="60" y="280" width="260" height="56" rx="10" fill="#ffffff" stroke="#7b4fc9" stroke-width="2"/>
+<text x="190" y="316" font-size="22" fill="#1d2433" text-anchor="middle">4. Lọc nhiễu</text>
+<rect x="400" y="280" width="260" height="56" rx="10" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+<text x="530" y="316" font-size="22" fill="#1d2433" text-anchor="middle">5. Đoán ban đầu</text>
+<rect x="60" y="356" width="260" height="56" rx="10" fill="#ffffff" stroke="#7b4fc9" stroke-width="2"/>
+<text x="190" y="392" font-size="22" fill="#1d2433" text-anchor="middle">6. Gộp 25 bước</text>
+<rect x="210" y="432" width="300" height="56" rx="10" fill="#ffffff" stroke="#0b6e6e" stroke-width="2"/>
+<text x="360" y="468" font-size="22" fill="#1d2433" text-anchor="middle">7. Factor graph</text>
+<rect x="210" y="512" width="300" height="56" rx="10" fill="#ffffff" stroke="#d9660a" stroke-width="2"/>
+<text x="360" y="548" font-size="22" fill="#1d2433" text-anchor="middle">8. Bộ giải</text>
+<path d="M190 186 L190.0 272.0" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M190 280 L195.7 268.3 L184.3 268.3 Z" fill="#5b6577"/>
+<path d="M530 186 L530.0 272.0" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M530 280 L535.7 268.3 L524.3 268.3 Z" fill="#5b6577"/>
+<path d="M190 336 L190.0 348.0" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M190 356 L195.7 344.3 L184.3 344.3 Z" fill="#5b6577"/>
+<path d="M190 412 L262.2 430.1" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M270 432 L260.0 423.7 L257.3 434.6 Z" fill="#5b6577"/>
+<path d="M530 336 L455.1 425.9" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M450 432 L461.8 426.6 L453.1 419.4 Z" fill="#5b6577"/>
+<path d="M360 488 L360.0 504.0" fill="none" stroke="#5b6577" stroke-width="3" /><path d="M360 512 L365.7 500.3 L354.3 500.3 Z" fill="#5b6577"/>
+<rect x="10" y="622" width="700" height="120" rx="10" fill="#f6f7fa" stroke="#e2e6ee" stroke-width="2"/>
+<text x="30" y="656" font-size="23" fill="#0b6e6e" text-anchor="start" font-weight="600">Chấm điểm</text>
+<rect x="210" y="670" width="300" height="56" rx="10" fill="#ffffff" stroke="#2f3b4c" stroke-width="2"/>
+<text x="360" y="706" font-size="22" fill="#1d2433" text-anchor="middle">9. So với đường thật</text>
+<path d="M360 568 L360.0 662.0" fill="none" stroke="#d9660a" stroke-width="3" /><path d="M360 670 L365.7 658.3 L354.3 658.3 Z" fill="#d9660a"/>
+<path d="M510 84 L690 84 L690 698 L524 698" fill="none" stroke="#2f3b4c" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M530 698 L518.0 698.0" fill="none" stroke="#2f3b4c" stroke-width="2" /><path d="M510 698 L521.7 703.7 L521.7 692.3 Z" fill="#2f3b4c"/>
+</svg>

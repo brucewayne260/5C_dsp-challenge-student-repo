@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="'Segoe UI', system-ui, sans-serif" role="img">
+<title>Trục bản đồ và trục xe</title>
+<desc>Trục bản đồ cố định ở góc dưới trái; trục xe quay theo đầu xe, lệch góc theta so với hướng Đông.</desc>
+<rect width="720" height="340" fill="#ffffff"/>
+<path d="M60 290 L182 290" fill="none" stroke="#1d2433" stroke-width="3" /><path d="M190 290 L178.3 284.3 L178.3 295.7 Z" fill="#1d2433"/>
+<path d="M60 290 L60 168" fill="none" stroke="#1d2433" stroke-width="3" /><path d="M60 160 L54.3 171.7 L65.7 171.7 Z" fill="#1d2433"/>
+<text x="195" y="320" font-size="23" fill="#1d2433" text-anchor="middle">x: Đông</text>
+<text x="70" y="145" font-size="23" fill="#1d2433" text-anchor="middle">y: Bắc</text>
+<path d="M437.6 162.5 L397.7 153.3 L332.7 190.8 L360.7 239.2 L425.7 201.7 Z" fill="#f6f7fa" stroke="#2f3b4c" stroke-width="3"/>
+<path d="M390 190 L547.6 99" fill="none" stroke="#d9660a" stroke-width="5" /><path d="M554.5 95 L541.6 96 L547.2 105.7 Z" fill="#d9660a"/>
+<path d="M390 190 L329 84.3" fill="none" stroke="#7b4fc9" stroke-width="5" /><path d="M325 77.4 L326 90.4 L335.7 84.7 Z" fill="#7b4fc9"/>
+<path d="M390 190 L580 190" fill="none" stroke="#5b6577" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M500 190 A110 110 0 0 0 485.3 135" fill="none" stroke="#1d2433" stroke-width="2" />
+<text x="525" y="168" font-size="28" fill="#1d2433" text-anchor="middle">θ</text>
+<text x="600" y="75" font-size="23" fill="#d9660a" text-anchor="middle">x xe: phía trước</text>
+<text x="300" y="45" font-size="23" fill="#7b4fc9" text-anchor="middle">y xe: bên trái</text>
+</svg>

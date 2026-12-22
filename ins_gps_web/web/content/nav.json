@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {"title": "Bắt đầu", "items": [
+      {"title": "Giới thiệu", "path": "/gioi-thieu"},
+      {"title": "Quickstart", "path": "/quickstart"}
+    ]},
+    {"title": "Tìm hiểu", "items": [
+      {"title": "Documentation", "path": "/documentation", "children": [
+        {"title": "Bức tranh chung", "path": "/documentation/buc-tranh-chung"},
+        {"title": "Hệ trục và trạng thái của xe", "path": "/documentation/he-truc-va-trang-thai"},
+        {"title": "Quỹ đạo chuẩn", "path": "/documentation/quy-dao-chuan"},
+        {"title": "IMU và nhiễu trắng", "path": "/documentation/imu-va-nhieu-trang"},
+        {"title": "GPS và nhiễu", "path": "/documentation/gps-va-nhieu"},
+        {"title": "Chỉ dùng IMU", "path": "/documentation/chi-dung-imu"},
+        {"title": "Lọc nhiễu bằng bộ lọc số", "path": "/documentation/loc-nhieu"},
+        {"title": "Gộp số đo IMU", "path": "/documentation/gop-so-do-imu"},
+        {"title": "Factor graph", "path": "/documentation/factor-graph"},
+        {"title": "Bộ giải", "path": "/documentation/bo-giai"},
+        {"title": "Chấm điểm", "path": "/documentation/cham-diem"},
+        {"title": "Dữ liệu và bảng tham số", "path": "/documentation/du-lieu-va-tham-so"},
+        {"title": "Khi cảm biến có lỗi", "path": "/documentation/khi-cam-bien-co-loi"},
+        {"title": "Mở rộng 3D", "path": "/documentation/mo-rong-3d"}
+      ]},
+      {"title": "Mô phỏng", "path": "/mo-phong"}
+    ]},
+    {"title": "Tra cứu", "items": [
+      {"title": "Glossary", "path": "/glossary"}
+    ]}
+  ]
+}
