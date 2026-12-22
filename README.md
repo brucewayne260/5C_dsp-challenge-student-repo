@@ -84,4 +84,3 @@ Kiểm thử, gõ ở thư mục dự án:
 ```matlab
 addpath('ins_gps_2d'); assertSuccess(runtests('ins_gps_2d/tests'))
 ```
-```
