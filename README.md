@@ -16,7 +16,7 @@ Môi trường có tên `ins_gps`. `CHAY_WEB.bat` tự tìm môi trường này 
 
 ## Chạy
 
-Vào thư mục [ins_gps_web](ins_gps_web) bấm đúp `CHAY_WEB.bat`, hoặc gõ trong cửa sổ lệnh:
+Vào thư mục [ins_gps_web](ins_gps_web), bấm đúp `CHAY_WEB.bat`, hoặc gõ trong cửa sổ lệnh:
 
 | Lệnh | Việc làm |
 |---|---|
@@ -45,7 +45,7 @@ Ngoài ra:
 
 ## Thư mục
 
-Danh sách các thư mục trong [ins_gps_web](ins_gps_web)
+Danh sách các thư mục trong [ins_gps_web](ins_gps_web):
 
 | Thư mục hoặc file | Nội dung |
 |---|---|
