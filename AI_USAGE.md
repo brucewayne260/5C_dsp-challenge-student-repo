@@ -27,4 +27,4 @@ The following declaration must be confirmed by the team representative after the
 The team confirms that all submitted source code, data, results, and reasoning have been checked, understood, and can be explained during the presentation and individual questioning.
 
 Team representative: Đào Nguyên Minh Vũ  
-Last updated: [TO FILL: YYYY-MM-DD]
+Last updated: [23/12/2026]
