@@ -45,12 +45,37 @@ def lla2enu(lla, lla0):
     return (re @ d.T).T
 
 
+def associate_gps(t_imu, t_gps, offset, fs):
+    """Gán mỗi lần đo GPS cho mẫu IMU gần nhất (dùng chung cho bộ giải và bộ kiểm tra).
+
+    Giờ GPS đã sửa = t_gps - offset (offset là độ trễ mà dữ liệu tự khai báo; 0 nếu không khai báo).
+    Bỏ lần đo nếu nằm ngoài khoảng thời gian của IMU hoặc cách mẫu gần nhất hơn nửa chu kỳ 0.5/fs.
+    Hai lần đo rơi vào cùng một mẫu: giữ lần đo đầu, bỏ lần sau. Cách đúng nửa chu kỳ: lấy mẫu trước.
+    Trả về (sample, snap): sample[j] = chỉ số mẫu IMU của lần đo j, hoặc -1 nếu bị bỏ; snap[j] = |giờ mẫu - giờ GPS đã sửa|.
+    """
+    t_imu, t_gps = np.asarray(t_imu, float), np.asarray(t_gps, float)
+    half = 0.5 / fs
+    tol = 1e-9 / fs                                  # sai số làm tròn của số thực
+    tc = t_gps - offset
+    right = np.clip(np.searchsorted(t_imu, tc), 1, len(t_imu) - 1) if len(t_imu) > 1 else np.zeros(len(tc), int)
+    left = np.maximum(right - 1, 0)
+    use_right = np.abs(t_imu[right] - tc) < np.abs(t_imu[left] - tc)   # hòa: lấy mẫu trước
+    near = np.where(use_right, right, left)
+    snap = np.abs(t_imu[near] - tc)
+    ok = (snap <= half + tol) & (tc >= t_imu[0] - tol) & (tc <= t_imu[-1] + tol)
+    sample = np.full(len(tc), -1, int)
+    taken = set()
+    for j in range(len(tc)):
+        if ok[j] and int(near[j]) not in taken:
+            sample[j] = near[j]
+            taken.add(int(near[j]))
+    return sample, snap
+
+
 def load(folder):
     cfg = json.load(open(os.path.join(folder, "config.json"), encoding="utf-8"))
     imu = _csv(os.path.join(folder, "imu.csv"))
     gps = _csv(os.path.join(folder, "gps.csv"))
-    gt = _csv(os.path.join(folder, "ground_truth.csv"))
-    gps_truth = _csv(os.path.join(folder, "gps_truth.csv"))
     g = cfg["gps"]
     noise = IMU_GRADES[cfg["imuGrade"]]
 
@@ -62,13 +87,21 @@ def load(folder):
         gps_sigma=np.array([np.hypot(g["sigmaH"], g["corrSigmaH"])] * 2 + [np.hypot(g["sigmaV"], g["corrSigmaV"])]),
         lever=np.array(g["leverArm"], float),
         imu_grade=cfg["imuGrade"], imu_noise=noise,
+        gps_time_offset=float(g.get("timeOffset", 0.0)),   # độ trễ giờ GPS mà dữ liệu khai báo (không khai báo = 0)
     )
-    truth = SimpleNamespace(
-        t=gt[:, 0], p=gt[:, 1:4], v=gt[:, 4:7], eul=np.deg2rad(gt[:, 7:10]), q=gt[:, 10:14],
-        bias_acc=gt[:, 14:17], bias_gyro=gt[:, 17:20],
-        outages=np.array(g["outages"], float).reshape(-1, 2),   # chỉ để chấm "lúc mất GPS"
-        gps_is_outlier=gps_truth[:, 4].astype(bool),
-    )
+    # Phần chấm điểm là tùy chọn: thiếu ground_truth.csv thì truth = None (bộ giải vẫn chạy được).
+    # Thiếu riêng gps_truth.csv thì chỉ không biết số đo GPS nào sai: gps_is_outlier = None.
+    truth = None
+    gt_path = os.path.join(folder, "ground_truth.csv")
+    if os.path.exists(gt_path):
+        gt = _csv(gt_path)
+        gt_gps = os.path.join(folder, "gps_truth.csv")
+        truth = SimpleNamespace(
+            t=gt[:, 0], p=gt[:, 1:4], v=gt[:, 4:7], eul=np.deg2rad(gt[:, 7:10]), q=gt[:, 10:14],
+            bias_acc=gt[:, 14:17], bias_gyro=gt[:, 17:20],
+            outages=np.array(g["outages"], float).reshape(-1, 2),   # chỉ để chấm "lúc mất GPS"
+            gps_is_outlier=_csv(gt_gps)[:, 4].astype(bool) if os.path.exists(gt_gps) else None,
+        )
     fs = int(round(1 / np.median(np.diff(sensor.t_imu))))
     return SimpleNamespace(name=os.path.basename(os.path.normpath(folder)), folder=folder, fs=fs,
                            sensor=sensor, truth=truth, cfg=cfg)

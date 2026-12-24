@@ -1,0 +1,48 @@
+{
+  "name": "cheap_imu_moving_start",
+  "seed": 5003,
+  "sampling_rate": {
+    "imu_hz": 50,
+    "gps_hz": 2
+  },
+  "noise": {
+    "type": "white",
+    "accel_sigma": 0.027746870093760128,
+    "gyro_sigma": 0.00061706707474421755,
+    "gps_sigma": 2.1233225751656191,
+    "accel_noise_density": 0.003924,
+    "gyro_noise_density": 8.7266462599716482E-5
+  },
+  "accel_noise_std": 0.027746870093760128,
+  "gyro_noise_std": 0.00061706707474421755,
+  "gps_noise_std": 2.1233225751656191,
+  "frame": {
+    "accel": "vehicle",
+    "x": "forward",
+    "y": "left",
+    "theta": "counter-clockwise from x axis"
+  },
+  "units": {
+    "t": "s",
+    "position": "m",
+    "velocity": "m/s",
+    "accel": "m/s^2",
+    "gyro": "rad/s",
+    "theta": "rad"
+  },
+  "sensor_spec": {
+    "imu_reference": "MPU-6000/6050 rev 3.2",
+    "accel_zero_g_tolerance_mg": 50,
+    "gyro_initial_zro_tolerance_dps": 20,
+    "gps_reference": "u-blox NEO-M8",
+    "gps_cep_m": 2.5
+  },
+  "challenge": {
+    "scenario": "cheap_imu_moving_start",
+    "effects": [
+      "moving_start",
+      "imu_constant_bias",
+      "imu_gyro_bias_drift"
+    ]
+  }
+}

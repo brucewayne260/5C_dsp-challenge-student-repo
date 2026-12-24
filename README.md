@@ -53,14 +53,17 @@ Ghi chú:
 ├── configs/project.yaml          # cấu hình chạy và phiên bản giao diện
 ├── docs/                         # mô hình, giao diện, cách dùng; hai tài liệu chi tiết (md + pdf) và khung LaTeX
 ├── src/
-│   ├── data_generator/           # baseline/ (2D, MATLAB)   advanced/ (3D, MATLAB)
+│   ├── data_generator/           # baseline/ (2D, MATLAB)   advanced/ (3D, MATLAB)   challenge/ (5 bộ thử thách 2D)
 │   ├── algorithm/                # baseline/ (2D, MATLAB)   advanced/ (3D, Python + GTSAM, MATLAB cơ bản)
-│   └── evaluator/                # evaluate_2d.m, sweep_noise_2d.m, metrics.py
-├── tests/matlab/                 # kiểm thử MATLAB của bản 2D
-├── data/                         # baseline/ (2D)   advanced/ (4 kịch bản 3D)   tests/
+│   └── evaluator/                # evaluate_2d.m, sweep_noise_2d.m, metrics.py; kiểm tra dữ liệu và chạy thử thách:
+│                                 #   validate_dataset_2d.m, run_challenge_2d.m, validate_dataset_3d.py, run_challenge_3d.py
+├── tests/matlab/                 # kiểm thử MATLAB của bản 2D (thư mục foreign/ cần dữ liệu ngoài kho)
+├── tests/python/                 # kiểm thử Python của bộ chạy thử thách 3D
+├── data/                         # baseline/ (2D)   advanced/ (4 kịch bản 3D)   challenge/ (5 bộ thử thách 2D)   tests/
 ├── artifacts/                    # kết quả đã chạy, mỗi nơi có ghi cách tạo ra
-├── reports/                      # báo cáo bản 3D
-├── tools/scan_package.py         # quét kho trước khi nộp
+│                                 #   challenge/ (kết quả trên bộ thử thách)   2d-multi-seed/ (bảng CSV nhiều hạt giống)
+├── reports/                      # báo cáo bản 3D, thử chéo giữa các nhóm, báo cáo cuối
+├── tools/                        # scan_package.py (quét kho trước khi nộp), export_multi_seed.py
 ├── web/                          # trang web: static/ content/ matlab/ sample/ tests/ tools/ và các file Python
 ├── slides/, logs/                # theo khung của giảng viên
 ```
@@ -77,6 +80,27 @@ src/data_generator  ->  data/  ->  src/algorithm  ->  kết quả (artifacts/)  
 4. Trang web `web/` gọi chính các hàm MATLAB của ba phần trên (qua `web/matlab/`) và vẽ kết quả; không có bản sao riêng của mã tính toán.
 
 Mỗi thư mục có một README ngắn nói rõ nội dung và cách chạy.
+
+## Dữ liệu thử thách và thử chéo
+
+Nhóm tự sinh năm bộ dữ liệu thử thách 2D (`urban_canyon`, `city_stop_and_turn`, `cheap_imu_moving_start`, `gps_timing`, `combined`) theo định dạng chung 2D. Mô tả từng bộ, nguồn tham số và cách sinh: [data/challenge/README.md](data/challenge/README.md). Dữ liệu của các nhóm khác không được lưu trong kho này.
+
+Chạy thuật toán 2D trên một thư mục bất kỳ có `imu.csv`, `gps.csv` (và tùy chọn `ground_truth.csv`, `metadata.json`). Trong MATLAB, ở thư mục gốc của kho:
+
+```matlab
+addpath('src/data_generator/baseline', 'src/algorithm/baseline', 'src/evaluator');
+result = run_challenge_2d('data/challenge/team-5C/urban_canyon', 'artifacts/challenge/team-5C/urban_canyon');
+```
+
+Hàm kiểm tra dữ liệu (`validate_dataset_2d`), chạy hai cấu hình cố định (`plain`, `remedies`) và ghi `result.json`, `estimate.csv`, `trajectory.png`. Chi tiết các kiểm tra: [src/evaluator/README.md](src/evaluator/README.md).
+
+Chạy bộ ước lượng 3D trên một thư mục dữ liệu 3D theo định dạng của nhóm 5A, 5C hoặc 5B (không phải bốn kịch bản `dataset.mat` trong `data/advanced/`), trong môi trường `ins_gps`, ở thư mục gốc của kho:
+
+```text
+python src/evaluator/run_challenge_3d.py <thư mục dữ liệu> --out <thư mục kết quả>
+```
+
+Kết quả của nhóm trên năm bộ thử thách nằm ở [artifacts/challenge/team-5C/](artifacts/challenge/team-5C/). Báo cáo thử chéo giữa các nhóm: [reports/cross-team-testing.md](reports/cross-team-testing.md). Báo cáo cuối: [reports/final-report.md](reports/final-report.md). Bảng CSV của các nghiên cứu nhiều hạt giống: [artifacts/2d-multi-seed/](artifacts/2d-multi-seed/README.md).
 
 ## Kiểm thử
 

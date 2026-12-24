@@ -2,13 +2,16 @@ project:
   name: "DSP Challenge"
   group_id: "5C"
   topic: "Factor-Graph INS/GPS Fusion"
-  interface_version: "0.1.0"
+  interface_version: "0.2.0"          # khớp docs/interface.md, phiên bản 0.2
 
 runtime:
   language: "MATLAB (2D baseline), Python with GTSAM (3D advanced, web server)"
   entrypoint: "src/algorithm/baseline/run_baseline_2d.m"
   command: "run_baseline_2d"        # run in MATLAB inside src/algorithm/baseline
-  max_runtime_seconds: null
+  # Đo 5 lần `run_baseline_2d` trên bộ mặc định (60 s, 50 Hz), MATLAB R2025a, máy Intel Core i7-12700H, 32 GB RAM,
+  # mỗi lần mở MATLAB mới, trong một bản sao riêng của kho: lớn nhất 12.4 s (không tính thời gian khởi động MATLAB;
+  # máy đang chạy các việc khác). Lấy 20 s: dư khoảng 60 % cho máy chậm hơn.
+  max_runtime_seconds: 20
 
 data:
   sampling_rate_hz: 50              # IMU rate of the 2D baseline; GPS is 2 Hz (3D advanced: IMU 100 Hz, GPS 1 Hz)

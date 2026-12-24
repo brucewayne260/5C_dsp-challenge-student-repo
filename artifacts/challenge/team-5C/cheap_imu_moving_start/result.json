@@ -1,0 +1,341 @@
+{
+  "folder": "data\\challenge\\team-5C\\cheap_imu_moving_start",
+  "files": {
+    "imu_csv": {
+      "file": "imu.csv",
+      "sha256": "7654fbc42e37d6220ce98dc730b6029d88bd6ae49556441cc68d52797a9e724a"
+    },
+    "gps_csv": {
+      "file": "gps.csv",
+      "sha256": "34f36b612a472690ee7d0968a9bde80ee87076984f68ea11f4de2e389c8a6ea7"
+    },
+    "ground_truth_csv": {
+      "file": "ground_truth.csv",
+      "sha256": "8b8c526bc292ff796d8c90bb8ba7be6376751ee19d51143f3e8f6f5b154c36c2"
+    },
+    "metadata_json": {
+      "file": "metadata.json",
+      "sha256": "1205da912ccb2d4419be40cbaadacd794fa6f85ac8034bfc80a8c8dc65832a6f"
+    }
+  },
+  "valid": true,
+  "validator": {
+    "folder": "data\\challenge\\team-5C\\cheap_imu_moving_start",
+    "checks": [
+      {
+        "name": "imu_columns",
+        "level": "pass",
+        "value": [],
+        "limit": [],
+        "note": "Có đủ các cột."
+      },
+      {
+        "name": "imu_finite",
+        "level": "pass",
+        "value": 0,
+        "limit": 0,
+        "note": "Số ô không phải số hữu hạn (NaN, Inf, chữ)."
+      },
+      {
+        "name": "imu_time_increasing",
+        "level": "pass",
+        "value": [],
+        "limit": [],
+        "note": "Thời gian phải tăng nghiêm ngặt; giá trị là mẫu đầu tiên không tăng (rỗng nếu đạt)."
+      },
+      {
+        "name": "gps_columns",
+        "level": "pass",
+        "value": [],
+        "limit": [],
+        "note": "Có đủ các cột."
+      },
+      {
+        "name": "gps_finite",
+        "level": "pass",
+        "value": 0,
+        "limit": 0,
+        "note": "Số ô không phải số hữu hạn (NaN, Inf, chữ)."
+      },
+      {
+        "name": "gps_time_increasing",
+        "level": "pass",
+        "value": [],
+        "limit": [],
+        "note": "Thời gian phải tăng nghiêm ngặt; giá trị là mẫu đầu tiên không tăng (rỗng nếu đạt)."
+      },
+      {
+        "name": "imu_period_regular",
+        "level": "pass",
+        "value": 5.3290705182008655E-13,
+        "limit": 0.01,
+        "note": "Chu kỳ IMU lệch lớn nhất so với trung vị (tỉ lệ)."
+      },
+      {
+        "name": "imu_rate_hz",
+        "level": "pass",
+        "value": 50.000000000001066,
+        "limit": [
+          10,
+          1000
+        ],
+        "note": "Tần số IMU (Hz)."
+      },
+      {
+        "name": "gps_rate_hz",
+        "level": "pass",
+        "value": 2,
+        "limit": [
+          0.1,
+          20
+        ],
+        "note": "Tần số GPS (Hz)."
+      },
+      {
+        "name": "gps_inside_imu_span",
+        "level": "pass",
+        "value": [
+          0,
+          120
+        ],
+        "limit": [
+          0,
+          120
+        ],
+        "note": "Thời gian GPS (sau khi trừ độ trễ) phải nằm trong thời gian của IMU."
+      },
+      {
+        "name": "gps_snap_ms",
+        "level": "pass",
+        "value": 0,
+        "limit": 9.9999999999997868,
+        "note": "Khoảng cách lớn nhất từ một lần đo GPS tới mẫu IMU gần nhất (ms); số đo được gắn vào mẫu đó."
+      },
+      {
+        "name": "gps_distinct_samples",
+        "level": "pass",
+        "value": 0,
+        "limit": 0,
+        "note": "Số cặp GPS liên tiếp rơi vào cùng một mẫu IMU."
+      },
+      {
+        "name": "imu_accel_limit",
+        "level": "pass",
+        "value": 1.9305395271,
+        "limit": 19.62,
+        "note": "Gia tốc lớn nhất của IMU (m/s^2); xe không vượt 2 g."
+      },
+      {
+        "name": "imu_gyro_limit",
+        "level": "pass",
+        "value": 0.344034841753,
+        "limit": 3,
+        "note": "Tốc độ quay lớn nhất của IMU (rad/s)."
+      },
+      {
+        "name": "gps_jumps",
+        "level": "pass",
+        "value": 0,
+        "limit": 70,
+        "note": "Số bước nhảy GPS có tốc độ trung bình vượt giới hạn (m/s); đây là số đọc sai, không phải dữ liệu hỏng."
+      },
+      {
+        "name": "noise_declared",
+        "level": "pass",
+        "value": [
+          0.027746870093760128,
+          0.00061706707474421755,
+          2.1233225751656191
+        ],
+        "limit": [],
+        "note": "Đã khai báo đủ mức nhiễu gia tốc, tốc độ quay và GPS."
+      },
+      {
+        "name": "truth_columns",
+        "level": "pass",
+        "value": [],
+        "limit": [],
+        "note": "Có đủ các cột."
+      },
+      {
+        "name": "truth_finite",
+        "level": "pass",
+        "value": 0,
+        "limit": 0,
+        "note": "Số ô không phải số hữu hạn (NaN, Inf, chữ)."
+      },
+      {
+        "name": "truth_time_increasing",
+        "level": "pass",
+        "value": [],
+        "limit": [],
+        "note": "Thời gian phải tăng nghiêm ngặt; giá trị là mẫu đầu tiên không tăng (rỗng nếu đạt)."
+      },
+      {
+        "name": "truth_length",
+        "level": "pass",
+        "value": 6001,
+        "limit": 6001,
+        "note": "Đường thật phải có cùng số dòng với IMU."
+      },
+      {
+        "name": "truth_time_match",
+        "level": "pass",
+        "value": 0,
+        "limit": 1E-6,
+        "note": "Đường thật phải cùng thời điểm với IMU (s)."
+      },
+      {
+        "name": "truth_velocity_vs_position",
+        "level": "pass",
+        "value": 3.7214968977275242E-5,
+        "limit": 0.17196155300353755,
+        "note": "RMS (m/s) giữa đạo hàm của vị trí và vận tốc ghi trong đường thật."
+      },
+      {
+        "name": "truth_heading_vs_velocity",
+        "level": "pass",
+        "value": 1.6475626237188591E-10,
+        "limit": 2,
+        "note": "RMS (độ) giữa theta và hướng của vận tốc, khi tốc độ trên 0.5 m/s."
+      },
+      {
+        "name": "truth_omega_vs_theta",
+        "level": "pass",
+        "value": 1.5129319896577718E-5,
+        "limit": 0.02,
+        "note": "RMS (rad/s) giữa omega và đạo hàm của theta."
+      },
+      {
+        "name": "imu_ax_residual_mean",
+        "level": "pass",
+        "value": 0.29422245779466683,
+        "limit": [],
+        "note": "Trung bình phần dư IMU - đường thật; chỉ báo cáo (độ lệch không đổi là lỗi thực tế)."
+      },
+      {
+        "name": "imu_ax_residual_std",
+        "level": "pass",
+        "value": 0.027991388592614498,
+        "limit": [
+          0.083240610281280381,
+          0.27746870093760129
+        ],
+        "note": "Độ lệch chuẩn phần dư IMU = 1.01 lần mức khai báo; đạt nếu tới 3 lần, cảnh báo tới 10 lần."
+      },
+      {
+        "name": "imu_ay_residual_mean",
+        "level": "pass",
+        "value": -0.19661199484073755,
+        "limit": [],
+        "note": "Trung bình phần dư IMU - đường thật; chỉ báo cáo (độ lệch không đổi là lỗi thực tế)."
+      },
+      {
+        "name": "imu_ay_residual_std",
+        "level": "pass",
+        "value": 0.028335095502451415,
+        "limit": [
+          0.083240610281280381,
+          0.27746870093760129
+        ],
+        "note": "Độ lệch chuẩn phần dư IMU = 1.02 lần mức khai báo; đạt nếu tới 3 lần, cảnh báo tới 10 lần."
+      },
+      {
+        "name": "imu_gyro_residual_mean",
+        "level": "pass",
+        "value": 0.0087293548730797057,
+        "limit": [],
+        "note": "Trung bình phần dư IMU - đường thật; chỉ báo cáo (độ lệch không đổi là lỗi thực tế)."
+      },
+      {
+        "name": "imu_gyro_residual_std",
+        "level": "pass",
+        "value": 0.00062516140812722,
+        "limit": [
+          0.0018512012242326526,
+          0.0061706707474421755
+        ],
+        "note": "Độ lệch chuẩn phần dư IMU = 1.01 lần mức khai báo; đạt nếu tới 3 lần, cảnh báo tới 10 lần."
+      },
+      {
+        "name": "gps_vs_truth",
+        "level": "pass",
+        "value": [
+          2.0372172378852085,
+          2.4029732324987307
+        ],
+        "limit": [
+          1.0616612875828095,
+          4.2466451503312381
+        ],
+        "note": "Độ rộng nhiễu GPS vững (1.4826 MAD) theo x, y so với mức khai báo: 0.959 và 1.13 lần."
+      }
+    ],
+    "ok": true,
+    "summary": "Dữ liệu hợp lệ: 31 kiểm tra đạt, 0 cảnh báo, 0 lỗi.",
+    "delay_s": 0
+  },
+  "read_error": "",
+  "warnings": [],
+  "notes": [],
+  "configs": {
+    "plain": {
+      "options": {},
+      "error": "",
+      "converged": true,
+      "iterations": 23,
+      "seconds": 1.2334072,
+      "warnings": [
+        "Tổng độ lệch cuối vẫn lớn hơn mức mong đợi: mức nhiễu khai báo có thể chưa đúng, hoặc dữ liệu có lỗi lớn."
+      ],
+      "metrics": {
+        "fused": {
+          "rmse": 50.706926887544896,
+          "mean": 45.225765857768465,
+          "max": 118.93782386319209
+        },
+        "gps_only": {
+          "rmse": 3.0658257864563994,
+          "mean": 2.7463493693561136,
+          "max": 7.4513018724186209
+        },
+        "imu_only": {
+          "rmse": 950.90122666293257,
+          "mean": 717.97902791634954,
+          "max": 2076.5272693042793
+        }
+      }
+    },
+    "remedies": {
+      "options": {
+        "estimate_offset": "on",
+        "huber": "on",
+        "fill_gaps": "on"
+      },
+      "error": "",
+      "converged": true,
+      "iterations": 10,
+      "seconds": 0.2768535,
+      "warnings": [],
+      "metrics": {
+        "fused": {
+          "rmse": 0.2289130227539426,
+          "mean": 0.20304454446070413,
+          "max": 0.38741567988839842
+        },
+        "gps_only": {
+          "rmse": 3.0658257864563994,
+          "mean": 2.7463493693561136,
+          "max": 7.4513018724186209
+        },
+        "imu_only": {
+          "rmse": 950.90122666293257,
+          "mean": 717.97902791634954,
+          "max": 2076.5272693042793
+        }
+      }
+    }
+  },
+  "matlab_version": "25.1.0.2943329 (R2025a)",
+  "matlab_release": "2025a"
+}

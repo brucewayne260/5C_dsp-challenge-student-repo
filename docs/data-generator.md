@@ -478,7 +478,9 @@ Hàm `read_dataset_2d` đọc `imu.csv` và `gps.csv` (bắt buộc), `ground_tr
 - IMU phủ hết khoảng thời gian có GPS;
 - mỗi lần đo GPS cách một mẫu IMU không quá nửa chu kỳ IMU, và hai lần đo GPS không rơi vào cùng một mẫu.
 
-Thiếu `metadata.json` hoặc thiếu một mức nhiễu thì dùng mức mặc định kèm cảnh báo. Mức nhiễu ghi bằng 0 được thay bằng mức tối thiểu ($10^{-3}$, $2 \cdot 10^{-5}$, 0.01) kèm cảnh báo. Nếu file ghi mật độ nhiễu mà thiếu độ lệch chuẩn, mã tính độ lệch chuẩn bằng công thức (16) với tần số IMU đo được từ dữ liệu.
+Nếu `metadata.json` khai báo độ trễ GPS (`gps_time_offset_s`, ở ngoài cùng hoặc trong `timing`, tối đa 1 giây), mã trừ độ trễ đó khỏi thời gian GPS trước khi kiểm. Thời gian GPS không nằm đúng trên lưới IMU thì mỗi số đo được gắn vào mẫu IMU gần nhất; mã ghi khoảng lệch lớn nhất vào `data.notes`.
+
+Thiếu `metadata.json` hoặc thiếu một mức nhiễu thì dùng mức mặc định kèm cảnh báo. Khi không có khóa của nhóm (`noise.accel_sigma`, `noise.gyro_sigma`, `noise.gps_sigma`) và không có mật độ nhiễu, mã nhận thêm các khóa ở ngoài cùng `accel_noise_std`, `gyro_noise_std`, `gps_noise_std` (độ lệch chuẩn mỗi mẫu); `gps_noise_std` có thể là một vectơ, khi đó lấy căn của trung bình bình phương hai giá trị đầu. Việc nhận khóa này không phải cảnh báo mà được ghi vào `data.notes`. Mức nhiễu ghi bằng 0 được thay bằng mức tối thiểu ($10^{-3}$, $2 \cdot 10^{-5}$, 0.01) kèm cảnh báo. Nếu file ghi mật độ nhiễu mà thiếu độ lệch chuẩn, mã tính độ lệch chuẩn bằng công thức (16) với tần số IMU đo được từ dữ liệu.
 
 Trong mã: `src/data_generator/baseline/write_dataset_2d.m`, `write_csv_2d.m`, `read_dataset_2d.m`, `read_csv_2d.m`, `make_dataset_2d.m` (trường `data.meta`).
 

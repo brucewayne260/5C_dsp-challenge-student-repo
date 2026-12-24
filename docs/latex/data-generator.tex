@@ -995,11 +995,24 @@ bắt buộc), rồi kiểm:
   đo GPS không rơi vào cùng một mẫu.
 \end{itemize}
 
+Nếu \texttt{metadata.json} khai báo độ trễ GPS
+(\texttt{gps\_time\_offset\_s}, ở ngoài cùng hoặc trong \texttt{timing},
+tối đa 1 giây), mã trừ độ trễ đó khỏi thời gian GPS trước khi kiểm. Thời
+gian GPS không nằm đúng trên lưới IMU thì mỗi số đo được gắn vào mẫu IMU
+gần nhất; mã ghi khoảng lệch lớn nhất vào \texttt{data.notes}.
+
 Thiếu \texttt{metadata.json} hoặc thiếu một mức nhiễu thì dùng mức mặc
-định kèm cảnh báo. Mức nhiễu ghi bằng 0 được thay bằng mức tối thiểu
-(\(10^{-3}\), \(2 \cdot 10^{-5}\), 0.01) kèm cảnh báo. Nếu file ghi mật
-độ nhiễu mà thiếu độ lệch chuẩn, mã tính độ lệch chuẩn bằng công thức
-(16) với tần số IMU đo được từ dữ liệu.
+định kèm cảnh báo. Khi không có khóa của nhóm
+(\texttt{noise.accel\_sigma}, \texttt{noise.gyro\_sigma},
+\texttt{noise.gps\_sigma}) và không có mật độ nhiễu, mã nhận thêm các
+khóa ở ngoài cùng \texttt{accel\_noise\_std}, \texttt{gyro\_noise\_std},
+\texttt{gps\_noise\_std} (độ lệch chuẩn mỗi mẫu);
+\texttt{gps\_noise\_std} có thể là một vectơ, khi đó lấy căn của trung
+bình bình phương hai giá trị đầu. Việc nhận khóa này không phải cảnh báo
+mà được ghi vào \texttt{data.notes}. Mức nhiễu ghi bằng 0 được thay bằng
+mức tối thiểu (\(10^{-3}\), \(2 \cdot 10^{-5}\), 0.01) kèm cảnh báo. Nếu
+file ghi mật độ nhiễu mà thiếu độ lệch chuẩn, mã tính độ lệch chuẩn bằng
+công thức (16) với tần số IMU đo được từ dữ liệu.
 
 Trong mã: \texttt{src/data\_generator/baseline/write\_dataset\_2d.m},
 \texttt{write\_csv\_2d.m}, \texttt{read\_dataset\_2d.m},

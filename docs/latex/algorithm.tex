@@ -1051,8 +1051,10 @@ từng dòng của thư viện.
 \subsection{10.1. Trạng thái và ẩn
 số}\label{trux1ea1ng-thuxe1i-vuxe0-ux1ea9n-sux1ed1}
 
-Cứ mỗi giây có một \textbf{nút} (nút nằm ở các mẫu IMU cách nhau
-\texttt{fs} mẫu, tức đúng 1 giây). Mỗi nút \(k\) có ba ẩn số:
+Nút nằm trên lưới 1 giây (các mẫu IMU cách nhau \texttt{fs} mẫu) và thêm
+một nút ở mẫu IMU gần nhất của mỗi lần đo GPS. Với GPS 1 Hz đúng giây,
+hai tập này trùng nhau; với GPS 2 Hz hoặc GPS đóng dấu trễ thì có thêm
+nút, còn đoạn mất GPS vẫn có nút mỗi giây. Mỗi nút \(k\) có ba ẩn số:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1083,8 +1085,13 @@ quay \\
 }
 
 Mỗi nút có 15 chiều, so với 5 ở bản 2D (\(\theta, v_x, v_y, x, y\)). Một
-nút được coi là ``có GPS'' nếu một lần đo GPS cách nút đó dưới nửa chu
-kỳ IMU.
+nút được coi là ``có GPS'' nếu một lần đo GPS rơi vào mẫu IMU của nút
+đó. Giờ GPS dùng để ghép là giờ đã sửa: \(t_{\text{GPS}} - \delta\), với
+\(\delta\) là độ trễ mà bộ dữ liệu tự khai báo (\texttt{timeOffset} của
+5A, 5C; \texttt{gps\_time\_offset\_s} của 5B; không khai báo thì 0). Lần
+đo nằm ngoài khoảng thời gian của IMU hoặc cách mẫu gần nhất hơn nửa chu
+kỳ IMU thì bị bỏ; hai lần đo cùng một mẫu thì giữ lần đầu. Kết quả đếm
+được ghi lại (tổng số, số gắn được, số bị bỏ).
 
 Khi tuỳ chọn ước lượng độ lệch tắt, hoặc khi IMU là loại lý tưởng, mã
 dùng \textbf{một} biến độ lệch chung cho mọi nút. Khi bật, mỗi nút có
@@ -1269,8 +1276,10 @@ Giá trị
 \endlastfoot
 Tư thế \(T_0\) & giá trị khởi tạo (mục dưới) & xoay: 1°, 1°, 2° (roll,
 pitch, yaw) và vị trí 0.1 m khi lấy từ đáp án; 2°, 2°, 5° và độ lệch
-chuẩn GPS khi tự khởi tạo \\
-Vận tốc \(v_0\) & khởi tạo & 0.05 m/s mỗi trục \\
+chuẩn GPS khi tự khởi tạo lúc đứng yên; 5°, 5°, 10° và độ lệch chuẩn GPS
+khi xe đang chạy từ đầu \\
+Vận tốc \(v_0\) & khởi tạo & 0.05 m/s mỗi trục (0.5 m/s khi xe đang chạy
+từ đầu) \\
 Độ lệch \(b_0\) & 0 và độ lệch con quay đo lúc đứng yên & gia tốc kế 0.3
 m/s², con quay \(1^\circ/s\) khi lấy từ đáp án và \(2 \cdot 10^{-4}\)
 rad/s khi tự khởi tạo; \(10^{-8}\) nếu không ước lượng độ lệch;
@@ -1287,8 +1296,8 @@ Có hai cách lấy trạng thái đầu (tuỳ chọn \texttt{init}):
   sánh, vì thuật toán thật không có đáp án.
 \item
   \texttt{self} (tự khởi tạo): dùng khoảng đầu xe đứng yên
-  (\texttt{static\_s} giây, mặc định 4.5 s; trên web nhỏ hơn thời gian
-  đứng yên cấu hình trừ 0.5 s).
+  (\texttt{static\_s} giây tính từ mẫu IMU đầu tiên, mặc định 4.5 s;
+  trên web nhỏ hơn thời gian đứng yên cấu hình trừ 0.5 s).
 
   \begin{itemize}
   \tightlist
@@ -1316,6 +1325,19 @@ Có hai cách lấy trạng thái đầu (tuỳ chọn \texttt{init}):
   sai không kéo lệch), trừ \(R_0\, l\) nếu có bù ăng-ten.
 \item
   Vận tốc đầu bằng 0.
+\item
+  \textbf{Xe đang chạy ngay từ đầu} (dữ liệu 5B không có đoạn đứng yên).
+  Mã xét \texttt{static\_s} giây đầu: xe được coi là đứng yên nếu cả IMU
+  (độ lệch chuẩn của \(|f|\) nhỏ, con quay gần hằng số) lẫn GPS (độ dàn
+  trải vị trí nhỏ hơn 3 lần độ lệch chuẩn GPS) đều yên. Nếu không thì
+  dùng nhánh ``đang chạy'', chỉ dùng số đo, không dùng đáp án: vận tốc
+  \(v_0\) từ đường thẳng khớp qua các vị trí GPS 2 s đầu (có sửa bằng
+  gia tốc từ đường parabol khớp qua 4 s đầu); yaw theo hướng của
+  \(v_0\); roll và pitch từ lực riêng trung bình 0.5 s đầu sau khi trừ
+  gia tốc của xe (\(f_g = f - R^\top a\), tính lặp 3 lần); vị trí là vị
+  trí khớp tại giờ đầu trừ \(R_0\, l\); độ lệch con quay đoán 0. Độ lệch
+  chuẩn đặt cho các dây đầu: xoay 5°, 5°, 10°; vị trí bằng độ lệch chuẩn
+  GPS; vận tốc 0.5 m/s.
 \end{itemize}
 
 \subsection{10.7. Hàm chống số đọc GPS sai (Huber,
@@ -1464,7 +1486,8 @@ Bản 3D
 \endlastfoot
 Ẩn số mỗi nút & 5 (\(\theta, v_x, v_y, x, y\)) & 15 (xoay 3, vị trí 3,
 vận tốc 3, độ lệch 6) \\
-Khoảng nút & mỗi lần có GPS (25 mẫu IMU ở mặc định) & 1 giây \\
+Khoảng nút & mỗi lần có GPS (25 mẫu IMU ở mặc định) & lưới 1 giây, thêm
+nút ở mẫu có GPS \\
 Trọng lực & không có & có, \(g = [0, 0, -9.81]\) \\
 Độ lệch IMU & không đổi, ba ẩn số cho cả đường (tuỳ chọn) & chậm đổi,
 mỗi nút một giá trị \\

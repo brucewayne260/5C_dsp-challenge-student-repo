@@ -1,6 +1,8 @@
 """Factor graph INS/GPS bằng GTSAM 4.3, chạy trên dữ liệu baseline.
 
-Mỗi nút (1 giây một nút, trùng mốc GPS): tư thế + vị trí (Pose3), vận tốc, bias IMU.
+Mỗi nút: tư thế + vị trí (Pose3), vận tốc, bias IMU. Nút nằm trên lưới 1 giây, và thêm một nút tại mẫu IMU
+gần nhất của mỗi lần đo GPS (sau khi trừ độ trễ giờ GPS mà dữ liệu khai báo). Với GPS 1 Hz đúng giây,
+hai tập này trùng nhau nên kết quả như trước.
 Factor: prior ở nút đầu, IMU preintegration giữa hai nút, GPS tại nút có GPS,
 và (nếu ước lượng bias) ràng buộc bias thay đổi chậm giữa hai nút.
 
@@ -13,6 +15,7 @@ import gtsam
 import numpy as np
 from gtsam.symbol_shorthand import B, V, X
 
+from baseline_io import associate_gps
 from metrics import euler_from_rot, rot_from_euler
 
 G = 9.81
@@ -31,7 +34,20 @@ class Options:
     batch_nodes: int = 10         # khi dựng graph dần: thêm bao nhiêu nút thì giải một lần
     prior_ba: float = 0.3                 # prior bias gia tốc kế [m/s^2] (đặc tả của Vũ)
     prior_bg: float = np.deg2rad(1.0)     # prior bias con quay [rad/s] (đặc tả của Vũ)
-    static_s: float = 4.5         # tự khởi tạo: dùng 4.5 s đầu (xe đứng yên 5 s đầu)
+    static_s: float = 4.5         # tự khởi tạo: dùng 4.5 s đầu (xe đứng yên 5 s đầu), tính từ mẫu IMU đầu tiên (gốc thời gian t0)
+
+
+GPS_SIGMA_FLOOR = 0.05    # [m] sàn cho sigma GPS (GTSAM không nhận sigma 0; trang web cũng dùng mức này). Sigma >= 0.05 không đổi.
+
+# Giới hạn để quyết định "xe đứng yên ở đầu" hay "xe đang chạy ngay từ đầu" (tự khởi tạo)
+STILL_ACC_STD = 0.1       # [m/s^2] độ lệch chuẩn của |lực riêng| trong cửa sổ đầu. IMU consumer chỉ ~0.04, xe chạy thật lớn hơn nhiều
+STILL_GYRO_DEV = 0.02     # [rad/s] trung bình |gyro - trung bình gyro|. Bias con quay là hằng số nên bị trừ đi; xe quay vượt xa mức này
+STILL_GPS_SIGMAS = 3.0    # độ dàn trải vị trí GPS (độ lệch chuẩn bền vững) phải nhỏ hơn 3 lần sigma GPS. Xe đi vào vòng tròn đều
+                          # vẫn giữ |lực riêng| gần hằng số nên chỉ IMU không đủ, phải xem thêm GPS
+MOVE_LINE_S = 2.0         # [s] cửa sổ khớp đường thẳng để lấy vận tốc đầu (kéo dài nếu chưa đủ 3 lần đo)
+MOVE_QUAD_S = 4.0         # [s] cửa sổ khớp parabol để lấy gia tốc (ít nhất 5 lần đo)
+MOVE_FORCE_S = 0.5        # [s] lấy trung bình lực riêng trong 0.5 s đầu để tính roll, pitch
+MOVE_REJECT_SIGMAS = 4.0  # loại lần đo GPS lệch quá 4 sigma khỏi đường khớp (outlier)
 
 
 def _lm_params():
@@ -47,13 +63,16 @@ class FactorGraphINS:
     def __init__(self, ds, opt: Options):
         self.ds, self.opt = ds, opt
         s = ds.sensor
-        self.node_idx = np.arange(0, len(s.t_imu), ds.fs)          # mỗi giây một nút
+        # Mỗi lần đo GPS gán cho mẫu IMU gần nhất sau khi trừ độ trễ giờ GPS đã khai báo (0 nếu không khai báo).
+        offset = float(getattr(s, "gps_time_offset", 0.0))
+        sample, snap = associate_gps(s.t_imu, s.t_gps, offset, ds.fs)
+        used = sample >= 0
+        grid = np.arange(0, len(s.t_imu), ds.fs)                    # lưới mỗi giây
+        self.node_idx = np.union1d(grid, sample[used])              # thêm nút tại mẫu có GPS
         self.t = s.t_imu[self.node_idx]
-        self.gps_at = {}
-        for j, tg in enumerate(s.t_gps):
-            k = int(np.argmin(np.abs(self.t - tg)))
-            if abs(self.t[k] - tg) < 0.5 / ds.fs:
-                self.gps_at[k] = j
+        self.gps_at = {int(np.searchsorted(self.node_idx, i)): int(j) for j, i in enumerate(sample) if i >= 0}
+        self.gps_info = {"total": int(len(sample)), "attached": int(used.sum()), "dropped": int((~used).sum()),
+                         "offset_s": offset, "max_snap_s": float(snap[used].max()) if used.any() else 0.0}
 
         nz = s.imu_noise
         self.params = gtsam.PreintegrationParams(np.array([0.0, 0.0, -G]))
@@ -68,7 +87,7 @@ class FactorGraphINS:
         self.q_bias = (qa, qg)
         # IMU lý tưởng (qa = 0) hoặc không ước lượng bias: một biến bias chung, giữ gần 0
         self.shared_bias = opt.bias == "none" or qa == 0
-        base = gtsam.noiseModel.Diagonal.Sigmas(ds.sensor.gps_sigma)
+        base = gtsam.noiseModel.Diagonal.Sigmas(np.maximum(np.asarray(ds.sensor.gps_sigma, float), GPS_SIGMA_FLOOR))
         if opt.robust == "huber":
             base = gtsam.noiseModel.Robust.Create(gtsam.noiseModel.mEstimator.Huber.Create(opt.robust_k), base)
         elif opt.robust == "cauchy":
@@ -116,53 +135,157 @@ class FactorGraphINS:
         return gtsam.GPSFactor(X(k), z, self.gps_noise)
 
     # ------------------------------------------------------------------ trạng thái đầu
+    def starts_still(self):
+        """Xe đứng yên trong static_s giây đầu? Cần cả IMU lẫn GPS đều "yên" (giới hạn ghi ở đầu file).
+        Không có (hoặc chỉ có 1) lần đo GPS trong cửa sổ thì chỉ xét IMU, như cách làm cũ."""
+        s, opt = self.ds.sensor, self.opt
+        t0 = float(s.t_imu[0])                       # gốc thời gian: mẫu IMU đầu tiên (dữ liệu không nhất thiết bắt đầu từ 0)
+        win = s.t_imu < t0 + opt.static_s
+        if win.sum() < 2:
+            return True, {}
+        nz = s.imu_noise
+        sa, sg = nz["acc_nd"] * np.sqrt(self.ds.fs), nz["gyro_nd"] * np.sqrt(self.ds.fs)
+        acc_std = float(np.linalg.norm(s.acc[win], axis=1).std())
+        gyro_dev = float(np.linalg.norm(s.gyro[win] - s.gyro[win].mean(0), axis=1).mean())
+        info = {"acc_std": acc_std, "gyro_dev": gyro_dev}
+        still = acc_std < max(STILL_ACC_STD, 4 * sa) and gyro_dev < max(STILL_GYRO_DEV, 4 * sg * np.sqrt(3))
+        tg = s.t_gps - float(getattr(s, "gps_time_offset", 0.0))
+        js = np.flatnonzero((tg >= t0) & (tg < t0 + opt.static_s))
+        if len(js) >= 2:
+            z = np.asarray(s.gps_enu, float)[js]
+            spread = 1.4826 * np.median(np.abs(z - np.median(z, axis=0)), axis=0)   # độ lệch chuẩn bền vững mỗi trục
+            info["gps_spread_m"] = spread.tolist()
+            still = still and bool(np.all(spread < STILL_GPS_SIGMAS * np.asarray(s.gps_sigma)))
+        return still, info
+
+    def _fit(self, tt, zz, deg, nmin):
+        """Khớp đa thức bậc deg theo từng trục, loại lần đo lệch quá MOVE_REJECT_SIGMAS sigma (tối đa 2 vòng)."""
+        sig = np.asarray(self.ds.sensor.gps_sigma, float)
+        keep = np.ones(len(tt), bool)
+        for _ in range(3):
+            c = np.array([np.polyfit(tt[keep], zz[keep, i], deg) for i in range(3)])
+            res = np.abs(zz - np.array([np.polyval(c[i], tt) for i in range(3)]).T)
+            bad = np.any(res > MOVE_REJECT_SIGMAS * sig, axis=1)
+            if not bad.any() or (~bad).sum() < nmin or (~bad == keep).all():
+                break
+            keep = ~bad
+        return c, keep
+
+    def moving_start(self):
+        """Xe đang chạy ngay từ đầu (không có đoạn đứng yên). Chỉ dùng số đo vị trí GPS và IMU, không dùng truth.
+        Vận tốc: khớp đường thẳng qua GPS 2 s đầu; hướng: theo vận tốc; roll, pitch: lực riêng trung bình 0.5 s đầu
+        sau khi trừ gia tốc của xe (từ khớp parabol qua GPS)."""
+        s, opt = self.ds.sensor, self.opt
+        t0 = float(s.t_imu[0])
+        tg = s.t_gps - float(getattr(s, "gps_time_offset", 0.0))
+        z = np.asarray(s.gps_enu, float)
+        ok = np.flatnonzero(tg >= t0 - 1e-9)
+
+        def window(length, nmin):
+            sel = ok[tg[ok] <= t0 + length]
+            return sel if len(sel) >= nmin else ok[:nmin]
+
+        note = []
+        sel = window(MOVE_LINE_S, 3)
+        if len(sel) >= 2:
+            tt = tg[sel]
+            m = float(tt.mean())
+            c1, keep = self._fit(tt - m, z[sel], 1, 3 if len(sel) >= 3 else 2)
+            v_m, p_m = c1[:, 0], c1[:, 1]
+            used = sel[keep]
+            m = float(tg[used].mean())
+            c1, _ = self._fit(tg[used] - m, z[used], 1, 2)     # khớp lại quanh giờ trung bình của các lần đo giữ lại
+            v_m, p_m = c1[:, 0], c1[:, 1]
+        else:
+            v_m, p_m, used, m = np.zeros(3), z[ok[0]], ok[:1], t0
+            note.append("không đủ lần đo GPS để khớp vận tốc: lấy vận tốc 0")
+        sq = window(MOVE_QUAD_S, 5)
+        acc_w = np.zeros(3)
+        if len(sq) >= 5:
+            cq, _ = self._fit(tg[sq] - t0, z[sq], 2, 5)
+            acc_w = 2 * cq[:, 0]
+        else:
+            note.append("không đủ lần đo GPS để khớp gia tốc: lấy gia tốc 0")
+        dm = m - t0                                            # đưa vận tốc, vị trí từ giờ trung bình về giờ đầu
+        v0 = v_m - acc_w * dm
+        p_ant = p_m - v_m * dm + 0.5 * acc_w * dm ** 2
+        speed_h = float(np.hypot(v0[0], v0[1]))
+        yaw = float(np.arctan2(v0[1], v0[0])) if speed_h > 0.5 else 0.0
+        if speed_h <= 0.5:
+            note.append("xe chạy chậm hơn 0.5 m/s: không biết hướng, đoán yaw 0")
+        f = s.acc[s.t_imu < t0 + MOVE_FORCE_S].mean(0)
+        roll, pitch = np.arctan2(f[1], f[2]), np.arctan2(-f[0], np.hypot(f[1], f[2]))
+        for _ in range(3):                                     # lực riêng = R^T (a - g): bỏ phần gia tốc rồi tính lại
+            fg = f - rot_from_euler(roll, pitch, yaw).T @ acc_w
+            roll, pitch = np.arctan2(fg[1], fg[2]), np.arctan2(-fg[0], np.hypot(fg[1], fg[2]))
+        r0 = rot_from_euler(roll, pitch, yaw)
+        p0 = p_ant - (r0 @ s.lever if opt.lever else 0.0)
+        info = {"start": "moving", "roll_deg": float(np.rad2deg(roll)), "pitch_deg": float(np.rad2deg(pitch)),
+                "yaw_deg": float(np.rad2deg(yaw)), "yaw_from_gps_t": tg[used].tolist(), "v0": v0.tolist(),
+                "speed_h": speed_h, "acc_w": acc_w.tolist()}
+        if note:
+            info["note"] = note
+        return r0, p0, v0, info
+
     def initial_state(self):
         s, tr, opt = self.ds.sensor, self.ds.truth, self.opt
+        sig_v, bg0, sbg = 0.05, np.zeros(3), 2e-4
         if opt.init == "truth":
+            if tr is None:
+                raise ValueError("init='truth' cần ground truth; dùng init='self' khi không có truth.")
             r0 = rot_from_euler(*tr.eul[0])
             p0, v0 = tr.p[0].copy(), tr.v[0].copy()
-            bg0 = np.zeros(3)
             sig_rot = np.deg2rad([1, 1, 2])
             sig_pos = np.full(3, 0.1)
+            sbg = opt.prior_bg
         else:
-            # Căn chỉnh tĩnh: roll/pitch từ gia tốc kế, bias con quay = trung bình con quay lúc đứng yên
-            still = s.t_imu < opt.static_s
-            f, bg0 = s.acc[still].mean(0), s.gyro[still].mean(0)
-            roll, pitch = np.arctan2(f[1], f[2]), np.arctan2(-f[0], np.hypot(f[1], f[2]))
-            # Yaw: lúc đứng yên không đo được. Xe chạy theo hướng đầu xe, nên lấy hướng vận tốc GPS
-            # ở 3 lần đo đầu tiên xe chạy nhanh hơn 3 m/s.
-            spd = np.hypot(s.gps_vel[:, 0], s.gps_vel[:, 1])
-            j = np.flatnonzero(spd > 3.0)[:3]
-            if len(j):
-                hd = np.arctan2(s.gps_vel[j, 1], s.gps_vel[j, 0])
-                yaw = np.arctan2(np.sin(hd).mean(), np.cos(hd).mean())
-            else:                      # xe không bao giờ chạy đủ nhanh: không biết hướng, đoán 0
-                yaw = 0.0
-            r0 = rot_from_euler(roll, pitch, yaw)
-            # Vị trí: trung vị các lần đo GPS lúc đứng yên (trung vị để không bị outlier kéo)
-            js = np.flatnonzero(s.t_gps < opt.static_s)
-            if len(js) == 0:           # không có GPS lúc đứng yên: dùng lần đo đầu tiên
-                js = np.array([0])
-            p0 = np.median(s.gps_enu[js], axis=0) - (r0 @ s.lever if opt.lever else 0.0)
-            v0 = np.zeros(3)
-            sig_rot = np.deg2rad([2, 2, 5])
-            sig_pos = s.gps_sigma.copy()
-            self.init_info = {"roll_deg": float(np.rad2deg(roll)), "pitch_deg": float(np.rad2deg(pitch)),
-                              "yaw_deg": float(np.rad2deg(yaw)), "yaw_from_gps_t": s.t_gps[j].tolist(),
-                              "yaw_true_deg": float(np.rad2deg(tr.eul[0, 2])),
-                              "p0_err_m": float(np.linalg.norm(p0 - tr.p[0]))}
+            still_start, why = self.starts_still()
+            if not still_start:
+                r0, p0, v0, info = self.moving_start()
+                sig_rot = np.deg2rad([5, 5, 10])
+                sig_pos, sig_v, sbg = np.asarray(s.gps_sigma, float).copy(), 0.5, opt.prior_bg
+                self.init_info = dict(info, still_test=why)
+            else:
+                # Căn chỉnh tĩnh: roll/pitch từ gia tốc kế, bias con quay = trung bình con quay lúc đứng yên
+                t0 = float(s.t_imu[0])
+                still = s.t_imu < t0 + opt.static_s
+                f, bg0 = s.acc[still].mean(0), s.gyro[still].mean(0)
+                roll, pitch = np.arctan2(f[1], f[2]), np.arctan2(-f[0], np.hypot(f[1], f[2]))
+                # Yaw: lúc đứng yên không đo được. Xe chạy theo hướng đầu xe, nên lấy hướng vận tốc GPS
+                # ở 3 lần đo đầu tiên xe chạy nhanh hơn 3 m/s. (5B không có vận tốc GPS: đoán 0.)
+                yaw, j = 0.0, np.array([], int)
+                if s.gps_vel is not None:
+                    spd = np.hypot(s.gps_vel[:, 0], s.gps_vel[:, 1])
+                    j = np.flatnonzero(spd > 3.0)[:3]
+                    if len(j):
+                        hd = np.arctan2(s.gps_vel[j, 1], s.gps_vel[j, 0])
+                        yaw = np.arctan2(np.sin(hd).mean(), np.cos(hd).mean())
+                r0 = rot_from_euler(roll, pitch, yaw)
+                # Vị trí: trung vị các lần đo GPS lúc đứng yên (trung vị để không bị outlier kéo)
+                js = np.flatnonzero(s.t_gps - float(getattr(s, "gps_time_offset", 0.0)) < t0 + opt.static_s)
+                if len(js) == 0:           # không có GPS lúc đứng yên: dùng lần đo đầu tiên
+                    js = np.array([0])
+                p0 = np.median(s.gps_enu[js], axis=0) - (r0 @ s.lever if opt.lever else 0.0)
+                v0 = np.zeros(3)
+                sig_rot = np.deg2rad([2, 2, 5])
+                sig_pos = s.gps_sigma.copy()
+                self.init_info = {"start": "still", "roll_deg": float(np.rad2deg(roll)),
+                                  "pitch_deg": float(np.rad2deg(pitch)), "yaw_deg": float(np.rad2deg(yaw)),
+                                  "yaw_from_gps_t": s.t_gps[j].tolist(), "still_test": why}
+            if tr is not None:         # chỉ để báo cáo, không bao giờ dùng cho ước lượng
+                self.init_info["yaw_true_deg"] = float(np.rad2deg(tr.eul[0, 2]))
+                self.init_info["p0_err_m"] = float(np.linalg.norm(p0 - tr.p[0]))
         pose = gtsam.Pose3(gtsam.Rot3(r0), p0)
         if opt.bias == "none":
             bias0, sig_b = gtsam.imuBias.ConstantBias(), np.full(6, 1e-8)
         elif self.shared_bias:      # IMU lý tưởng: bias gần 0 theo thông số cảm biến
             bias0, sig_b = gtsam.imuBias.ConstantBias(), np.full(6, 1e-6)
         else:
-            sbg = opt.prior_bg if opt.init == "truth" else 2e-4
             bias0 = gtsam.imuBias.ConstantBias(np.zeros(3), bg0)
             sig_b = np.r_[[opt.prior_ba] * 3, [sbg] * 3]
         priors = [
             gtsam.PriorFactorPose3(X(0), pose, gtsam.noiseModel.Diagonal.Sigmas(np.r_[sig_rot, sig_pos])),
-            gtsam.PriorFactorVector(V(0), v0, gtsam.noiseModel.Isotropic.Sigma(3, 0.05)),
+            gtsam.PriorFactorVector(V(0), v0, gtsam.noiseModel.Isotropic.Sigma(3, sig_v)),
             gtsam.PriorFactorConstantBias(self.bkey(0), bias0, gtsam.noiseModel.Diagonal.Sigmas(sig_b)),
         ]
         return priors, pose, v0, bias0
@@ -173,6 +296,7 @@ class FactorGraphINS:
         out = self._batch() if self.opt.solver == "batch" else self._fixed_lag()
         out["seconds"] = time.perf_counter() - tic
         out["init_info"] = self.init_info
+        out["gps_info"] = self.gps_info
         return out
 
     def _collect(self, get_pose, get_vel, get_bias):

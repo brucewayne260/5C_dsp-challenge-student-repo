@@ -501,7 +501,7 @@ Về công cụ: bộ giải 3D dùng thư viện GTSAM 4.3 (các lớp `Preinte
 
 ### 10.1. Trạng thái và ẩn số
 
-Cứ mỗi giây có một **nút** (nút nằm ở các mẫu IMU cách nhau `fs` mẫu, tức đúng 1 giây). Mỗi nút $k$ có ba ẩn số:
+Nút nằm trên lưới 1 giây (các mẫu IMU cách nhau `fs` mẫu) và thêm một nút ở mẫu IMU gần nhất của mỗi lần đo GPS. Với GPS 1 Hz đúng giây, hai tập này trùng nhau; với GPS 2 Hz hoặc GPS đóng dấu trễ thì có thêm nút, còn đoạn mất GPS vẫn có nút mỗi giây. Mỗi nút $k$ có ba ẩn số:
 
 | Ẩn số | Kiểu | Số chiều | Ý nghĩa |
 |---|---|---|---|
@@ -509,7 +509,7 @@ Cứ mỗi giây có một **nút** (nút nằm ở các mẫu IMU cách nhau `f
 | $v_k$ | vectơ | 3 | vận tốc ENU |
 | $b_k = (b^a_k, b^g_k)$ | độ lệch IMU | 6 | độ lệch gia tốc kế và con quay |
 
-Mỗi nút có 15 chiều, so với 5 ở bản 2D ($\theta, v_x, v_y, x, y$). Một nút được coi là "có GPS" nếu một lần đo GPS cách nút đó dưới nửa chu kỳ IMU.
+Mỗi nút có 15 chiều, so với 5 ở bản 2D ($\theta, v_x, v_y, x, y$). Một nút được coi là "có GPS" nếu một lần đo GPS rơi vào mẫu IMU của nút đó. Giờ GPS dùng để ghép là giờ đã sửa: $t_{\text{GPS}} - \delta$, với $\delta$ là độ trễ mà bộ dữ liệu tự khai báo (`timeOffset` của 5A, 5C; `gps_time_offset_s` của 5B; không khai báo thì 0). Lần đo nằm ngoài khoảng thời gian của IMU hoặc cách mẫu gần nhất hơn nửa chu kỳ IMU thì bị bỏ; hai lần đo cùng một mẫu thì giữ lần đầu. Kết quả đếm được ghi lại (tổng số, số gắn được, số bị bỏ).
 
 Khi tuỳ chọn ước lượng độ lệch tắt, hoặc khi IMU là loại lý tưởng, mã dùng **một** biến độ lệch chung cho mọi nút. Khi bật, mỗi nút có biến độ lệch riêng.
 
@@ -595,14 +595,14 @@ tức căn của tổng hai phương sai (nhiễu trắng và nhiễu trôi ch�
 
 | Dây | Giá trị | Độ lệch chuẩn |
 |---|---|---|
-| Tư thế $T_0$ | giá trị khởi tạo (mục dưới) | xoay: 1°, 1°, 2° (roll, pitch, yaw) và vị trí 0.1 m khi lấy từ đáp án; 2°, 2°, 5° và độ lệch chuẩn GPS khi tự khởi tạo |
-| Vận tốc $v_0$ | khởi tạo | 0.05 m/s mỗi trục |
+| Tư thế $T_0$ | giá trị khởi tạo (mục dưới) | xoay: 1°, 1°, 2° (roll, pitch, yaw) và vị trí 0.1 m khi lấy từ đáp án; 2°, 2°, 5° và độ lệch chuẩn GPS khi tự khởi tạo lúc đứng yên; 5°, 5°, 10° và độ lệch chuẩn GPS khi xe đang chạy từ đầu |
+| Vận tốc $v_0$ | khởi tạo | 0.05 m/s mỗi trục (0.5 m/s khi xe đang chạy từ đầu) |
 | Độ lệch $b_0$ | 0 và độ lệch con quay đo lúc đứng yên | gia tốc kế 0.3 m/s², con quay $1^\circ/s$ khi lấy từ đáp án và $2 \cdot 10^{-4}$ rad/s khi tự khởi tạo; $10^{-8}$ nếu không ước lượng độ lệch; $10^{-6}$ nếu IMU lý tưởng |
 
 Có hai cách lấy trạng thái đầu (tuỳ chọn `init`):
 
 - `truth`: lấy xoay, vị trí, vận tốc đầu từ đáp án. Chỉ để so sánh, vì thuật toán thật không có đáp án.
-- `self` (tự khởi tạo): dùng khoảng đầu xe đứng yên (`static_s` giây, mặc định 4.5 s; trên web nhỏ hơn thời gian đứng yên cấu hình trừ 0.5 s).
+- `self` (tự khởi tạo): dùng khoảng đầu xe đứng yên (`static_s` giây tính từ mẫu IMU đầu tiên, mặc định 4.5 s; trên web nhỏ hơn thời gian đứng yên cấu hình trừ 0.5 s).
   - Roll và pitch từ gia tốc kế trung bình $f = (f_x, f_y, f_z)$ lúc đứng yên, vì khi đó gia tốc kế chỉ đo trọng lực:
 
 $$\text{roll} = \mathrm{atan2}(f_y, f_z), \qquad \text{pitch} = \mathrm{atan2}\!\big(-f_x,\; \sqrt{f_y^2 + f_z^2}\big) \tag{10.10}$$
@@ -611,6 +611,7 @@ $$\text{roll} = \mathrm{atan2}(f_y, f_z), \qquad \text{pitch} = \mathrm{atan2}\!
   - Yaw: lúc đứng yên không đo được. Xe chạy theo hướng đầu xe nên mã lấy hướng của vận tốc GPS ở 3 lần đo đầu tiên có tốc độ trên 3 m/s, lấy trung bình theo vòng tròn: $\text{yaw} = \mathrm{atan2}(\overline{\sin h}, \overline{\cos h})$. Nếu không có lần đo nào đủ nhanh, mã đoán 0.
   - Vị trí: trung vị các số đọc GPS lúc đứng yên (trung vị để một lần báo sai không kéo lệch), trừ $R_0\, l$ nếu có bù ăng-ten.
   - Vận tốc đầu bằng 0.
+  - **Xe đang chạy ngay từ đầu** (dữ liệu 5B không có đoạn đứng yên). Mã xét `static_s` giây đầu: xe được coi là đứng yên nếu cả IMU (độ lệch chuẩn của $|f|$ nhỏ, con quay gần hằng số) lẫn GPS (độ dàn trải vị trí nhỏ hơn 3 lần độ lệch chuẩn GPS) đều yên. Nếu không thì dùng nhánh "đang chạy", chỉ dùng số đo, không dùng đáp án: vận tốc $v_0$ từ đường thẳng khớp qua các vị trí GPS 2 s đầu (có sửa bằng gia tốc từ đường parabol khớp qua 4 s đầu); yaw theo hướng của $v_0$; roll và pitch từ lực riêng trung bình 0.5 s đầu sau khi trừ gia tốc của xe ($f_g = f - R^\top a$, tính lặp 3 lần); vị trí là vị trí khớp tại giờ đầu trừ $R_0\, l$; độ lệch con quay đoán 0. Độ lệch chuẩn đặt cho các dây đầu: xoay 5°, 5°, 10°; vị trí bằng độ lệch chuẩn GPS; vận tốc 0.5 m/s.
 
 ### 10.7. Hàm chống số đọc GPS sai (Huber, Cauchy)
 
@@ -673,7 +674,7 @@ cùng sai số lớn nhất theo phương ngang, RMSE ngang trong các đoạn m
 | | Bản 2D | Bản 3D |
 |---|---|---|
 | Ẩn số mỗi nút | 5 ($\theta, v_x, v_y, x, y$) | 15 (xoay 3, vị trí 3, vận tốc 3, độ lệch 6) |
-| Khoảng nút | mỗi lần có GPS (25 mẫu IMU ở mặc định) | 1 giây |
+| Khoảng nút | mỗi lần có GPS (25 mẫu IMU ở mặc định) | lưới 1 giây, thêm nút ở mẫu có GPS |
 | Trọng lực | không có | có, $g = [0, 0, -9.81]$ |
 | Độ lệch IMU | không đổi, ba ẩn số cho cả đường (tuỳ chọn) | chậm đổi, mỗi nút một giá trị |
 | Ăng-ten lệch | không có | có (tuỳ chọn) |

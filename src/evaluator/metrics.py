@@ -1,6 +1,8 @@
 """Chấm điểm đúng như fg_simple.m (mục 7 trong file đó).
 
-Chấm tại các nút 1 Hz. Các chỉ số: RMSE ngang, RMSE 3D, max ngang, RMSE ngang lúc mất GPS,
+Chấm tại các nút của bộ ước lượng: lưới 1 giây, cộng thêm một nút ở mẫu IMU của mỗi lần đo GPS không rơi vào
+giây tròn (GPS 2 Hz hoặc có độ trễ). Truth được tra theo giờ gần nhất. Các kết quả 1 Hz đã lưu (kịch bản S1 đến S4)
+có đúng lưới 1 giây; kết quả của bộ dữ liệu khác có thể có nhiều nút hơn và giờ nút không đều. Các chỉ số: RMSE ngang, RMSE 3D, max ngang, RMSE ngang lúc mất GPS,
 RMSE vận tốc 3D, RMSE roll/pitch/yaw (độ, hiệu góc quy về [-180, 180)).
 """
 import numpy as np
@@ -59,10 +61,19 @@ def _max_h(e):
     return float(np.max(np.sqrt(np.sum(e[:, :2] ** 2, axis=1))))
 
 
+def nearest_index(t_ref, t):
+    """Chỉ số phần tử của t_ref (tăng dần) gần t nhất; t ngoài khoảng thì lấy đầu hoặc cuối.
+    Trên lưới đều bắt đầu từ 0 cho kết quả giống np.rint(t * fs)."""
+    t_ref, t = np.asarray(t_ref, float), np.asarray(t, float)
+    right = np.clip(np.searchsorted(t_ref, t), 1, len(t_ref) - 1)
+    left = right - 1
+    return np.where(np.abs(t_ref[right] - t) < np.abs(t - t_ref[left]), right, left)
+
+
 def score(ds, t_est, p_est, v_est, eul_est):
-    """eul_est: [roll, pitch, yaw] theo radian, mỗi nút một dòng."""
+    """eul_est: [roll, pitch, yaw] theo radian, mỗi nút một dòng. Truth được tra theo giờ gần nhất."""
     tr = ds.truth
-    idx = np.rint(np.asarray(t_est) * ds.fs).astype(int)
+    idx = nearest_index(tr.t, t_est)
     e = p_est - tr.p[idx]
     e_att = np.mod(eul_est - tr.eul[idx] + np.pi, 2 * np.pi) - np.pi
     in_out = np.zeros(len(t_est), bool)
@@ -79,10 +90,13 @@ def score(ds, t_est, p_est, v_est, eul_est):
 
 
 def references(ds):
-    """Hai dòng tham chiếu của bảng baseline: chỉ dùng GPS và chỉ dùng IMU (RMSE ngang)."""
+    """Hai dòng tham chiếu của bảng baseline: chỉ dùng GPS và chỉ dùng IMU (RMSE ngang).
+    Dòng chỉ-IMU bắt đầu từ vị trí, vận tốc, tư thế ĐÚNG (truth) nên không phải kết quả của bộ ước lượng."""
     s, tr = ds.sensor, ds.truth
-    z = lla2enu(s.gps_lla, s.lla0)
-    e_gps = z - tr.p[np.rint(s.t_gps * ds.fs).astype(int)]
+    z = s.gps_enu if s.gps_lla is None else lla2enu(s.gps_lla, s.lla0)
+    # giờ GPS đã sửa độ trễ khai báo; chỉ số truth nằm trong khoảng hợp lệ
+    t_corr = np.asarray(s.t_gps, float) - float(getattr(s, "gps_time_offset", 0.0))
+    e_gps = z - tr.p[nearest_index(tr.t, t_corr)]
     r0 = rot_from_euler(*tr.eul[0])
     pos = ins_integrate(s.t_imu, s.acc, s.gyro, tr.p[0], tr.v[0], r0)
     nodes = np.arange(0, len(s.t_imu), ds.fs)
