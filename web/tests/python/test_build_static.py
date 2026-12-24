@@ -69,6 +69,27 @@ def test_stills_exist_and_cover_every_saved_scenario(site):
     assert sorted(i["file"] for i in images) == sorted(os.listdir(folder))
 
 
+def repeats(pixels):
+    """Ảnh có phải là một mảnh lặp lại không (trình duyệt chụp đúng lúc khung hình đang đổi cỡ thì ra như vậy)."""
+    ink = 255 - pixels.astype("int16")
+    for part in (ink[:, ::16], ink.T[:, ::16]):
+        size = len(part)
+        for shift in range(size // 4, size - size // 8):
+            top, below = part[:size - shift], part[shift:]
+            if abs(top - below).sum() < 0.1 * max(top.sum(), 1):
+                return True
+    return False
+
+
+def test_stills_are_whole_pictures():
+    np, image = pytest.importorskip("numpy"), pytest.importorskip("PIL.Image")
+    folder = os.path.join(server.CONTENT, "img", "still")
+    good = np.full((400, 400), 255, "uint8")
+    good[20:30, 20:200] = good[100:300, 50:55] = good[295:300, 50:350] = 0
+    assert not repeats(good) and repeats(np.tile(good[:250, :300], (2, 2))[:400, :400])
+    assert [n for n in sorted(os.listdir(folder)) if repeats(np.asarray(image.open(os.path.join(folder, n)).convert("L")))] == []
+
+
 def test_no_recording_data_and_nothing_local(site):
     """Với KITTI chỉ có ảnh và sai số; không đường dẫn máy, không trang đăng nhập, không Plotly."""
     for run in load(site, "content", "still.json")["real"]["runs"]:

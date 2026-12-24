@@ -8,6 +8,7 @@ import { PROJECT_ROOT, delay, launchBrowser, startServer, waitForMatlabReady } f
 const OUT = join(PROJECT_ROOT, 'web', 'content', 'img', 'still');
 const PORT = 8791;
 const PANEL = 480;                                   // bề rộng một ô hình (px); ảnh gấp đôi để nét trên màn hình đặc
+const VIEW = 3600;                                   // chiều cao khung hình khi chụp (px)
 const FIGURES = { wide: 760, narrow: 358 };          // cột bài viết trên máy tính và trên điện thoại
 // Hai lần chạy KITTI: đoạn B4 không dùng để chọn hệ số nhiễu (web/sample/real_study_v2.json, nhóm "clean").
 const REAL = [['k1', 'Hệ số nhiễu IMU 1 (giá trị trong file mô tả)', 1], ['k20', 'Hệ số nhiễu IMU 20 (nhóm chọn)', 20]];
@@ -36,7 +37,8 @@ try {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
-  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1000, height: 1400, deviceScaleFactor: 2, mobile: false }, sessionId);
+  // Khung hình đủ cao cho mọi ô, để không phải chụp ra ngoài khung: khi đó trình duyệt đổi cỡ khung giữa chừng và có lúc cho ra ảnh lặp.
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1000, height: VIEW, deviceScaleFactor: 2, mobile: false }, sessionId);
   await browser.navigate(`${server.baseUrl}/documentation`);
   await browser.waitFor("document.querySelector('#article h1') !== null");
   // Các nút, số đọc theo chuột và câu chỉ cách kéo chuột không có nghĩa trong ảnh.
@@ -67,11 +69,19 @@ try {
   })()`);
 
   async function shoot(file, box) {
+    if (box.y + box.h > VIEW) throw new Error(`${file}: ô hình nằm ngoài khung ${VIEW} px`);
     const take = () => within(5000, cdp.send('Page.captureScreenshot', {
-      format: 'webp', quality: 82, captureBeyondViewport: true, clip: { x: box.x, y: box.y, width: box.w, height: box.h, scale: 1 },
+      format: 'webp', quality: 82, clip: { x: box.x, y: box.y, width: box.w, height: box.h, scale: 1 },
     }, sessionId), file);
     const again = async () => { await wake(); return take(); };
-    const { data } = await take().catch(again).catch(again);
+    // Chỉ nhận ảnh khi hai lần chụp liền nhau giống hệt.
+    let data = null;
+    for (let n = 0, last; data === null; n++) {
+      if (n === 8) throw new Error(`${file}: ảnh không đứng yên`);
+      const shot = (await take().catch(again).catch(again)).data;
+      if (shot === last) data = shot;
+      last = shot;
+    }
     writeFileSync(join(OUT, file), Buffer.from(data, 'base64'));
     return { file, w: Math.round(box.w), h: Math.round(box.h) };
   }
