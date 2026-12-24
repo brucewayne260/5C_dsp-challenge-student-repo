@@ -9,7 +9,9 @@ import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { PROJECT_ROOT, PYTHON_EXE, delay, launchBrowser } from './cdp_helper.mjs';
 
-const BASE = process.env.STATIC_BASE ?? '/ins-gps-5c/';   // đặt STATIC_BASE=/ để thử bản nằm ở gốc tên miền
+// STATIC_BASE=/ thử bản nằm ở gốc tên miền; STATIC_URL=https://... thử trang đang ở trên mạng (so với bản vừa tạo ở máy).
+const LIVE = process.env.STATIC_URL && new URL(process.env.STATIC_URL);
+const BASE = LIVE ? LIVE.pathname : process.env.STATIC_BASE ?? '/ins-gps-5c/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.md': 'text/markdown', '.csv': 'text/csv', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const json = (...path) => JSON.parse(readFileSync(join(PROJECT_ROOT, 'web', ...path), 'utf8'));
 
@@ -33,11 +35,11 @@ function serve(root) {
   return new Promise((resolve) => { server.listen(0, '127.0.0.1', () => resolve(server)); });
 }
 
-test('Bản web tĩnh: mọi trang, ảnh, đường dẫn và phần phát lại chạy được khi chỉ có file', { timeout: 240000 }, async (t) => {
+test('Bản web tĩnh: mọi trang, ảnh, đường dẫn và phần phát lại chạy được khi chỉ có file', { timeout: 400000 }, async (t) => {
   const out = mkdtempSync(join(tmpdir(), 'insgps_static_'));
   execFileSync(PYTHON_EXE, [join(PROJECT_ROOT, 'web', 'tools', 'build_static.py'), out, '--base', BASE], { stdio: 'pipe' });
-  const server = await serve(out);
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  const server = LIVE ? null : await serve(out);
+  const origin = LIVE ? LIVE.origin : `http://127.0.0.1:${server.address().port}`;
   const browser = await launchBrowser();
   const { evalJs, waitFor } = browser;
   await browser.cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }, browser.sessionId);
@@ -77,6 +79,7 @@ test('Bản web tĩnh: mọi trang, ảnh, đường dẫn và phần phát lạ
         for (const { path } of nav) {
           await open(path.slice(1));
           await waitFor("document.querySelector('#pager a') !== null");
+          await waitFor("![...document.querySelectorAll('.block-missing')].some((e) => e.textContent.startsWith('Đang tải'))");
           await delay(250);
           await images(`${path} @${width}`);
           assert.equal(await evalJs("document.querySelectorAll('.plot-missing, .block-missing').length"), 0, `${path}: có hình hoặc khối không mở được`);
@@ -175,7 +178,7 @@ test('Bản web tĩnh: mọi trang, ảnh, đường dẫn và phần phát lạ
     });
   } finally {
     await browser.close();
-    server.close();
+    server?.close();
     rmSync(out, { recursive: true, force: true });
   }
 });
