@@ -108,6 +108,12 @@ export async function mount(root, ctx) {
     if (value) views.play(Number(speed.value));
     else views.pause();
   };
+  const stepBack = el('button', { type: 'button' }, 'Lùi 1 bước');
+  const stepForward = el('button', { type: 'button' }, 'Tiến 1 bước');
+  stepBack.setAttribute('aria-label', 'Lùi một bước (1 giây dữ liệu)');
+  stepForward.setAttribute('aria-label', 'Tiến một bước (1 giây dữ liệu)');
+  stepBack.addEventListener('click', () => { setPlaying(false); views.step(-1); });
+  stepForward.addEventListener('click', () => { setPlaying(false); views.step(1); });
   play.addEventListener('click', () => setPlaying(!playing));
   speed.addEventListener('change', () => playing && views.play(Number(speed.value)));
   time.addEventListener('input', () => { setPlaying(false); views.setTime(Number(time.value)); clock.textContent = `${Number(time.value).toFixed(1)} s`; });
@@ -298,7 +304,7 @@ export async function mount(root, ctx) {
       notice,
       el('div', { className: 'sim-tabs' }, ...tabs.map((t) => t.button)),
       viewsBox,
-      el('div', { className: 'sim-playback' }, play, time, clock, speed),
+      el('div', { className: 'sim-playback' }, stepBack, play, stepForward, time, clock, speed),
       figureNote, failure, since, cardBox, offsets,
       el('div', { className: 'sim-actions' }, pinButton, figure, download, copy),
       pinBox, experiments, charts,

@@ -140,6 +140,7 @@ export function createViews3d({ space, map, charts }) {
     setTime(t) { clock.setTime(t); },
     play(speed = 1) { clock.play(speed); },
     pause() { clock.pause(); },
+    step(dir = 1) { clock.step(dir); },
     onTime(cb) {
       if (typeof cb === 'function') timeListeners.add(cb);
       return () => timeListeners.delete(cb);

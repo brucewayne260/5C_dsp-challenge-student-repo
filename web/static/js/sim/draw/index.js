@@ -134,6 +134,10 @@ export function createViews({ map, space, charts }) {
       clock.pause();
     },
 
+    step(dir = 1) {
+      clock.step(dir);
+    },
+
     onTime(callback) {
       if (typeof callback === 'function') {
         timeListeners.add(callback);

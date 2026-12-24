@@ -174,12 +174,65 @@ test('createClock starts at end, stays at end across duration changes, plays fro
   clock.pause();
   assert.equal(clock.playing, false);
 
-  // Reduced motion: play jumps to end without continuous animation
-  const rmClock = createClock({ reducedMotion: true });
+  // Reduced motion no longer jumps to the end: playback is stepped for everyone
+  const rmClock = createClock({ reducedMotion: true, raf: () => 1, cancelRaf: () => {} });
   rmClock.setDuration(60, false);
   rmClock.play(1);
-  assert.equal(rmClock.time, 60);
-  assert.equal(rmClock.playing, false);
+  assert.equal(rmClock.time, 0);
+  assert.equal(rmClock.playing, true);
+  rmClock.pause();
+});
+
+test('createClock plays in steps: 1 step = 1 s of data shown for 1 s / speed, last step lands on the end', () => {
+  for (const speed of [0.5, 1, 2, 4, 8]) {
+    for (const reducedMotion of [false, true]) {
+      let fakeNow = 0;
+      let queued = null;
+      const ticks = [];
+      const clock = createClock({
+        reducedMotion,
+        now: () => fakeNow,
+        raf: (fn) => { queued = fn; return 1; },
+        cancelRaf: () => { queued = null; },
+        onTick: (t) => ticks.push(t),
+      });
+      clock.setDuration(3.5, false);       // 3 whole steps, then the fractional end
+      clock.play(speed);
+      const stepMs = 1000 / speed;
+      const seen = [];
+      for (let i = 0; i < 10 && clock.playing; i++) {
+        fakeNow += stepMs / 2; queued(fakeNow);          // half a step: nothing moves
+        assert.equal(clock.time, seen.length ? seen[seen.length - 1] : 0);
+        fakeNow += stepMs / 2; queued(fakeNow);          // full step: exactly +1 s of data
+        seen.push(clock.time);
+      }
+      assert.deepEqual(seen, [1, 2, 3, 3.5], `speed ${speed} reducedMotion ${reducedMotion}`);
+      assert.equal(clock.playing, false);
+      assert.equal(clock.atEnd, true);
+    }
+  }
+});
+
+test('createClock step(dir) moves one whole second, pauses playback, and stays inside the run', () => {
+  let queued = null;
+  const clock = createClock({ now: () => 0, raf: (fn) => { queued = fn; return 1; }, cancelRaf: () => { queued = null; } });
+  clock.setDuration(10, false);
+  clock.setTime(2.4);
+  clock.play(1);
+  clock.step(1);
+  assert.equal(clock.playing, false);
+  assert.equal(clock.time, 3);
+  clock.step(-1);
+  assert.equal(clock.time, 2);
+  clock.setTime(0);
+  clock.step(-1);
+  assert.equal(clock.time, 0);
+  clock.setTime(9.5);
+  clock.step(1);
+  assert.equal(clock.time, 10);
+  assert.equal(clock.atEnd, true);
+  clock.step(1);
+  assert.equal(clock.time, 10);
 });
 
 test('createViews raises internal runSerial on different runs (same request & lengths) so every chart redraws, and skips static redraws on same-run playback', async () => {

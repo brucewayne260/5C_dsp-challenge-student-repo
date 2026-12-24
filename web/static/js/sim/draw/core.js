@@ -420,19 +420,31 @@ export function createClock({
   let rafId = null;
   let lastMs = 0;
 
+  // Phát theo từng bước: một bước là 1 giây dữ liệu, hiện trong 1 giây / tốc độ (ms = 1000 / speed).
+  // Bước cuối rơi đúng vào cuối đường chạy. Giống nhau cho mọi người, kể cả khi trình duyệt báo
+  // prefers-reduced-motion (tham số reducedMotion được giữ lại cho tương thích nhưng không còn ảnh hưởng).
+  function nextStepTime(dir) {
+    if (dir > 0) return Math.min(duration, Math.floor(time + 1e-9) + 1);
+    return Math.max(0, Math.ceil(time - 1e-9) - 1);
+  }
+
   function step(ts) {
     rafId = null;
     if (!playing) return;
     const curMs = Number.isFinite(ts) ? ts : now();
-    const dtSec = Math.min(0.1, Math.max(0, (curMs - lastMs) / 1000));
-    lastMs = curMs;
-    time = Math.min(duration, time + dtSec * speed);
-    atEnd = time >= duration - 1e-6;
-    if (onTick) onTick(time);
-    if (atEnd) {
-      time = duration;
-      playing = false;
-      return;
+    const stepMs = 1000 / speed;
+    const waited = curMs - lastMs;
+    if (waited >= stepMs - 1e-6) {
+      // lastMs cộng đúng một bước để không trôi thời gian; nếu tab bị treo lâu thì không nhảy nhiều bước.
+      lastMs = waited > 2 * stepMs ? curMs : lastMs + stepMs;
+      time = nextStepTime(1);
+      atEnd = time >= duration - 1e-6;
+      if (onTick) onTick(time);
+      if (atEnd) {
+        time = duration;
+        playing = false;
+        return;
+      }
     }
     rafId = raf(step);
   }
@@ -470,14 +482,6 @@ export function createClock({
     },
     play(newSpeed = 1) {
       speed = Math.max(0.5, Math.min(8, Number.isFinite(newSpeed) ? newSpeed : 1));
-      if (reducedMotion) {
-        // Respect prefers-reduced-motion: jump to end instead of animating continuously
-        playing = false;
-        time = duration;
-        atEnd = true;
-        if (onTick) onTick(time);
-        return;
-      }
       if (time >= duration - 1e-6) {
         time = 0;
         atEnd = false;
@@ -493,6 +497,13 @@ export function createClock({
         cancelRaf(rafId);
         rafId = null;
       }
+    },
+    // Lùi (dir < 0) hoặc tiến (dir > 0) đúng một bước 1 giây dữ liệu; dừng phát nếu đang phát.
+    step(dir = 1) {
+      this.pause();
+      time = nextStepTime(dir >= 0 ? 1 : -1);
+      atEnd = time >= duration - 1e-6;
+      if (onTick) onTick(time);
     },
     destroy() {
       this.pause();

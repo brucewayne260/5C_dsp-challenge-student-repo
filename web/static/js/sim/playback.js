@@ -19,6 +19,12 @@ export function createPlayback(views) {
     if (value) views.play(Number(speed.value));
     else views.pause();
   };
+  const back = el('button', { type: 'button' }, 'Lùi 1 bước');
+  const forward = el('button', { type: 'button' }, 'Tiến 1 bước');
+  back.setAttribute('aria-label', 'Lùi một bước (1 giây dữ liệu)');
+  forward.setAttribute('aria-label', 'Tiến một bước (1 giây dữ liệu)');
+  back.addEventListener('click', () => { setPlaying(false); views.step(-1); });
+  forward.addEventListener('click', () => { setPlaying(false); views.step(1); });
   play.addEventListener('click', () => setPlaying(!playing));
   speed.addEventListener('change', () => playing && views.play(Number(speed.value)));
   time.addEventListener('input', () => {
@@ -32,7 +38,7 @@ export function createPlayback(views) {
     if (playing && t >= Number(time.max)) setPlaying(false);
   });
   return {
-    element: el('div', { className: 'sim-playback' }, play, time, clock, speed),
+    element: el('div', { className: 'sim-playback' }, back, play, forward, time, clock, speed),
     setEnd(t) { time.max = t; },
   };
 }

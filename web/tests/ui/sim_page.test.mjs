@@ -484,15 +484,27 @@ test('Stage 3 Part A Items 5, 6, 7b, 8 + Planner Stage 3A findings: Live MATLAB 
     await browser.evalJs(`history.forward()`);
     await browser.waitFor(`location.search.includes('path_type=line') && document.getElementById('sim-path_type')?.value === 'line'`, 10000);
 
-    // prefers-reduced-motion: reload /mo-phong with reduced-motion=reduce, move slider to 0, press Phát -> jumps to END
+    // prefers-reduced-motion: Phát no longer jumps to the end. Playback is stepped for everyone:
+    // 1 step = 1 s of data, shown for 1 s at 1x. Then the step buttons move one whole second.
     await browser.setReducedMotion(true);
     await browser.navigate(`${BASE_URL}/mo-phong`);
     await browser.waitFor(`document.querySelector('.sim-cards')?.dataset?.pending === 'false'`, 15000);
     await browser.evalJs(`(() => { const t = document.querySelector('.sim-playback input[type="range"]'); t.value = '0'; t.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-    await browser.evalJs(`[...document.querySelectorAll('.sim-playback button')].find(b => b.textContent.trim() === 'Phát').click()`);
-    await delay(150);
-    const rmTime = await browser.evalJs(`Number(document.querySelector('.sim-playback input[type="range"]').value)`);
-    assert.ok(rmTime >= 59.0, `Under prefers-reduced-motion, Phát should jump cleanly to end, got ${rmTime}`);
+    const simTime = () => browser.evalJs(`Number(document.querySelector('.sim-playback input[type="range"]').value)`);
+    const simBtn = (name) => browser.evalJs(`[...document.querySelectorAll('.sim-playback button')].find(b => b.textContent.trim() === ${JSON.stringify(name)}).click()`);
+    await simBtn('Phát');
+    await delay(300);
+    const rmT0 = await simTime();
+    assert.ok(rmT0 < 1, `Under reduced motion, Phát must not jump; after 0.3 s time is ${rmT0}`);
+    await delay(1300);
+    const rmT1 = await simTime();
+    assert.ok(rmT1 >= 1 && rmT1 <= 2, `After about 1.6 s at 1x, one or two whole steps are expected, got ${rmT1}`);
+    await simBtn('Dừng');
+    const pausedAt = await simTime();
+    await simBtn('Tiến 1 bước');
+    assert.equal(await simTime(), Math.floor(pausedAt + 1e-9) + 1, 'Tiến 1 bước moves one whole second');
+    await simBtn('Lùi 1 bước');
+    assert.equal(await simTime(), Math.floor(pausedAt + 1e-9), 'Lùi 1 bước moves back one whole second');
 
     // Restore normal motion, reload /mo-phong, press Phát from end (starts playing from 0), and leave page while playing
     await browser.setReducedMotion(false);
