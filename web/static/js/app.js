@@ -2,6 +2,7 @@
 import { renderMarkdown, setContext, disposePage } from './markdown.js';
 import { parseGlossary, renderGlossary } from './pages/glossary.js';
 import { request, gateFetch, loginUrl, loadModule } from './net.js';
+import { STATIC, toUrl, toRoute, staticFetch } from './site.js';
 
 const SITE = 'Kết hợp IMU và GPS';
 const $ = (id) => document.getElementById(id);
@@ -21,7 +22,7 @@ function toLogin() {
   leaving = true;
   location.replace(loginUrl(location.pathname + location.search));
 }
-window.fetch = gateFetch(window.fetch.bind(window), toLogin);
+window.fetch = gateFetch(STATIC ? staticFetch(window.fetch.bind(window)) : window.fetch.bind(window), toLogin);
 
 export const api = (path, body) => request(window.fetch, path, body, { limit: limits?.body_bytes, onLogin: toLogin });
 
@@ -43,7 +44,7 @@ async function getText(url) {
 
 export function navigate(path) {
   const url = new URL(path, location.origin);
-  history.pushState(null, '', url.pathname + url.search + url.hash);
+  history.pushState(null, '', toUrl(toRoute(url.pathname) + url.search + url.hash));
   show();
 }
 
@@ -53,7 +54,7 @@ const pages = () => sections().flatMap((p) => [p, ...(p.children ?? [])]);
 
 function link(href, text, current) {
   const a = document.createElement('a');
-  a.href = href;
+  a.href = toUrl(href);
   a.textContent = text;
   if (current) a.setAttribute('aria-current', 'page');
   return a;
@@ -191,7 +192,7 @@ async function renderPage(path, root, mine) {
 }
 
 async function show() {
-  const path = norm(location.pathname);
+  const path = norm(toRoute(location.pathname));
   setDrawer(false);
   if (path === currentPath) {
     // Mô phỏng tự đọc lại địa chỉ, không cuộn đi đâu.
@@ -238,7 +239,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a[href]');
   if (!a || a.target || a.hasAttribute('download') || a.classList.contains('skip')) return;
   const url = new URL(a.getAttribute('href'), location.href);
-  if (url.origin !== location.origin || /^\/(api|static|content)\//.test(url.pathname)) return;
+  if (url.origin !== location.origin || /^\/(api|static|content)\//.test(toRoute(url.pathname))) return;
   e.preventDefault();
   navigate(url.pathname + url.search + url.hash);
 });
@@ -251,13 +252,13 @@ $('backdrop').addEventListener('click', () => setDrawer(false));
 function loadKatex() {
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/static/vendor/katex/katex.min.css';
+  css.href = toUrl('/static/vendor/katex/katex.min.css');
   if (globalThis.__boot?.css) css.onerror = () => globalThis.__boot.css(css);
   document.head.append(css);
-  if (globalThis.__boot?.loadScript) return globalThis.__boot.loadScript('/static/vendor/katex/katex.min.js').then(() => window.katex, () => null);
+  if (globalThis.__boot?.loadScript) return globalThis.__boot.loadScript(toUrl('/static/vendor/katex/katex.min.js')).then(() => window.katex, () => null);
   return new Promise((resolve) => {
     const s = document.createElement('script');
-    s.src = '/static/vendor/katex/katex.min.js';
+    s.src = toUrl('/static/vendor/katex/katex.min.js');
     s.onload = () => resolve(window.katex);
     s.onerror = () => resolve(null);
     document.head.append(s);

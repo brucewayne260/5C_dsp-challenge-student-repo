@@ -1,5 +1,6 @@
 // Tab "Không gian (3D)" của trang Mô phỏng. Đặt cạnh index.js khi chuyển vào web.
 import { loadModule } from '../net.js';
+import { STATIC, toUrl, isLive, keepLive } from '../site.js';
 import { createControls, fromQuery, toQuery } from './controls.js';
 import { createReference, addPin, pinTitle } from './compare.js';
 import { createPlayback } from './playback.js';
@@ -15,12 +16,13 @@ function el(tag, props = {}, ...children) {
 export function tabs(current) {
   const row = el('nav', { className: 'sim-mode' }, ...[['2d', '/mo-phong', 'Mặt phẳng (2D)'], ['3d', '/mo-phong?view=3d', 'Không gian (3D)'], ['real', '/mo-phong?view=real', 'Dữ liệu thật (KITTI)']]
     .map(([key, href, title]) => {
-      const a = el('a', { href }, title);
+      const a = el('a', { href: toUrl(href) }, title);
       if (key === current) a.setAttribute('aria-current', 'page');
       return a;
     }));
   // Đường dẫn tới bài hướng dẫn nằm ngay dưới hàng tab, ở cả ba tab.
-  return el('div', { className: 'sim-top' }, row, el('p', { className: 'sim-guide' }, el('a', { href: '/documentation/huong-dan-mo-phong' }, 'Xem hướng dẫn dùng trang này')));
+  return el('div', { className: 'sim-top' }, row, el('p', { className: 'sim-guide' }, el('a', { href: toUrl('/documentation/huong-dan-mo-phong') }, 'Xem hướng dẫn dùng trang này'),
+    ...(STATIC && isLive(location.search) ? [' · ', el('a', { href: toUrl(current === '3d' ? '/mo-phong?view=3d' : '/mo-phong') }, 'Về trang ảnh')] : [])));
 }
 
 // ctx.api ném lỗi có .key và .status (409: lời giải bị thay, 410: dữ liệu đã bỏ, 503: thiếu GTSAM). Trả về hàm dọn.
@@ -185,7 +187,7 @@ export async function mount3d(root, ctx, signal) {
     const { params, options } = split(values);
     const query = matlab ? `?view=3d${toQuery(address.parameters, { ...params, ...options }).replace('?', '&')}`
       : storedAddress(samples.find((x) => x.name === choice.value), options);
-    history.replaceState(history.state, '', `${location.pathname}${query}`);
+    history.replaceState(history.state, '', `${location.pathname}${keepLive(query)}`);
   }
   const controls = createControls(side, {
     // Các bộ ở đây là cả kịch bản tuần 2, không phải cảm biến IMU: tab tự vẽ nút cho chúng.
@@ -230,7 +232,8 @@ export async function mount3d(root, ctx, signal) {
       linkNote.hidden = true;
       open();
     });
-    side.prepend(el('p', { className: 'sim-notice' }, 'Máy này không chạy được MATLAB nên hãy chọn một bộ dữ liệu lưu sẵn:'), choice, linkNote);
+    side.prepend(el('p', { className: 'sim-notice' }, STATIC ? 'Bản web này phát lại các bộ đã tính sẵn nên các nút chỉnh bị khóa. Hãy chọn một bộ:'
+      : 'Máy này không chạy được MATLAB nên hãy chọn một bộ dữ liệu lưu sẵn:'), choice, linkNote);
     controls.lock(locked);
     // Đường dẫn: chọn bộ được nêu; chỉ nhận các tùy chọn của bộ giải, thiết lập khác thì cần MATLAB.
     follow = () => {
@@ -240,7 +243,7 @@ export async function mount3d(root, ctx, signal) {
       const given = schema.parameters.filter((p) => query.has(p.key));
       const usable = gtsam ? given.filter((p) => optionKeys.has(p.key) && !refused.includes(p.key)) : [];
       linkNote.hidden = usable.length === given.length;
-      linkNote.textContent = `Đường dẫn này cần MATLAB vì không có bộ lưu sẵn đúng với nó. Đang hiện bộ “${samples.find((x) => x.name === choice.value).title}”.`;
+      linkNote.textContent = `${STATIC ? 'Chưa có bộ tính sẵn cho thiết lập trong đường dẫn này.' : 'Đường dẫn này cần MATLAB vì không có bộ lưu sẵn đúng với nó.'} Đang hiện bộ “${samples.find((x) => x.name === choice.value).title}”.`;
       open(Object.fromEntries(usable.map((p) => [p.key, values[p.key]])));
     };
     follow();

@@ -1,22 +1,27 @@
 // Trang Mô phỏng: nối bảng điều chỉnh, máy chủ và các hình vẽ.
 import { loadModule } from '../net.js';
+import { STATIC, toUrl, isLive, keepLive } from '../site.js';
 import { createRequester } from './requests.js';
 import { createControls, fromQuery, toQuery, defaults } from './controls.js';
 import { cards, pinTitle, addPin, verdict, differing, matchSample, valueText, createReference, sinceText, offsetRows, EXPERIMENTS } from './compare.js';
 import { mount3d, tabs as modeTabs } from './index3d.js';
 import { mountReal } from './indexReal.js';
+import { mountStill } from './stillPage.js';
 import { FIGURE_WAIT, showFigure, showDownload, copyAddress, createSweep } from './dialogs.js';
 
 let cleanup = [];
 let resync = null;
 
 const viewNow = () => ({ '3d': '3d', real: 'real' }[new URLSearchParams(location.search).get('view')] ?? '2d');
+// Bản tĩnh: mỗi tab mở bằng ảnh; phần phát lại chuyển động có live=1 trong địa chỉ. Dữ liệu thật chỉ có ảnh.
+const stillNow = () => STATIC && (viewNow() === 'real' || !isLive(location.search));
+const screenNow = () => (stillNow() ? `still-${viewNow()}` : viewNow());
 let shown = null;        // tab đang dựng, và chỗ dựng để đổi tab
 let place = null;
 
 // app.js gọi khi địa chỉ đổi mà vẫn ở trang này (nút Back, bấm lại mục Mô phỏng, đổi tab).
 export const sync = () => {
-  if (place && viewNow() !== shown) return mount(place.root, place.ctx);
+  if (place && screenNow() !== shown) return mount(place.root, place.ctx);
   return resync?.();
 };
 
@@ -35,7 +40,13 @@ export function unmount() {
 export async function mount(root, ctx) {
   unmount();
   place = { root, ctx };
-  shown = viewNow();
+  shown = screenNow();
+  if (stillNow()) {
+    const leaving = new AbortController();
+    cleanup.push(() => leaving.abort());
+    resync = await mountStill(root, ctx, viewNow(), leaving.signal);
+    return;
+  }
   if (shown !== '2d') {
     const [open, name] = shown === 'real' ? [mountReal, 'Dữ liệu thật (KITTI)'] : [mount3d, 'Không gian (3D)'];
     const leaving = new AbortController();
@@ -279,7 +290,7 @@ export async function mount(root, ctx) {
   const copy = el('button', { type: 'button' }, 'Chép đường dẫn');
   copy.addEventListener('click', () => {
     // Địa chỉ phải theo bảng điều chỉnh, không chờ bước lịch sử; cả khi đang xem ví dụ lưu sẵn.
-    history.replaceState(history.state, '', `${location.pathname}${toQuery(schema.parameters, controls.values)}`);
+    history.replaceState(history.state, '', `${location.pathname}${keepLive(toQuery(schema.parameters, controls.values))}`);
     followAddress?.();
     copyAddress(ctx);
   });
@@ -308,7 +319,7 @@ export async function mount(root, ctx) {
       figureNote, failure, since, cardBox, offsets,
       el('div', { className: 'sim-actions' }, pinButton, figure, download, copy),
       pinBox, experiments, charts,
-      el('p', {}, el('a', { href: '/documentation/imu-va-nhieu-trang' }, 'Vì sao phổ của nhiễu nằm ở mức 2N²?')))));
+      el('p', {}, el('a', { href: toUrl('/documentation/imu-va-nhieu-trang') }, 'Vì sao phổ của nhiễu nằm ở mức 2N²?')))));
 
   if (online) {
     requester.request(controls.values);
@@ -347,13 +358,13 @@ export async function mount(root, ctx) {
     choice.value = match?.name ?? kept;
     history.replaceState({ sample: choice.value }, '', location.href);
     linkNote.hidden = !asked || !!match;
-    linkNote.textContent = `Đường dẫn này cần MATLAB vì không có ví dụ lưu sẵn đúng với nó. Đang hiện ví dụ “${samples.find((s) => s.name === choice.value).title}”.`;
+    linkNote.textContent = `${STATIC ? 'Chưa có ví dụ tính sẵn cho thiết lập trong đường dẫn này.' : 'Đường dẫn này cần MATLAB vì không có ví dụ lưu sẵn đúng với nó.'} Đang hiện ví dụ “${samples.find((s) => s.name === choice.value).title}”.`;
   };
   // Người đọc chọn ví dụ khác: địa chỉ ghi đúng thiết lập của ví dụ đang xem.
   choice.addEventListener('change', () => {
     const sample = samples.find((s) => s.name === choice.value);
     const shown = { ...defaults(schema.parameters), ...sample.params };
-    history.pushState({ sample: sample.name }, '', `${location.pathname}${toQuery(schema.parameters, shown)}`);
+    history.pushState({ sample: sample.name }, '', `${location.pathname}${keepLive(toQuery(schema.parameters, shown))}`);
     linkNote.hidden = true;
     open();
   });
@@ -362,7 +373,12 @@ export async function mount(root, ctx) {
     pick();
     if (choice.value !== before) open();
   };
-  side.prepend(el('p', { className: 'sim-notice' }, 'Máy này không chạy được MATLAB nên các nút chỉnh bị khóa. Hãy chọn một ví dụ lưu sẵn:'), choice, linkNote);
+  if (STATIC) {
+    // Những phần chỉ có khi MATLAB đang chạy thì không hiện ra, thay vì hiện rồi khóa.
+    figure.hidden = download.hidden = sweep.element.hidden = experiments.hidden = true;
+  }
+  side.prepend(el('p', { className: 'sim-notice' }, STATIC ? 'Bản web này phát lại các ví dụ đã tính sẵn nên các nút chỉnh bị khóa. Hãy chọn một ví dụ:'
+    : 'Máy này không chạy được MATLAB nên các nút chỉnh bị khóa. Hãy chọn một ví dụ lưu sẵn:'), choice, linkNote);
   pick();
   await open();
 }

@@ -712,6 +712,7 @@ def find_sweep(sweep_id):
 
 # tên kết quả lưu sẵn (giữ trong API) -> file JSON (tên tiếng Anh)
 SAMPLE_FILES = {"gps-nhieu-manh": "gps-strong-noise", "gps-sai-huber": "gps-wrong-huber",
+                "gps-sai": "gps-wrong", "mat-gps": "gps-gap",
                 "imu-lech-chua": "imu-offset-fixed", "imu-lech": "imu-offset", "imu-nhieu-manh": "imu-strong-noise",
                 "khong-loc": "no-filter", "tat-ca": "all-faults", "tin-gps-qua": "overtrust-gps",
                 "xe-chay-nhanh": "fast-car"}

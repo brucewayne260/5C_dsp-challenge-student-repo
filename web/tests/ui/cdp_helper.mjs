@@ -11,7 +11,7 @@ export const PYTHON_EXE =
   process.env.INSGPS_PYTHON ||
   (process.env.USERPROFILE ? join(process.env.USERPROFILE, 'miniforge3', 'envs', 'ins_gps', 'python.exe') : 'python');
 export const EDGE_EXE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-export const TEST_PORT = 8774;
+export const TEST_PORT = Number(process.env.INSGPS_TEST_PORT) || 8774;   // đặt cổng khác nhau để chạy nhiều bài thử cùng lúc
 export const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
 
 export function delay(ms) {

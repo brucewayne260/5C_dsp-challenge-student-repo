@@ -7,7 +7,7 @@ Kho mã gồm bốn phần:
 - bộ sinh dữ liệu mô phỏng (`src/data_generator/`);
 - thuật toán kết hợp (`src/algorithm/`);
 - bộ chấm điểm (`src/evaluator/`);
-- một trang web giải thích thuật toán và cho chạy thử (`web/`), chạy trên máy của bạn qua địa chỉ `http://127.0.0.1:8766`.
+- một trang web giải thích thuật toán (`web/`), có hai bản: **bản tĩnh** mở được ngay tại <https://haiphonguyen.github.io/ins-gps-5c/>, không cần cài gì; và **bản đầy đủ** chạy trên máy của bạn qua địa chỉ `http://127.0.0.1:8766`, có MATLAB để tự chỉnh thông số.
 
 Hai bản của mỗi phần: `baseline/` là bản 2D theo đề bài chung (MATLAB), `advanced/` là bản 3D mở rộng (MATLAB sinh dữ liệu, Python và GTSAM giải).
 
@@ -21,6 +21,7 @@ Hai bản của mỗi phần: `baseline/` là bản 2D theo đề bài chung (MA
 | Bộ sinh dữ liệu, từng công thức | [docs/data-generator.md](docs/data-generator.md) (bản PDF: [docs/data-generator.pdf](docs/data-generator.pdf)) |
 | Thuật toán, từng công thức và mã giả | [docs/algorithm.md](docs/algorithm.md) (bản PDF: [docs/algorithm.pdf](docs/algorithm.pdf)) |
 | Bản 3D và các kịch bản S1 đến S4 | [reports/baseline-3d.md](reports/baseline-3d.md) |
+| Bản web tĩnh: khác gì bản đầy đủ, cách cập nhật | [web/README.md](web/README.md#bản-web-tĩnh) |
 | Mở web cho bạn bè bằng mật khẩu | [docs/public-mode-guide.md](docs/public-mode-guide.md) |
 | Giấy phép của phần mềm và dữ liệu bên ngoài | [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) |
 
@@ -36,7 +37,7 @@ conda env create -f environment.yml
 Môi trường có tên `ins_gps`. `run_web.bat` tự tìm nó trong thư mục cá nhân của bạn.
 3. Cài MATLAB R2025a, rồi trong môi trường `ins_gps` chạy `pip install matlabengine==25.1` (bộ MATLAB Engine cho Python). Kho không kèm MATLAB.
 
-## Chạy web
+## Chạy web (bản đầy đủ)
 
 Ở thư mục gốc của kho, bấm đúp `run_web.bat`, hoặc gõ `run_web.bat` trong cửa sổ lệnh. Trình duyệt mở trang trên máy bạn. Muốn tắt web, đóng cửa sổ lệnh.
 

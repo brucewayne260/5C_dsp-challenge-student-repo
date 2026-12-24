@@ -95,3 +95,18 @@
 .sim-real-box summary { cursor: pointer; padding: 4px 0; font-weight: 600; }
 
 .sim-guide { margin: -6px 0 12px; font-size: 0.95em; }
+
+/* Bản tĩnh: ảnh của các lần chạy đã tính sẵn. */
+.still-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.still-pick label { font-weight: 700; }
+.still-pick select, .still-pick button { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: var(--radius); padding: 6px 12px; min-height: 40px; }
+.still-pick select { flex: 0 1 340px; min-width: 0; }
+.still-pick button { cursor: pointer; }
+.still-pick button:disabled { cursor: default; color: var(--muted); background: var(--panel); }
+.still-setting { color: var(--muted); }
+.still-live { border: 1px solid var(--accent); border-radius: var(--radius); padding: 8px 14px; text-decoration: none; font-weight: 600; }
+.still-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+.article .still-grid img { width: 100%; }
+.plot.still, .plot.tall.still { height: auto; }
+.site-note { max-width: var(--article-w); margin: 32px auto 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { .still-pick select { flex: 1 1 100%; } }

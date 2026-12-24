@@ -78,7 +78,7 @@ def test_run_without_matlab_is_503(port):
 def test_stored_samples(port):
     status, data, _ = ask(port, "GET", "/api/sim/samples")
     samples = json.loads(data)["samples"]
-    assert status == 200 and len(samples) == 10
+    assert status == 200 and len(samples) == 12
     for item in samples:
         # sáu kết quả cũ không có khoá mới: thiếu nghĩa là mặc định (tắt)
         assert item["title"] and server.check_params(dict(DEFAULTS, **item["params"]))
@@ -274,7 +274,7 @@ def test_make_sim_samples_matches_server_sample_files():
     with open(script, encoding="utf-8") as fh:
         text = fh.read()
     pairs = re.findall(r"^\s*'([a-z0-9-]+)',\s*'([a-z0-9-]+)',\s*'", text, re.MULTILINE)
-    assert len(pairs) == 10
+    assert len(pairs) == 12
     mapping = {k: v for k, v in pairs if k != v}
     assert mapping == server.SAMPLE_FILES
     for _key, fname in pairs:

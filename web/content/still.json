@@ -1,0 +1,1006 @@
+{
+ "figures": {
+  "ban-do": {
+   "wide": {
+    "file": "fig-ban-do-wide.webp",
+    "w": 760,
+    "h": 420
+   },
+   "narrow": {
+    "file": "fig-ban-do-narrow.webp",
+    "w": 358,
+    "h": 278
+   }
+  },
+  "tin-hieu-imu": {
+   "wide": {
+    "file": "fig-tin-hieu-imu-wide.webp",
+    "w": 760,
+    "h": 540
+   },
+   "narrow": {
+    "file": "fig-tin-hieu-imu-narrow.webp",
+    "w": 358,
+    "h": 540
+   }
+  },
+  "sai-so-theo-thoi-gian": {
+   "wide": {
+    "file": "fig-sai-so-theo-thoi-gian-wide.webp",
+    "w": 760,
+    "h": 420
+   },
+   "narrow": {
+    "file": "fig-sai-so-theo-thoi-gian-narrow.webp",
+    "w": 358,
+    "h": 420
+   }
+  },
+  "sai-so-theo-muc-nhieu": {
+   "wide": {
+    "file": "fig-sai-so-theo-muc-nhieu-wide.webp",
+    "w": 760,
+    "h": 700
+   },
+   "narrow": {
+    "file": "fig-sai-so-theo-muc-nhieu-narrow.webp",
+    "w": 358,
+    "h": 700
+   }
+  }
+ },
+ "2d": {
+  "baseline": [
+   {
+    "file": "2d-baseline-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.31 m, GPS 3.10 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-baseline-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.31 m."
+   },
+   {
+    "file": "2d-baseline-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-baseline-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-baseline-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.31 m, chỉ GPS 3.10 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-baseline-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.31 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-baseline-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 7830034489.4 xuống 127.2 sau 5 vòng lặp."
+   },
+   {
+    "file": "2d-baseline-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "gps-nhieu-manh": [
+   {
+    "file": "2d-gps-nhieu-manh-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 1.11 m, GPS 11.66 m, chỉ IMU 349.34 m."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 1.11 m."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 1.11 m, chỉ GPS 11.66 m, chỉ IMU 349.34 m."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 1.11 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 109628951385.9 xuống 127.4 sau 7 vòng lặp."
+   },
+   {
+    "file": "2d-gps-nhieu-manh-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "imu-nhieu-manh": [
+   {
+    "file": "2d-imu-nhieu-manh-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.59 m, GPS 3.10 m, chỉ IMU 99.21 m."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.59 m."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.59 m, chỉ GPS 3.10 m, chỉ IMU 99.21 m."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.59 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 19553510.9 xuống 125.5 sau 6 vòng lặp."
+   },
+   {
+    "file": "2d-imu-nhieu-manh-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "khong-loc": [
+   {
+    "file": "2d-khong-loc-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.31 m, GPS 3.10 m, chỉ IMU 99.67 m."
+   },
+   {
+    "file": "2d-khong-loc-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.31 m."
+   },
+   {
+    "file": "2d-khong-loc-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Không lọc."
+   },
+   {
+    "file": "2d-khong-loc-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Không lọc)."
+   },
+   {
+    "file": "2d-khong-loc-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.31 m, chỉ GPS 3.10 m, chỉ IMU 99.67 m."
+   },
+   {
+    "file": "2d-khong-loc-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.31 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-khong-loc-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 7830410550.7 xuống 127.2 sau 5 vòng lặp."
+   },
+   {
+    "file": "2d-khong-loc-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "xe-chay-nhanh": [
+   {
+    "file": "2d-xe-chay-nhanh-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.28 m, GPS 3.10 m, chỉ IMU 251.99 m."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.28 m."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.28 m, chỉ GPS 3.10 m, chỉ IMU 251.99 m."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.28 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 12134568672.4 xuống 127.5 sau 5 vòng lặp."
+   },
+   {
+    "file": "2d-xe-chay-nhanh-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "tin-gps-qua": [
+   {
+    "file": "2d-tin-gps-qua-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.41 m, GPS 3.10 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-tin-gps-qua-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.41 m."
+   },
+   {
+    "file": "2d-tin-gps-qua-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-tin-gps-qua-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-tin-gps-qua-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.41 m, chỉ GPS 3.10 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-tin-gps-qua-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.41 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-tin-gps-qua-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 7830034489.4 xuống 3143.6 sau 5 vòng lặp."
+   },
+   {
+    "file": "2d-tin-gps-qua-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "imu-lech": [
+   {
+    "file": "2d-imu-lech-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 10.44 m, GPS 3.10 m, chỉ IMU 88.82 m."
+   },
+   {
+    "file": "2d-imu-lech-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 10.44 m."
+   },
+   {
+    "file": "2d-imu-lech-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-imu-lech-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-imu-lech-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 10.44 m, chỉ GPS 3.10 m, chỉ IMU 88.82 m."
+   },
+   {
+    "file": "2d-imu-lech-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 10.44 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-imu-lech-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 7722665984.9 xuống 1869.3 sau 11 vòng lặp."
+   },
+   {
+    "file": "2d-imu-lech-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "imu-lech-chua": [
+   {
+    "file": "2d-imu-lech-chua-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.39 m, GPS 3.10 m, chỉ IMU 88.82 m."
+   },
+   {
+    "file": "2d-imu-lech-chua-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.39 m."
+   },
+   {
+    "file": "2d-imu-lech-chua-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-imu-lech-chua-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-imu-lech-chua-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.39 m, chỉ GPS 3.10 m, chỉ IMU 88.82 m."
+   },
+   {
+    "file": "2d-imu-lech-chua-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.39 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-imu-lech-chua-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 6745864642.8 xuống 126.4 sau 9 vòng lặp."
+   },
+   {
+    "file": "2d-imu-lech-chua-8.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "7. Độ lệch IMU ước lượng (dải 3σ so với giá trị thật). Độ lệch IMU ước lượng: ax: ước lượng 15.4 ± 1.8 mg (thật 15.0 mg); ay: ước lượng -9.9 ± 2.1 mg (thật -10.0 mg); gyro: ước lượng 0.290 ± 0.153 °/s (thật 0.250 °/s)."
+   },
+   {
+    "file": "2d-imu-lech-chua-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "mat-gps": [
+   {
+    "file": "2d-mat-gps-1.webp",
+    "w": 480,
+    "h": 451,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.42 m, GPS 3.19 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-mat-gps-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.42 m."
+   },
+   {
+    "file": "2d-mat-gps-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-mat-gps-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-mat-gps-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.42 m, chỉ GPS 3.19 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-mat-gps-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.42 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-mat-gps-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 6147274430.6 xuống 99.5 sau 5 vòng lặp."
+   },
+   {
+    "file": "2d-mat-gps-matlab.webp",
+    "w": 1174,
+    "h": 812,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "gps-sai": [
+   {
+    "file": "2d-gps-sai-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.64 m, GPS 9.66 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-gps-sai-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.64 m."
+   },
+   {
+    "file": "2d-gps-sai-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-gps-sai-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-gps-sai-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.64 m, chỉ GPS 9.66 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-gps-sai-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.64 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-gps-sai-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 70706094982.1 xuống 1244.9 sau 6 vòng lặp."
+   },
+   {
+    "file": "2d-gps-sai-matlab.webp",
+    "w": 1174,
+    "h": 796,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "gps-sai-huber": [
+   {
+    "file": "2d-gps-sai-huber-1.webp",
+    "w": 480,
+    "h": 451,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.29 m, GPS 9.66 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-gps-sai-huber-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.29 m."
+   },
+   {
+    "file": "2d-gps-sai-huber-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-gps-sai-huber-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-gps-sai-huber-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.29 m, chỉ GPS 9.66 m, chỉ IMU 99.65 m."
+   },
+   {
+    "file": "2d-gps-sai-huber-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.29 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-gps-sai-huber-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 67034147679.5 xuống 484.1 sau 5 vòng lặp."
+   },
+   {
+    "file": "2d-gps-sai-huber-matlab.webp",
+    "w": 1174,
+    "h": 796,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ],
+  "tat-ca": [
+   {
+    "file": "2d-tat-ca-1.webp",
+    "w": 480,
+    "h": 481,
+    "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D: RMSE kết hợp 0.94 m, GPS 9.30 m, chỉ IMU 88.82 m."
+   },
+   {
+    "file": "2d-tat-ca-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo theo thời gian 0 đến 60 giây, RMSE kết hợp 0.94 m."
+   },
+   {
+    "file": "2d-tat-ca-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU (501 mốc thời gian), Lọc: Butterworth (5 Hz)."
+   },
+   {
+    "file": "2d-tat-ca-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+   },
+   {
+    "file": "2d-tat-ca-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số vị trí theo thời gian. Sai số vị trí: RMSE kết hợp 0.94 m, chỉ GPS 9.30 m, chỉ IMU 88.82 m."
+   },
+   {
+    "file": "2d-tat-ca-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "4. Sai số kết hợp và dải 3σ dự đoán. Sai số kết hợp (RMSE 0.94 m) so với dải 3σ dự đoán của thuật toán."
+   },
+   {
+    "file": "2d-tat-ca-7.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 43448542167.6 xuống 341.1 sau 9 vòng lặp."
+   },
+   {
+    "file": "2d-tat-ca-8.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "7. Độ lệch IMU ước lượng (dải 3σ so với giá trị thật). Độ lệch IMU ước lượng: ax: ước lượng 14.1 ± 2.7 mg (thật 15.0 mg); ay: ước lượng -10.4 ± 3.0 mg (thật -10.0 mg); gyro: ước lượng 0.251 ± 0.189 °/s (thật 0.250 °/s)."
+   },
+   {
+    "file": "2d-tat-ca-matlab.webp",
+    "w": 1174,
+    "h": 796,
+    "alt": "Hình do MATLAB vẽ: đường đi, sai số theo thời gian và phổ tần số."
+   }
+  ]
+ },
+ "3d": {
+  "S1": [
+   {
+    "file": "3d-S1-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên)"
+   },
+   {
+    "file": "3d-S1-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (độ cao thật). Hình 3D độ cao thật (-6 đến 11 m, giãn 5×), RMSE ngang 0.65 m, 3D 1.41 m."
+   },
+   {
+    "file": "3d-S1-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Sai số ngang theo thời gian"
+   },
+   {
+    "file": "3d-S1-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Độ cao z theo thời gian"
+   },
+   {
+    "file": "3d-S1-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số hướng (yaw) theo thời gian"
+   },
+   {
+    "file": "3d-S1-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tín hiệu IMU 3 trục (hệ trục xe)"
+   }
+  ],
+  "S2": [
+   {
+    "file": "3d-S2-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên)"
+   },
+   {
+    "file": "3d-S2-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (độ cao thật). Hình 3D độ cao thật (-6 đến 11 m, giãn 5×), RMSE ngang 0.91 m, 3D 1.89 m."
+   },
+   {
+    "file": "3d-S2-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Sai số ngang theo thời gian"
+   },
+   {
+    "file": "3d-S2-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Độ cao z theo thời gian"
+   },
+   {
+    "file": "3d-S2-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số hướng (yaw) theo thời gian"
+   },
+   {
+    "file": "3d-S2-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tín hiệu IMU 3 trục (hệ trục xe)"
+   }
+  ],
+  "S3": [
+   {
+    "file": "3d-S3-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên)"
+   },
+   {
+    "file": "3d-S3-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (độ cao thật). Hình 3D độ cao thật (-6 đến 11 m, giãn 5×), RMSE ngang 1.30 m, 3D 2.32 m."
+   },
+   {
+    "file": "3d-S3-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Sai số ngang theo thời gian"
+   },
+   {
+    "file": "3d-S3-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Độ cao z theo thời gian"
+   },
+   {
+    "file": "3d-S3-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số hướng (yaw) theo thời gian"
+   },
+   {
+    "file": "3d-S3-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tín hiệu IMU 3 trục (hệ trục xe)"
+   }
+  ],
+  "S4": [
+   {
+    "file": "3d-S4-1.webp",
+    "w": 480,
+    "h": 420,
+    "alt": "Bản đồ 2D (nhìn từ trên)"
+   },
+   {
+    "file": "3d-S4-2.webp",
+    "w": 480,
+    "h": 389,
+    "alt": "Hình 3D (độ cao thật). Hình 3D độ cao thật (-6 đến 11 m, giãn 5×), RMSE ngang 0.79 m, 3D 1.62 m."
+   },
+   {
+    "file": "3d-S4-3.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "1. Sai số ngang theo thời gian"
+   },
+   {
+    "file": "3d-S4-4.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "2. Độ cao z theo thời gian"
+   },
+   {
+    "file": "3d-S4-5.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "3. Sai số hướng (yaw) theo thời gian"
+   },
+   {
+    "file": "3d-S4-6.webp",
+    "w": 480,
+    "h": 274,
+    "alt": "5. Tín hiệu IMU 3 trục (hệ trục xe)"
+   }
+  ]
+ },
+ "real": {
+  "runs": [
+   {
+    "name": "k1",
+    "title": "Hệ số nhiễu IMU 1 (giá trị trong file mô tả)",
+    "params": {
+     "start_s": 180,
+     "seed": 1,
+     "gps_sigma": 2.12,
+     "filter_type": "butterworth",
+     "filter_cutoff_hz": 5,
+     "filter_window": 5,
+     "max_iterations": 30,
+     "imu_noise_scale": 1,
+     "estimate_offset": "off",
+     "huber": "off",
+     "huber_limit": 2.5
+    },
+    "metrics": {
+     "fused": {
+      "rmse": 9.528385147280328,
+      "mean": 7.838208411181961,
+      "max": 30.314701001016704
+     },
+     "gps_only": {
+      "rmse": 2.9657426887879277,
+      "mean": 2.649960871632667,
+      "max": 5.787777523789658
+     },
+     "imu_only": {
+      "rmse": 127.2498528961134,
+      "mean": 103.32066434764268,
+      "max": 271.19660604239476
+     }
+    },
+    "offset": {
+     "true": null,
+     "true_reason": "unknown",
+     "est": null,
+     "sigma": null
+    },
+    "block": {
+     "start_s": 180,
+     "end_s": 240
+    },
+    "warnings": [
+     "Tổng độ lệch cuối vẫn lớn hơn mức mong đợi: mức nhiễu khai báo có thể chưa đúng, hoặc dữ liệu có lỗi lớn."
+    ],
+    "converged": true,
+    "images": [
+     {
+      "file": "real-k1-1.webp",
+      "w": 480,
+      "h": 420,
+      "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D so với Đường tham chiếu (GPS chính xác): RMSE kết hợp 9.53 m, GPS 2.97 m, chỉ IMU 127.25 m."
+     },
+     {
+      "file": "real-k1-2.webp",
+      "w": 480,
+      "h": 389,
+      "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo so với Đường tham chiếu (GPS chính xác) từ 0 đến 60 giây, RMSE kết hợp 9.53 m."
+     },
+     {
+      "file": "real-k1-3.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU thực (600 mốc thời gian, không có tín hiệu thật), Lọc: Butterworth (5 Hz)."
+     },
+     {
+      "file": "real-k1-4.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+     },
+     {
+      "file": "real-k1-5.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "3. Độ lệch vị trí so với Đường tham chiếu (GPS chính xác). Độ lệch vị trí so với Đường tham chiếu (GPS chính xác): RMSE kết hợp 9.53 m, chỉ GPS 2.97 m, chỉ IMU 127.25 m."
+     },
+     {
+      "file": "real-k1-6.webp",
+      "w": 480,
+      "h": 324,
+      "alt": "4. Độ lệch kết hợp so với Đường tham chiếu (GPS chính xác) và dải 3σ. Độ lệch kết hợp so với Đường tham chiếu (GPS chính xác) (RMSE 9.53 m) so với dải 3σ dự đoán của thuật toán."
+     },
+     {
+      "file": "real-k1-7.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 157207255.4 xuống 730.2 sau 9 vòng lặp."
+     }
+    ]
+   },
+   {
+    "name": "k20",
+    "title": "Hệ số nhiễu IMU 20 (nhóm chọn)",
+    "params": {
+     "start_s": 180,
+     "seed": 1,
+     "gps_sigma": 2.12,
+     "filter_type": "butterworth",
+     "filter_cutoff_hz": 5,
+     "filter_window": 5,
+     "max_iterations": 30,
+     "imu_noise_scale": 20,
+     "estimate_offset": "off",
+     "huber": "off",
+     "huber_limit": 2.5
+    },
+    "metrics": {
+     "fused": {
+      "rmse": 1.6019063455743305,
+      "mean": 1.3700226219216693,
+      "max": 3.7561461389844464
+     },
+     "gps_only": {
+      "rmse": 2.9657426887879277,
+      "mean": 2.649960871632667,
+      "max": 5.787777523789658
+     },
+     "imu_only": {
+      "rmse": 127.2498528961134,
+      "mean": 103.32066434764268,
+      "max": 271.19660604239476
+     }
+    },
+    "offset": {
+     "true": null,
+     "true_reason": "unknown",
+     "est": null,
+     "sigma": null
+    },
+    "block": {
+     "start_s": 180,
+     "end_s": 240
+    },
+    "warnings": [],
+    "converged": true,
+    "images": [
+     {
+      "file": "real-k20-1.webp",
+      "w": 480,
+      "h": 420,
+      "alt": "Bản đồ 2D (nhìn từ trên). Bản đồ 2D so với Đường tham chiếu (GPS chính xác): RMSE kết hợp 1.60 m, GPS 2.97 m, chỉ IMU 127.25 m."
+     },
+     {
+      "file": "real-k20-2.webp",
+      "w": 480,
+      "h": 389,
+      "alt": "Hình 3D (trục đứng là thời gian). Hình 3D quỹ đạo so với Đường tham chiếu (GPS chính xác) từ 0 đến 60 giây, RMSE kết hợp 1.60 m."
+     },
+     {
+      "file": "real-k20-3.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "1. Gia tốc và tốc độ quay (IMU). Tín hiệu IMU thực (600 mốc thời gian, không có tín hiệu thật), Lọc: Butterworth (5 Hz)."
+     },
+     {
+      "file": "real-k20-4.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "2. Phổ mật độ công suất IMU (trục log₁₀). Phổ mật độ công suất IMU trước và sau lọc (Lọc: Butterworth (5 Hz))."
+     },
+     {
+      "file": "real-k20-5.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "3. Độ lệch vị trí so với Đường tham chiếu (GPS chính xác). Độ lệch vị trí so với Đường tham chiếu (GPS chính xác): RMSE kết hợp 1.60 m, chỉ GPS 2.97 m, chỉ IMU 127.25 m."
+     },
+     {
+      "file": "real-k20-6.webp",
+      "w": 480,
+      "h": 324,
+      "alt": "4. Độ lệch kết hợp so với Đường tham chiếu (GPS chính xác) và dải 3σ. Độ lệch kết hợp so với Đường tham chiếu (GPS chính xác) (RMSE 1.60 m) so với dải 3σ dự đoán của thuật toán."
+     },
+     {
+      "file": "real-k20-7.webp",
+      "w": 480,
+      "h": 274,
+      "alt": "5. Tổng độ lệch qua từng vòng lặp (trục log₁₀). Tổng độ lệch giảm từ 393018.1 xuống 91.3 sau 8 vòng lặp."
+     }
+    ]
+   }
+  ]
+ }
+}

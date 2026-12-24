@@ -252,7 +252,7 @@ flowchart TD
 
 *Nguồn: `data/baseline/README.md`, `data/baseline/baseline_seed42/metadata.json`.*
 
-### 4.2. Mười kịch bản mẫu 2D trên trang Mô phỏng
+### 4.2. Mười hai kịch bản mẫu 2D trên trang Mô phỏng
 
 Các ví dụ lưu sẵn trong `web/sample/sim/samples.json` đều dùng cùng nền hình số 8 (`half_width_m = 50 m`, `duration_s = 60 s`, `seed = 42`, IMU `50 Hz`, GPS `2 Hz`) và thay đổi từng yếu tố để minh họa:
 
@@ -266,6 +266,8 @@ Các ví dụ lưu sẵn trong `web/sample/sim/samples.json` đều dùng cùng 
 | `tin-gps-qua` | Thuật toán tin GPS quá mức | `believed_gps_noise = 0.2` (tin GPS chính xác gấp 5 lần thực tế) |
 | `imu-lech` | IMU bị lệch, chưa chữa | Độ lệch IMU `offset_ax = 15 mg`, `offset_ay = -10 mg`, `offset_gyro = 0.25 °/s`, tắt ước lượng độ lệch |
 | `imu-lech-chua` | IMU bị lệch, thuật toán tự tìm | Cùng độ lệch IMU trên, bật `estimate_offset = on` |
+| `mat-gps` | Mất GPS 15 giây | `gap_length_s = 15 s` (từ giây `20` đến `35`) |
+| `gps-sai` | GPS báo sai 10 %, chưa chữa | `wrong_share = 10 %` (lệch `15–40 m`), `huber = off` |
 | `gps-sai-huber` | GPS báo sai 10 %, bật Huber | `wrong_share = 10 %` (lệch `15–40 m`), bật `huber = on` (`huber_limit = 2.5`) |
 | `tat-ca` | Tất cả cùng lúc, chữa cả hai | Cùng độ lệch IMU trên + mất GPS `15 s` (`20–35 s`) + GPS báo sai `10 %` + bật cả `estimate_offset` và `huber` |
 

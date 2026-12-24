@@ -1,6 +1,8 @@
 // Bảng điều chỉnh, dựng hoàn toàn từ mô tả của /api/sim/parameters.
 // Nửa đầu là phần tính toán không đụng DOM, nên kiểm thử được bằng Node.
 
+import { toUrl } from '../site.js';
+
 export const SLIDER_STEPS = 1000;
 
 // Các nấc đếm từ min, nên cửa sổ 1, 3, 5 vẫn là số lẻ.
@@ -135,7 +137,7 @@ export function createControls(root, { schema, values: given, onChange, narrow =
     reset.addEventListener('click', () => set(p.key, p.default));
 
     const help = el('div', { className: 'sim-help', id: `${id}-help`, hidden: true },
-      el('p', {}, p.help), el('p', {}, p.doc ? el('a', { href: p.doc }, 'Đọc thêm trong Documentation') : null, p.doc ? '. ' : null, sourceNode(p.source)));
+      el('p', {}, p.help), el('p', {}, p.doc ? el('a', { href: toUrl(p.doc) }, 'Đọc thêm trong Documentation') : null, p.doc ? '. ' : null, sourceNode(p.source)));
     const ask = el('button', { type: 'button', className: 'sim-ask' }, '?');
     ask.setAttribute('aria-label', `Giải thích: ${p.name}`);
     ask.setAttribute('aria-expanded', 'false');

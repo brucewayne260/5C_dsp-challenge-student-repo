@@ -2,6 +2,7 @@
 import { stripDiacritics } from './pages/glossary.js';
 import { drawFigure } from './figures.js';
 import { mountWidget, drawCode, drawParams, drawPseudo, disposePage } from './blocks.js';
+import { toUrl } from './site.js';
 export { disposePage };
 
 const context = { run: null, glossary: [], katex: null };
@@ -122,6 +123,7 @@ export function renderMarkdown(source) {
 
   for (const img of root.querySelectorAll('img[src^="/content/img/"]')) {
     const p = img.parentElement;
+    img.setAttribute('src', toUrl(img.getAttribute('src')));
     const figure = document.createElement('figure');
     const caption = document.createElement('figcaption');
     caption.textContent = img.alt;
@@ -149,7 +151,7 @@ export function renderMarkdown(source) {
       a.rel = 'noopener';
     } else if (href.startsWith('thuat-ngu:')) {
       const id = href.slice('thuat-ngu:'.length);
-      a.setAttribute('href', `/glossary#${id}`);
+      a.setAttribute('href', toUrl(`/glossary#${id}`));
       a.className = 'term';
       const term = context.glossary.find((t) => t.id === id);
       if (!term) continue;
@@ -163,7 +165,7 @@ export function renderMarkdown(source) {
       a.setAttribute('aria-describedby', tip.id);
       a.replaceWith(wrap);
       wrap.append(a, tip);
-    }
+    } else a.setAttribute('href', toUrl(href));
   }
   return root;
 }

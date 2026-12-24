@@ -11,6 +11,7 @@ import {
   createFigureShell,
   createCleanup,
 } from './lib/svg.js';
+import { toUrl } from '../site.js';
 
 const BLOCKS = [
   {
@@ -290,7 +291,7 @@ export function mount(root) {
       const p = pos[b.id];
       const isSel = b.id === selectedId;
       const a = svgEl('a', {
-        href: b.href,
+        href: toUrl(b.href),
         tabindex: '0',
         'aria-label': `${b.name}: ${b.sub}`,
       });

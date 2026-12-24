@@ -1,5 +1,6 @@
 // Tab "Dữ liệu thật (KITTI)" của trang Mô phỏng: chuyển động và tín hiệu IMU thật, GPS do nhóm tự cộng nhiễu.
 import { loadModule } from '../net.js';
+import { STATIC } from '../site.js';
 import { createRequester } from './requests.js';
 import { createControls, fromQuery, toQuery } from './controls.js';
 import { cards, pinTitle, addPin, differing, valueText, createReference, sinceText, offsetRows } from './compare.js';
@@ -38,11 +39,12 @@ export const realCards = (run, previous) => cards(run, previous).map((c) => (c.k
   ? { ...c, title: 'Chỉ dùng GPS (có nhiễu do nhóm cộng)' } : c));
 
 // Hộp cố định: hai câu đầu luôn hiện; nguồn, giấy phép, cái gì thật và của nhóm nằm trong phần mở ra được bằng bàn phím.
-function infoBox(open = false) {
+export function infoBox(open = false) {
   const more = el('details', { open },
     el('summary', {}, 'Xem nguồn, giấy phép và giới hạn'),
     el('p', {}, 'Bản ghi một chiếc ô tô chạy ngoài đường từ bộ KITTI (Geiger, Lenz, Stiller, Urtasun, ', link(KITTI_PAPER, '“Vision meets Robotics: The KITTI Dataset”, IJRR 2013'), '; trang của bộ dữ liệu: ', link(KITTI_SITE, 'cvlibs.net/datasets/kitti'), ').'),
-    el('p', {}, 'Giấy phép: Creative Commons BY-NC-SA 3.0, “chỉ dùng cho học thuật” (', link('https://creativecommons.org/licenses/by-nc-sa/3.0/', 'nội dung giấy phép'), '). Web này không chứa và không cho tải số liệu KITTI. Chương trình đọc chúng từ gói GTSAM đã cài trên máy và chỉ cho tải kết quả ước lượng của nhóm.'),
+    el('p', {}, 'Giấy phép: Creative Commons BY-NC-SA 3.0, “chỉ dùng cho học thuật” (', link('https://creativecommons.org/licenses/by-nc-sa/3.0/', 'nội dung giấy phép'), '). ', STATIC ? 'Web này chỉ có hình vẽ và sai số đã tính, không chứa và không cho tải số liệu KITTI. Các hình vẽ từ bản ghi này dùng cùng giấy phép đó.'
+      : 'Web này không chứa và không cho tải số liệu KITTI. Chương trình đọc chúng từ gói GTSAM đã cài trên máy và chỉ cho tải kết quả ước lượng của nhóm.'),
     el('p', {}, 'Số liệu đến tay nhóm qua GTSAM, trong một file có tên “EquivBiasedImu”. GTSAM không ghi cách chuyển từ bản ghi gốc sang file này, nên nhóm không khẳng định đó là tín hiệu thô của cảm biến.'),
     el('h3', {}, 'Cái gì thật, cái gì của nhóm'),
     el('ul', {},

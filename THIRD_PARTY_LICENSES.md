@@ -16,6 +16,6 @@ Nội dung giấy phép MIT: được dùng, chép, sửa, phát hành lại, mi
 |---|---|
 | GTSAM | Thư viện nguồn mở; người dùng cài qua `environment.yml` và theo giấy phép của GTSAM |
 | MATLAB và MATLAB Engine cho Python | Phần mềm có bản quyền của MathWorks; người dùng tự có giấy phép |
-| Bộ dữ liệu KITTI | CC BY-NC-SA 3.0, phi thương mại, trích dẫn Geiger, Lenz, Stiller, Urtasun (2013). Dự án chỉ đọc các file đã nằm trong gói `gtsam` của máy, không chép và không tải |
+| Bộ dữ liệu KITTI | CC BY-NC-SA 3.0, phi thương mại, trích dẫn Geiger, Lenz, Stiller, Urtasun (2013). Dự án chỉ đọc các file đã nằm trong gói `gtsam` của máy, không chép và không tải số liệu. Các hình vẽ từ bản ghi này (`web/content/img/still/real-*.webp`, `web/content/img/guide/08-tab-real-data.webp`, `docs/img/user-guide/08-tab-real-data.png`) dùng cùng giấy phép CC BY-NC-SA 3.0 |
 
 Các gói Python khác (numpy, scipy, matplotlib và những gói còn lại trong `environment.yml`) được cài từ nguồn của chúng, theo giấy phép riêng.

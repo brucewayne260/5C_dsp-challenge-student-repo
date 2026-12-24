@@ -19,6 +19,7 @@ import {
   renderComparisonSvg,
 } from './stage.js';
 import { createCodePanel } from './codePanel.js';
+import { STATIC, toUrl } from '../site.js';
 
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // 20 MB
 const BASE_FRAME_MS = 1100;
@@ -98,16 +99,22 @@ export async function mount(root, ctx) {
   // 1. Header: title, two sentences, three numbered steps
   // =========================================================================
   const header = el('header', 'qs-header');
-  const h1 = el('h1', 'qs-title', 'Quickstart: chạy thử và xem từng bước thuật toán');
+  const h1 = el('h1', 'qs-title', STATIC ? 'Quickstart: xem từng bước thuật toán' : 'Quickstart: chạy thử và xem từng bước thuật toán');
   h1.tabIndex = -1;
   const lead = el(
     'p',
     'qs-lead',
-    'Trang này cho phép bạn chạy trực tiếp thuật toán kết hợp IMU (50 lần/giây) và GPS (2 lần/giây) trên quỹ đạo 2D. Bấm một nút để xem từng dòng thuật toán chạy song song với hình minh họa và số liệu thật của chính lượt chạy đó.',
+    STATIC
+      ? 'Trang này phát lại một lần chạy đã lưu của thuật toán kết hợp IMU (50 lần/giây) và GPS (2 lần/giây) trên quỹ đạo 2D. Từng dòng thuật toán chạy song song với hình minh họa và số liệu thật của lần chạy đó.'
+      : 'Trang này cho phép bạn chạy trực tiếp thuật toán kết hợp IMU (50 lần/giây) và GPS (2 lần/giây) trên quỹ đạo 2D. Bấm một nút để xem từng dòng thuật toán chạy song song với hình minh họa và số liệu thật của chính lượt chạy đó.',
   );
 
   const howList = el('ol', 'qs-how-list');
-  const howItems = [
+  const howItems = STATIC ? [
+    ['1. Bấm Phát', 'Xem thuật toán đi qua 9 bước từ đọc dữ liệu đến tối ưu factor graph.'],
+    ['2. Chọn một bước', 'Bấm tên bước, nút Lùi, Tiến hoặc kéo thanh trượt để dừng lại ở chỗ bạn muốn.'],
+    ['3. Xem kết quả', 'So sánh sai số RMSE, xem quỹ đạo và tải các file của lần chạy.'],
+  ] : [
     ['1. Chọn dữ liệu', 'Dùng dữ liệu mẫu với seed tùy chọn hoặc tải lên file CSV của bạn.'],
     ['2. Bấm chạy', 'Xem thuật toán đi qua 9 bước từ đọc dữ liệu đến tối ưu factor graph.'],
     ['3. Xem kết quả', 'So sánh sai số RMSE, xem quỹ đạo và tải file estimate.csv.'],
@@ -253,7 +260,7 @@ export async function mount(root, ctx) {
     fileInputs[spec.key] = inp;
 
     const sampleLink = el('a', 'qs-sample-link', `Tải mẫu ${spec.key === 'metadata' ? 'metadata.json' : `${spec.key}.csv`}`);
-    sampleLink.href = `/api/baseline/files/sample/${spec.key === 'metadata' ? 'metadata.json' : `${spec.key}.csv`}`;
+    sampleLink.href = toUrl(`/api/baseline/files/sample/${spec.key === 'metadata' ? 'metadata.json' : `${spec.key}.csv`}`);
     sampleLink.setAttribute('download', '');
 
     box.append(lbl, colsNote, inp, sampleLink);
@@ -270,6 +277,8 @@ export async function mount(root, ctx) {
   uploadPane.append(uploadHint, uploadForm);
 
   inputSection.append(samplePane, uploadPane);
+  // Bản tĩnh không có MATLAB: chỉ còn câu nói dữ liệu nào đang được phát lại.
+  if (STATIC) inputTabs.hidden = samplePane.hidden = uploadPane.hidden = true;
   page.appendChild(inputSection);
 
   // =========================================================================
@@ -462,7 +471,7 @@ export async function mount(root, ctx) {
   ];
   for (const [href, text] of glossaryTargets) {
     const a = el('a', 'qs-btn qs-btn-link', text);
-    a.href = href;
+    a.href = toUrl(href);
     a.addEventListener('click', (ev) => {
       ev.preventDefault();
       if (ctx && typeof ctx.navigate === 'function') {
@@ -482,7 +491,7 @@ export async function mount(root, ctx) {
     el('p', 'qs-exp-desc', 'Mở trang Mô phỏng để đổi quỹ đạo, mức nhiễu IMU/GPS, bộ lọc và xem bản đồ 2D, hình 3D cùng 6 biểu đồ trực tiếp.'),
   );
   const simLink = el('a', 'qs-btn qs-btn-link', 'Mở trang Mô phỏng');
-  simLink.href = '/mo-phong';
+  simLink.href = toUrl('/mo-phong');
   simLink.addEventListener('click', (ev) => {
     ev.preventDefault();
     if (ctx && typeof ctx.navigate === 'function') {
@@ -493,7 +502,12 @@ export async function mount(root, ctx) {
   });
   exp4.appendChild(simLink);
 
-  expGrid.append(exp1, exp2, exp3, exp4);
+  if (STATIC) {
+    exp3.querySelector('.qs-exp-title').textContent = 'Tra cứu thuật ngữ';
+    exp4.querySelector('.qs-exp-title').textContent = 'Xem các tình huống khác';
+    exp4.querySelector('.qs-exp-desc').textContent = 'Mở trang Mô phỏng để xem kết quả khi GPS nhiễu mạnh, IMU bị lệch, mất GPS, và bản 3D.';
+    expGrid.append(exp3, exp4);
+  } else expGrid.append(exp1, exp2, exp3, exp4);
   nextSection.appendChild(expGrid);
 
   // Session run history table
@@ -511,7 +525,7 @@ export async function mount(root, ctx) {
   historyTable.append(thead, historyTbody);
   tableScroll.appendChild(historyTable);
   historyWrap.appendChild(tableScroll);
-  nextSection.appendChild(historyWrap);
+  if (!STATIC) nextSection.appendChild(historyWrap);
 
   page.appendChild(nextSection);
 
@@ -717,7 +731,7 @@ export async function mount(root, ctx) {
         f.primary ? 'qs-btn qs-btn-primary qs-dl-btn' : 'qs-btn qs-btn-secondary qs-dl-btn',
         f.name,
       );
-      a.href = `/api/baseline/files/${runId}/${f.name}`;
+      a.href = toUrl(`/api/baseline/files/${runId}/${f.name}`);
       a.setAttribute('download', f.name);
       downloadBar.appendChild(a);
     }
@@ -848,6 +862,8 @@ export async function mount(root, ctx) {
     } else if (isStarting) {
       statusBanner.classList.add('qs-status-starting');
       statusBanner.textContent = 'MATLAB đang khởi động (khoảng 6–20 giây). Trong lúc chờ, bạn vẫn có thể xem bản mẫu bên dưới.';
+    } else if (STATIC) {
+      statusBanner.textContent = 'Dữ liệu mẫu: seed 42, bộ lọc Butterworth 5 Hz. Muốn đổi seed, đổi bộ lọc hoặc chạy file của bạn, hãy chạy bản đầy đủ trên máy có MATLAB.';
     } else {
       statusBanner.classList.add('qs-status-off');
       const reason = matlabError ? ` (${matlabError})` : '';

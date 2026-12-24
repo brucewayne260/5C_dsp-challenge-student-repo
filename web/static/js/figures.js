@@ -1,15 +1,18 @@
-// Các hình vẽ bằng Plotly từ lần chạy đã lưu.
+// Các hình vẽ bằng Plotly từ lần chạy đã lưu. Ở bản tĩnh, hình là ảnh đã chụp sẵn nên không cần Plotly.
+import { STATIC, toUrl } from './site.js';
+import { stillIndex, stillUrl } from './still.js';
+
 const C = { fused: '#d9660a', gps: '#2a78d6', imu: '#7b4fc9', truth: '#2f3b4c', raw: '#aab3c2' };
 
 let plotly = null;
 function loadPlotly() {
   if (globalThis.__boot?.loadScript) {
-    plotly ??= globalThis.__boot.loadScript('/static/vendor/plotly.min.js').then(() => window.Plotly, () => { plotly = null; throw new Error('Plotly'); });
+    plotly ??= globalThis.__boot.loadScript(toUrl('/static/vendor/plotly.min.js')).then(() => window.Plotly, () => { plotly = null; throw new Error('Plotly'); });
     return plotly;
   }
   plotly ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = '/static/vendor/plotly.min.js';
+    s.src = toUrl('/static/vendor/plotly.min.js');
     s.onload = () => resolve(window.Plotly);
     s.onerror = () => { plotly = null; reject(new Error('Plotly')); };
     document.head.append(s);
@@ -176,6 +179,20 @@ export async function drawFigure(host, name, run) {
   const caption = document.createElement('figcaption');
   caption.textContent = text;
   host.append(caption);
+  if (STATIC) {
+    try {
+      const { wide, narrow } = (await stillIndex()).figures[name];
+      const picture = document.createElement('picture');
+      const small = Object.assign(document.createElement('source'), { media: '(max-width: 600px)', srcset: stillUrl(narrow.file), width: narrow.w, height: narrow.h });
+      picture.append(small, Object.assign(document.createElement('img'), { src: stillUrl(wide.file), width: wide.w, height: wide.h, alt: '', loading: 'lazy' }));
+      box.className = 'plot still';
+      box.replaceChildren(picture);
+    } catch (err) {
+      console.error(err);
+      missing('Không mở được hình này.');
+    }
+    return;
+  }
   try {
     const Plotly = await loadPlotly();
     await new Promise((r) => requestAnimationFrame(r));

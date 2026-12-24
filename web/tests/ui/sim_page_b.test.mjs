@@ -1,4 +1,4 @@
-// Stage 3 Part B browser verification: /mo-phong Part B features, 10 stored samples,
+// Stage 3 Part B browser verification: /mo-phong Part B features, 12 stored samples,
 // 7 new experiments, 10 random settings card/verdict accuracy, gap/offset/Huber visuals,
 // invalid inputs, Quickstart gap download->upload, and /documentation/khi-cam-bien-co-loi tables.
 import test from 'node:test';
@@ -45,13 +45,13 @@ function assertOnlyLocalRequests(urls) {
   }
 }
 
-test('Stage 3 Part B Item 6: /mo-phong offline 10 stored examples in two orders at 1440 & 390 px', async () => {
+test('Stage 3 Part B Item 6: /mo-phong offline 12 stored examples in two orders at 1440 & 390 px', async () => {
   const server = await startServer({ noMatlab: true, port: TEST_PORT });
   const browser = await launchBrowser({ extraArgs: EDGE_UNTHROTTLE_ARGS });
   try {
     await installClipboardStub(browser);
     const { samples: sampleList } = await (await fetch(`${BASE_URL}/api/sim/samples`)).json();
-    assert.equal(sampleList.length, 10, `Expected 10 stored samples (6 Part A + 4 Part B), got ${sampleList.length}`);
+    assert.equal(sampleList.length, 12, `Expected 12 stored samples, got ${sampleList.length}`);
     const byName = {};
     for (const s of sampleList) {
       byName[s.name] = await (await fetch(`${BASE_URL}/api/sim/samples/${s.name}`)).json();
@@ -234,7 +234,11 @@ test('Stage 3 Part B Item 6: /mo-phong offline 10 stored examples in two orders 
     await browser.waitFor(`document.querySelector('select[aria-label="Ví dụ lưu sẵn"]')?.value === 'imu-lech-chua' && document.querySelector('.sim-cards')?.dataset?.pending === 'false'`, 10000);
     await browser.navigate(`${BASE_URL}/mo-phong?wrong_share=10&huber=on`);
     await browser.waitFor(`document.querySelector('select[aria-label="Ví dụ lưu sẵn"]')?.value === 'gps-sai-huber' && document.querySelector('.sim-cards')?.dataset?.pending === 'false'`, 10000);
-    for (const unmatched of ['gap_length_s=15', 'wrong_share=10']) {
+    for (const [query, name] of [['gap_length_s=15', 'mat-gps'], ['wrong_share=10', 'gps-sai']]) {
+      await browser.navigate(`${BASE_URL}/mo-phong?${query}`);
+      await browser.waitFor(`document.querySelector('select[aria-label="Ví dụ lưu sẵn"]')?.value === '${name}' && document.querySelector('.sim-cards')?.dataset?.pending === 'false'`, 10000);
+    }
+    for (const unmatched of ['gap_length_s=20', 'wrong_share=5']) {
       await browser.navigate(`${BASE_URL}/mo-phong?${unmatched}`);
       await browser.waitFor(`document.querySelector('select[aria-label="Ví dụ lưu sẵn"]')?.value === 'baseline' && document.querySelector('.sim-cards')?.dataset?.pending === 'false'`, 10000);
       const nomatchNotice = await browser.evalJs(`[...document.querySelectorAll('.sim-notice')].filter(n => !n.hidden).map(n => n.textContent.trim()).join(' ')`);

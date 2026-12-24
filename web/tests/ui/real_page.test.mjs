@@ -1,7 +1,7 @@
 // Stage 3 Part C (/mo-phong?view=real) browser UI verification at 1440x900 and 390x844.
 // NEVER prints or stores any numeric values from the KITTI recording.
 // Covers: offline missing/changed gtsam shims, Cham diem real-study tables, pixel-for-pixel 2D preservation
-// across all 10 stored examples, live MATLAB+KITTI UI, keyboard, <details> box,
+// across all 12 stored examples, live MATLAB+KITTI UI, keyboard, <details> box,
 // honest Reference naming everywhere, Pin/Copy/History/Reload, estimate-only CSV download, 10 rapid updates,
 // and quick 3-tab switching (including aborted delayed /api/real/info & /api/sim3d/parameters).
 import test from 'node:test';
@@ -90,7 +90,7 @@ async function startCustomShimServer(setupFn, { noMatlab = true, port = TEST_POR
   };
 }
 
-test('Stage 3 Part C Offline: missing/changed gtsam UI, Cham diem real tables, 2D pixel preservation (10/10), & 3D smoke', async () => {
+test('Stage 3 Part C Offline: missing/changed gtsam UI, Cham diem real tables, 2D pixel preservation (12/12), & 3D smoke', async () => {
   mkdirSync(SHOTS_DIR, { recursive: true });
   const browser = await launchBrowser({ extraArgs: EDGE_UNTHROTTLE_ARGS });
   try {
@@ -242,7 +242,7 @@ test('Stage 3 Part C Offline: missing/changed gtsam UI, Cham diem real tables, 2
     await srvChgOk.stop();
   }
 
-  // 3. Pixel-for-pixel comparison of all 10 stored 2D examples (current draw/** vs snapshot stage3d draw/**) + 4 stored 3D smoke
+  // 3. Pixel-for-pixel comparison of all 12 stored 2D examples (current draw/** vs snapshot stage3d draw/**) + 4 stored 3D smoke
   process.stderr.write('  [real-page] starting offline server for 2D/3D parity\n');
   const serverOff = await startServer({ noMatlab: true, port: TEST_PORT });
   try {
@@ -251,12 +251,12 @@ test('Stage 3 Part C Offline: missing/changed gtsam UI, Cham diem real tables, 2
     await browser.navigate(`${BASE_URL}/mo-phong`);
     await browser.waitFor(`document.querySelector('.sim-cards')?.dataset?.pending === 'false'`, 15000);
 
-    // Inspect all 10 stored 2D sample names & compare pixel canvas data between live draw/index.js and stage3d snapshot draw files in-page
+    // Inspect all 12 stored 2D sample names & compare pixel canvas data between live draw/index.js and stage3d snapshot draw files in-page
     const sampList = await (await fetch(`${BASE_URL}/api/sim/samples`)).json();
     const names2d = sampList.samples.map((s) => s.name);
-    assert.equal(names2d.length, 10);
+    assert.equal(names2d.length, 12);
 
-    // Verify rendered live UI on all 10 examples has "Đường thật", 0 "Đường tham chiếu", 0 errors, and grab canvas hashes
+    // Verify rendered live UI on all 12 examples has "Đường thật", 0 "Đường tham chiếu", 0 errors, and grab canvas hashes
     const liveHashes = {};
     for (const nm of names2d) {
       await browser.navigate(`${BASE_URL}/mo-phong?example=${encodeURIComponent(nm)}`);
@@ -289,7 +289,7 @@ test('Stage 3 Part C Offline: missing/changed gtsam UI, Cham diem real tables, 2
     assert.deepEqual(browser.consoleErrors, []);
     assert.deepEqual(browser.pageExceptions, []);
     assertOnlyLocalRequests(browser.allRequests);
-    console.log(`# Offline 2D 10/10 examples pixel-for-pixel identical vs stage3d snapshot (${Object.values(liveHashes).flat().length} canvases checked)`);
+    console.log(`# Offline 2D 12/12 examples pixel-for-pixel identical vs stage3d snapshot (${Object.values(liveHashes).flat().length} canvases checked)`);
   } finally {
     await serverOff.stop();
   }
